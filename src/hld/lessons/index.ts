@@ -1,0 +1,47 @@
+import type { HldLesson, HldModuleId } from '../types';
+import { howARequestTravelsLesson } from './how-a-request-travels';
+import { consistentHashingLesson } from './consistent-hashing';
+import { rateLimiterArchitectureLesson } from './rate-limiter-architecture';
+
+/**
+ * Central registry of all published HLD animated lessons.
+ * Ordered by lessonNumber for predictable syllabus, next/prev navigation, and sitemap generation.
+ */
+export const hldLessons: HldLesson[] = [
+  howARequestTravelsLesson,
+  consistentHashingLesson,
+  rateLimiterArchitectureLesson,
+].sort((a, b) => a.lessonNumber - b.lessonNumber);
+
+export function getLessonBySlug(slug: string): HldLesson | undefined {
+  return hldLessons.find((lesson) => lesson.slug === slug);
+}
+
+export function getLessonsByModule(moduleId: HldModuleId): HldLesson[] {
+  return hldLessons.filter((lesson) => lesson.moduleId === moduleId);
+}
+
+export function getAdjacentLessons(slug: string): {
+  prev: HldLesson | null;
+  next: HldLesson | null;
+} {
+  const index = hldLessons.findIndex((l) => l.slug === slug);
+  if (index === -1) return { prev: null, next: null };
+  return {
+    prev: index > 0 ? hldLessons[index - 1] : null,
+    next: index < hldLessons.length - 1 ? hldLessons[index + 1] : null,
+  };
+}
+
+export function getRelatedLessons(lesson: HldLesson): HldLesson[] {
+  const explicit = lesson.relatedSlugs
+    .map((slug) => getLessonBySlug(slug))
+    .filter((l): l is HldLesson => Boolean(l && l.slug !== lesson.slug));
+
+  if (explicit.length >= 2) return explicit;
+
+  const fallback = hldLessons.filter(
+    (l) => l.slug !== lesson.slug && !explicit.some((e) => e.slug === l.slug)
+  );
+  return [...explicit, ...fallback].slice(0, 3);
+}

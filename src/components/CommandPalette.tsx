@@ -135,6 +135,18 @@ export function CommandPalette({
         action: () => jumpTo('publications'),
       },
       {
+        id: 'act-hld',
+        group: 'Actions',
+        label: 'Visual HLD Animated Lessons',
+        hint: '/hld/',
+        icon: BookOpen,
+        keywords: 'hld system design animated lessons consistent hashing rate limiter visual',
+        action: () => {
+          onClose();
+          window.location.href = '/hld/';
+        },
+      },
+      {
         id: 'act-resume',
         group: 'Actions',
         label: 'View Resume',

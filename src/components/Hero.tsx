@@ -80,8 +80,8 @@ export function Hero() {
               </span>
             </div>
 
-            {/* Resume CTA */}
-            <div className="flex items-center justify-center pt-1 md:justify-start">
+            {/* Resume & Visual HLD CTAs */}
+            <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1 md:justify-start">
               <a
                 href={portfolioData.resumeUrl}
                 target="_blank"
@@ -91,6 +91,17 @@ export function Hero() {
               >
                 <FileText className="h-4 w-4" aria-hidden="true" />
                 <span>Resume</span>
+                <ArrowUpRight
+                  className="h-3.5 w-3.5 opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </a>
+              <a
+                href="/hld/"
+                aria-label="Explore Visual High-Level System Design Animated Lessons"
+                className="group inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-zinc-200/90 bg-white/85 px-4 text-sm font-medium text-zinc-900 shadow-2xs transition-all hover:border-emerald-500/50 hover:text-emerald-700 dark:border-white/[0.12] dark:bg-white/[0.04] dark:text-zinc-100 dark:hover:border-emerald-400/50 dark:hover:text-emerald-300"
+              >
+                <span>Visual HLD Lessons</span>
                 <ArrowUpRight
                   className="h-3.5 w-3.5 opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   aria-hidden="true"

@@ -1,0 +1,255 @@
+// ============================================================================
+// COPY THIS FILE TO: src/hld/lessons/<slug>.ts
+// DO NOT LEAVE ANY PLACEHOLDERS. RUN `npm run validate:hld && npm run build`.
+// ============================================================================
+import type { HldLesson } from '../types';
+
+export const REPLACE_CAMEL_CASE_LESSON: HldLesson = {
+  // RULE: lowercase kebab-case matching filename & CURRICULUM_ROADMAP.md
+  slug: 'replace-with-slug',
+  // RULE: unique integer matching CURRICULUM_ROADMAP.md
+  lessonNumber: 99,
+  // RULE: 'fundamentals' | 'scaling' | 'storage' | 'reliability' | 'messaging' | 'case-studies'
+  moduleId: 'scaling',
+  // RULE: 30-65 chars, concrete H1 containing core topic
+  title: 'Replace With Clear H1 Lesson Title',
+  // RULE: 85-155 chars, concrete mechanism + outcome
+  subtitle:
+    'Replace with a sharp 1-sentence subtitle naming the key components, bottleneck, and architectural solution.',
+  // RULE: 'Beginner' | 'Intermediate' | 'Advanced'
+  difficulty: 'Intermediate',
+  // RULE: 45-80 words summarizing what the user will animate and learn
+  summary:
+    'Write 45-80 words explaining the end-to-end architecture covered in this animated lesson, the production problem it solves, and the exact trade-offs and math covered below.',
+
+  seo: {
+    // RULE: STRICTLY 45-65 characters. Include primaryKeyword + " | Kshitij"
+    metaTitle: 'Primary Keyword Visual Guide: Animated HLD | Kshitij',
+    // RULE: STRICTLY 135-165 characters. Include primaryKeyword + "animated" + key concepts
+    metaDescription:
+      'Step-by-step animated visual guide to <Primary Keyword>. Learn architecture hops, production failure modes, capacity math, and system design trade-offs.',
+    primaryKeyword: 'replace with primary keyword',
+    // RULE: 4 to 6 distinct long-tail search phrases
+    secondaryKeywords: [
+      'secondary keyword one',
+      'secondary keyword two',
+      'secondary keyword three',
+      'secondary keyword four',
+    ],
+    // RULE: YYYY-MM-DD
+    publishedAt: '2026-12-03',
+    updatedAt: '2026-12-03',
+    readingTimeMinutes: 9,
+  },
+
+  reel: {
+    // RULE: 5-11 words, high curiosity/tension hook for first 3 seconds of 9:16 video
+    hook: 'Why <Painful Bug> Breaks Production at 100K RPM',
+    // RULE: max 20 chars, match lessonNumber
+    tag: 'HLD VISUAL · 99',
+    // RULE: max 65 chars, end with ikshitij.com/hld
+    cta: 'Interactive diagram & math at ikshitij.com/hld',
+    // RULE: 'emerald' | 'blue' | 'amber' | 'rose'
+    accent: 'emerald',
+  },
+
+  diagram: {
+    ariaTitle: 'Animated system architecture diagram of <Topic>',
+    ariaDescription:
+      'Pictorial architecture diagram illustrating <components> and how traffic flows under normal load and failure.',
+    // RULE: Use Pattern A or B rectangles from CONTENT_CREATION_PLAYBOOK.md Section 4
+    zones: [
+      {
+        id: 'zone-edge',
+        label: 'EDGE / GATEWAY',
+        x: 245,
+        y: 34,
+        width: 200,
+        height: 432,
+        reel: { x: 24, y: 142, width: 492, height: 112 },
+        tone: 'blue',
+      },
+      {
+        id: 'zone-core',
+        label: 'COMPUTE TIER',
+        x: 485,
+        y: 34,
+        width: 200,
+        height: 432,
+        reel: { x: 24, y: 276, width: 492, height: 136 },
+        tone: 'emerald',
+      },
+      {
+        id: 'zone-data',
+        label: 'DATA TIER',
+        x: 725,
+        y: 34,
+        width: 210,
+        height: 432,
+        reel: { x: 24, y: 434, width: 492, height: 158 },
+        tone: 'amber',
+      },
+    ],
+    // RULE: 5-8 nodes. ONLY pick pos & reelPos from Section 4 slot tables!
+    // RULE: label <= 18 chars, sublabel <= 22 chars.
+    // RULE: icon MUST be one of the 18 values in NodeIconType (Playbook Section 5).
+    nodes: [
+      {
+        id: 'client',
+        label: 'Client App',
+        sublabel: 'HTTPS Requests',
+        icon: 'browser',
+        pos: { x: 115, y: 250 },
+        reelPos: { x: 270, y: 68 },
+        inspector: {
+          role: 'Explain this component role in 1 concrete sentence.',
+          examples: ['Tool A', 'Tool B', 'Tool C'],
+          bottleneck: 'Explain the #1 failure mode or bottleneck.',
+          scalingTip: 'Give 1 actionable production scaling tip.',
+        },
+      },
+      // ... Add 4-7 more nodes using non-overlapping slots from Playbook Section 4!
+    ],
+    // RULE: 4-9 edges. Every `from` and `to` MUST match an ID in `nodes` above.
+    edges: [
+      { id: 'e-1', from: 'client', to: 'client', label: 'Replace', curve: 0, reelCurve: 0 },
+    ],
+  },
+
+  // RULE: 5 or 6 steps (min 4, max 8). Follow 5-Act Arc:
+  // 1: Problem/Baseline -> 2: Core Mechanism -> 3: Happy Path -> 4: Stress/Failure -> 5: Scaled Safeguard
+  steps: [
+    {
+      id: 'step-1',
+      stepNumber: 1,
+      title: 'Step 1: Describe What Happens First',
+      // RULE: MAX 16 words (ideal 9-13 words)
+      reelCaption: 'Short punchy narration caption for 9:16 Reels.',
+      // RULE: 3.5 to 7.0 seconds (total across all steps: 22-45s)
+      reelDurationSec: 4.5,
+      // RULE: 50-95 words, concrete technical prose
+      explanation:
+        'Write 50-95 words describing exact packet flow, latency or failure mechanics, and why this step matters in production.',
+      // RULE: 14-28 words single engineering insight
+      takeaway: 'Concise senior-level engineering rule of thumb for this step.',
+      // RULE: Every key MUST exist in diagram.nodes
+      nodeStates: {
+        client: 'active',
+      },
+      // RULE: badge text <= 18 chars
+      nodeBadges: {
+        client: { text: 'STATUS BADGE', tone: 'emerald' },
+      },
+      // RULE: Every ID MUST exist in diagram.edges
+      activeEdges: ['e-1'],
+      // RULE: 1-4 packets per step; label <= 18 chars
+      packets: [
+        { id: 'p-1', edgeId: 'e-1', label: 'GET /api', tone: 'emerald', durationSec: 1.5 },
+      ],
+      // RULE: Exactly 4 telemetry metrics that change meaningfully across steps
+      metrics: [
+        { label: 'Latency p99', value: '42 ms', delta: 'Baseline', trend: 'good' },
+        { label: 'Throughput', value: '10K RPS', delta: 'Steady', trend: 'good' },
+        { label: 'Error Rate', value: '0.01%', delta: 'SLA OK', trend: 'good' },
+        { label: 'DB Load', value: '22%', delta: 'Headroom', trend: 'good' },
+      ],
+    },
+    // ... Add steps 2 through 5 (or 6)
+  ],
+
+  // RULE: 3 sections (min 2), include at least 1 real codeSnippet (Go/SQL/Lua/HTTP/YAML)
+  deepDive: [
+    {
+      id: 'section-1',
+      heading: 'Concrete Technical H2 Heading',
+      paragraphs: [
+        'Paragraph 1 (70-110 words) with real engineering depth and concrete numbers.',
+        'Paragraph 2 (70-110 words) explaining real-world tradeoffs and pitfalls.',
+      ],
+      bulletPoints: [
+        { title: 'Specific Pattern or Pitfall', detail: 'Concrete 25-45 word explanation.' },
+        { title: 'Specific Pattern or Pitfall 2', detail: 'Concrete 25-45 word explanation.' },
+      ],
+      codeSnippet: {
+        language: 'go',
+        title: 'Production Config or Implementation Snippet',
+        code: `// Real, concise, idiomatic snippet (10-22 lines)`,
+      },
+    },
+  ],
+
+  // RULE: >= 3 assumptions, >= 3 calculations with explicit formulas and concrete numbers
+  capacityMath: {
+    heading: 'Back-of-the-Envelope Capacity Sizing (<Scale>)',
+    scenario: 'Describe concrete traffic scale, payload size, and SLA target.',
+    assumptions: [
+      'Assumption 1 with exact unit',
+      'Assumption 2 with exact unit',
+      'Assumption 3 with exact unit',
+    ],
+    calculations: [
+      { label: 'Metric 1', formula: 'A × B = C', result: 'Concrete result' },
+      { label: 'Metric 2', formula: 'D ÷ E = F', result: 'Concrete result' },
+      { label: 'Metric 3', formula: 'G × H = I', result: 'Concrete result' },
+    ],
+    conclusion: 'Summarize what the math proves architecturally.',
+  },
+
+  // RULE: 4-5 columns, 4-5 rows. EVERY row MUST have exact same length as columns!
+  comparison: {
+    heading: 'Architecture Approaches Compared',
+    summary: '1-2 sentences framing when to pick each option.',
+    columns: ['Approach', 'Latency', 'Complexity', 'Best Use Case', 'Primary Trade-off'],
+    rows: [
+      ['Option A', '1-2 ms', 'Low', 'Use case A', 'Trade-off A'],
+      ['Option B', '5-15 ms', 'Medium', 'Use case B', 'Trade-off B'],
+      ['Option C', '20-50 ms', 'High', 'Use case C', 'Trade-off C'],
+      ['Option D', 'Sub-ms', 'Medium', 'Use case D', 'Trade-off D'],
+    ],
+  },
+
+  // RULE: >=2 whenToUse, >=2 whenToAvoid, >=5 keyNumbers (6 ideal), >=3 commonMistakes
+  cheatSheet: {
+    whenToUse: ['Concrete trigger 1', 'Concrete trigger 2', 'Concrete trigger 3'],
+    whenToAvoid: ['Anti-pattern 1', 'Anti-pattern 2'],
+    keyNumbers: [
+      { label: 'Number 1', value: 'Value 1' },
+      { label: 'Number 2', value: 'Value 2' },
+      { label: 'Number 3', value: 'Value 3' },
+      { label: 'Number 4', value: 'Value 4' },
+      { label: 'Number 5', value: 'Value 5' },
+      { label: 'Number 6', value: 'Value 6' },
+    ],
+    commonMistakes: ['Mistake 1', 'Mistake 2', 'Mistake 3'],
+  },
+
+  // RULE: 2-3 scenario questions, EXACTLY 4 options each, explanation >= 20 words
+  quiz: [
+    {
+      id: 'q1',
+      prompt: 'Realistic production incident or interview scenario question?',
+      options: ['Option A', 'Option B', 'Option C', 'Option D'],
+      correctIndex: 1,
+      explanation: 'At least 20 words explaining why the correct option works and why distractors fail.',
+    },
+    {
+      id: 'q2',
+      prompt: 'Second realistic trade-off question?',
+      options: ['Option A', 'Option B', 'Option C', 'Option D'],
+      correctIndex: 2,
+      explanation: 'At least 20 words explaining the exact engineering reasoning.',
+    },
+  ],
+
+  // RULE: 5-6 FAQs targeting People-Also-Ask search queries. Each answer >= 30 words!
+  faqs: [
+    { question: 'Direct question 1?', answer: 'Write 35-60 words starting with a direct answer in sentence one, followed by concrete production detail.' },
+    { question: 'Direct question 2?', answer: 'Write 35-60 words starting with a direct answer in sentence one, followed by concrete production detail.' },
+    { question: 'Direct question 3?', answer: 'Write 35-60 words starting with a direct answer in sentence one, followed by concrete production detail.' },
+    { question: 'Direct question 4?', answer: 'Write 35-60 words starting with a direct answer in sentence one, followed by concrete production detail.' },
+    { question: 'Direct question 5?', answer: 'Write 35-60 words starting with a direct answer in sentence one, followed by concrete production detail.' },
+  ],
+
+  // RULE: 2-3 slugs of ALREADY PUBLISHED lessons in src/hld/lessons/index.ts
+  relatedSlugs: ['how-a-request-travels', 'consistent-hashing'],
+};

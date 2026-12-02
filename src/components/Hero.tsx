@@ -87,7 +87,7 @@ export function Hero({ onOpenResume }: HeroProps) {
                   <span className="relative w-full text-left text-gray-900 transition-colors duration-200 ease-in-out group-hover:text-gray-900 dark:text-gray-100 dark:group-hover:text-gray-100">
                     <span className="flex items-center gap-2">
                       <FileText className="h-4 w-4" aria-hidden="true" />
-                      Resume
+                      View Resume
                     </span>
                   </span>
                 </a>
@@ -99,7 +99,7 @@ export function Hero({ onOpenResume }: HeroProps) {
                   className="inline-flex items-center gap-2 rounded-md border border-gray-200 bg-white px-5 py-3 font-medium text-gray-800 shadow-xs transition-colors hover:bg-gray-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:hover:bg-gray-800"
                 >
                   <Download className="h-4 w-4" aria-hidden="true" />
-                  Download PDF
+                  Download
                 </a>
               </div>
             </div>

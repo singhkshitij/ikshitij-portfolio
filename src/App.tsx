@@ -17,8 +17,14 @@ function isResumePath(pathname: string): boolean {
   return pathname.replace(/\/+$/, '') === '/resume';
 }
 
-export default function App() {
-  const [route, setRoute] = useState<string>(() => window.location.pathname);
+interface AppProps {
+  initialPath?: string;
+}
+
+export default function App({ initialPath }: AppProps = {}) {
+  const [route, setRoute] = useState<string>(() =>
+    initialPath ?? (typeof window !== 'undefined' ? window.location.pathname : '/')
+  );
 
   useEffect(() => {
     const onPopState = () => setRoute(window.location.pathname);

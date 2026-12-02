@@ -1,4 +1,46 @@
+# Standard Search & AI Answer Engine Crawlers — Full Access
 User-agent: *
 Allow: /
 
+# Major Search Crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# AI Search & Answer Engine Crawlers (AEO)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Sitemap & LLM Discovery
 Sitemap: https://ikshitij.com/sitemap.xml
+# LLM Context: https://ikshitij.com/llms.txt
+# Full LLM Context: https://ikshitij.com/llms-full.txt

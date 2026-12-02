@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ArrowLeft,
   Award,
@@ -36,7 +36,10 @@ function SectionHeading({
 }
 
 export function ResumePage({ onNavigateHome }: ResumePageProps) {
+  const [mounted, setMounted] = useState(false);
+
   useEffect(() => {
+    setMounted(true);
     const prevTitle = document.title;
     document.title = `${portfolioData.name} — Resume`;
     window.scrollTo(0, 0);
@@ -45,7 +48,9 @@ export function ResumePage({ onNavigateHome }: ResumePageProps) {
     };
   }, []);
 
-  const emailFull = `${portfolioData.emailUser}@${portfolioData.emailDomain}`;
+  const emailText = mounted
+    ? `${portfolioData.emailUser}@${portfolioData.emailDomain}`
+    : portfolioData.emailDisplay;
 
   return (
     <div className="min-h-screen bg-gray-100 py-6 text-gray-900 antialiased sm:py-10 print:min-h-0 print:bg-white print:py-0">
@@ -106,12 +111,16 @@ export function ResumePage({ onNavigateHome }: ResumePageProps) {
               <strong className="font-semibold text-gray-900">
                 Email address:
               </strong>{' '}
-              <a
-                href={`mailto:${emailFull}`}
-                className="text-gray-800 hover:underline"
-              >
-                {emailFull}
-              </a>
+              {mounted ? (
+                <a
+                  href={`mailto:${emailText}`}
+                  className="text-gray-800 hover:underline"
+                >
+                  {emailText}
+                </a>
+              ) : (
+                <span className="text-gray-800">{emailText}</span>
+              )}
             </span>
             <span>
               <strong className="font-semibold text-gray-900">Web:</strong>{' '}

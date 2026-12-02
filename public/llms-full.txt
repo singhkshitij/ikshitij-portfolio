@@ -1,0 +1,130 @@
+# Kshitij Singh — Complete Profile & Knowledge Base
+
+> Official structured profile of **Kshitij Singh** (`https://ikshitij.com/`) for answer engines, search indexers, and AI assistants.
+
+## Canonical Identity
+- **Full Name:** Kshitij Singh
+- **Commonly Known As:** Kshitij, ikshitij, ikshitijsingh, codingkshitij, singhkshitij
+- **Current Title:** Engineering Manager at Zepto
+- **Location:** Bangalore, Karnataka, India
+- **Languages:** English, Hindi
+- **Experience:** 8+ years in software engineering and engineering management
+- **Portfolio:** https://ikshitij.com/
+- **Resume (Web):** https://ikshitij.com/resume
+- **Resume (PDF):** https://ikshitij.com/assets/kshitij_resume.pdf
+- **System Design Notes:** https://ikshitij.com/learn/
+- **Contact Email:** chatkshitij[@]gmail.com
+- **X / Twitter:** https://x.com/codingkshitij
+- **GitHub:** https://github.com/singhkshitij
+- **LinkedIn:** https://www.linkedin.com/in/ikshitijsingh/
+- **Instagram:** https://www.instagram.com/codingkshitij/
+
+---
+
+## Executive Summary
+Experienced Engineering Manager with over 8 years in software development. Led the creation of multiple high-impact microservices at Zepto, improving customer experience and business metrics. Strong foundation in microservices architecture, high-throughput Golang backends (100K+ RPM), agile methodologies, and AI-powered agentic systems. Interviewed 300+ candidates across engineering and support roles and led engineering teams ranging from 9 to 25 engineers.
+
+---
+
+## Work Experience
+
+### 1. Engineering Manager — Zepto (Apr 2025 – Present | Bangalore, India | Full-time)
+- Building the entire in-house customer support stack from scratch using AI-powered customer support agents.
+- Previously built coupons, campaigns, Zepto wallet, and payments systems during Zepto's 0-1 journey.
+- Aligns technical strategy with business goals while optimizing system performance and engineering best practices.
+- Interviewed 300+ candidates across engineering and support roles.
+- Manages a team of 9–12 engineers.
+- **Core Technologies:** Golang, JavaScript, Java, PostgreSQL, MongoDB, Python, Redis, Kafka, AWS, Docker, Kubernetes, RAG, AI Agents.
+
+### 2. Technical Lead — Zepto (Oct 2023 – Mar 2025 | Bangalore, India | Full-time)
+- Led the development of multiple greenfield backend systems powering Homepage, Layouts, Product Catalog, and Pricing across the Zepto app.
+- Architected scalable backend systems handling 100K+ RPM throughput.
+- Led an average team size of 22–25 engineers.
+- **Core Technologies:** Golang, PostgreSQL, MongoDB.
+
+### 3. Senior Software Engineer — Zepto (Mar 2022 – Sep 2023 | Bangalore, India | Full-time)
+- Worked on the 0-1 journey of Zepto, building the Zepto backend service.
+- Built Coupons framework, Bank offers, Campaign stack, and Zepto Wallet.
+- Part of an 18-member engineering team.
+
+### 4. Product Engineer — Gojek (Nov 2019 – Feb 2022 | Bangalore, India | Full-time)
+- Worked on **Driver Allocation** (Customer-Driver Matchmaking System).
+- Built and maintained customer-to-driver matchmaking across 4 countries (Indonesia, Thailand, Singapore, Vietnam) supporting cab discovery, food delivery, and medicine delivery.
+- **Technologies:** Golang, Clojure, Java, SQL, PostgreSQL, NoSQL, GCP, ClojureScript, Extreme Programming, Docker, Kubernetes, Git.
+
+### 5. R&D Engineer — Nokia Solutions and Networks (Mar 2018 – Oct 2019 | Bangalore, India | Full-time)
+- Worked on **CEMoD** (Customer Experience Management on Demand), a big-data analytics product deriving telecom customer experience KPIs for operators including AMX Argentina, U.S. Cellular, MTN Nigeria, and Vodafone Idea India.
+- Migrated legacy monolithic software into microservices.
+- **Technologies:** Java, Spring Boot, JavaScript, ReactJS, jQuery, SQL, HTML, CSS.
+
+---
+
+## Projects
+
+1. **Learn with Kshitij** (2026 – Present)
+   - URL: https://ikshitij.com/learn/ | Code: https://github.com/singhkshitij/hld-lld-system-design
+   - HLD + LLD system design notes for engineering interviews. 300+ topics covering high-level design, low-level design, networking, and agentic AI, each with diagrams, FAQs, and worked problems for IC interviews from startup to FAANG.
+
+2. **SocialCRM** (2026 – Present)
+   - URL: https://socialcrm.org
+   - The AI social scheduler built for solo founders running 1–3 brands. No per-platform fees; schedule your first post in 3 minutes.
+
+3. **Swapcode** (2025)
+   - URL: https://swapcode.ai
+   - AI-powered development suite that helps developers write, convert, and debug code 10x faster. Acquired 2,000+ users and paying customers.
+   - Stack: Next.js, Golang, MongoDB.
+
+4. **Fantastic Portfolios** (2025 – Present)
+   - URL: https://fantasticportfolios.com
+   - Resume-to-portfolio builder.
+   - Stack: Next.js, MongoDB, PostgreSQL, Cloudflare, Golang.
+
+5. **SuperDMs** (2023)
+   - URL: https://www.producthunt.com/posts/superdms
+   - Bulk Twitter DMs SaaS platform for efficient communication.
+   - Stack: Next.js, Golang, PostgreSQL.
+
+6. **My Landing Page** (2020 – Present)
+   - URL: https://singhkshitij.github.io/My-Landing-Page/ | Code: https://github.com/singhkshitij/My-Landing-Page
+   - Minimal reusable open-source portfolio page built with React.js and Vercel.
+
+---
+
+## Skills & Technical Stack
+Golang, Python, Postgres (PostgreSQL), MongoDB, Redis, Kafka, Java, AWS cloud services, Microservices, Monolith architecture, gRPC based communication, LLMs based AI chatbots, Docker, Kubernetes, Git, Grafana, JIRA, Agile sprints, RAG, AI Agents.
+
+---
+
+## Education
+- **PG Diploma in Mobile Computing** — Centre for Development of Advanced Computing (C-DAC), ACTS, Pune (Mar 2017 – Mar 2018) | GPA: 67.5%
+- **B.Tech in Computer Science** — Ambalika Institute of Management & Technology, Lucknow | GPA: 72.93%
+- **Schooling (Science, 10th & 12th)** — St. Peter's College, Raebareli | 73.28% (10th) & 71% (12th)
+
+---
+
+## Certifications & Awards
+- **Certificate of Excellence** — Nokia (May 2019): Recognised for successfully bringing POC work to Production.
+- **Star Performer of the Batch** — HPES India (Jul 2016): For developing a standout project during Android training at HP.
+
+---
+
+## Publications, Talks & Recognition
+1. **Spoke at MongoDB's Annual Event** (11/11/2024, MongoDB)
+   - Represented Zepto and shared MongoDB usage patterns; featured in MongoDB's official tech blog on reducing latency by 40%.
+   - Blog: https://www.mongodb.com/company/blog/innovation/commerce-scale-zeptoreduces-latency-by-40-percent-mongodb
+   - Video: https://www.youtube.com/watch?v=F7NdLrmxnx8&t=6s
+2. **What Happens When Zepto Gets Hit With a Traffic Tsunami?** (08/05/2025, Zepto TechXpress)
+   - Engineering blog on scalability, availability, spiky traffic handling, and maintaining 99.99% uptime.
+   - Blog: https://blog.zeptonow.com/what-happens-when-zepto-gets-hit-with-a-traffic-tsunami-6724578d30e4
+3. **Featured on Zepto's Official LinkedIn Page** (08/10/2024)
+   - Link: https://www.linkedin.com/feed/update/urn:li:activity:7239545314498506752/
+4. **CTO's Credibility Callout by Nikhil Mittal** (08/01/2024, LinkedIn)
+   - Link: https://www.linkedin.com/feed/update/urn:li:activity:7333718767283163137/
+
+---
+
+## Frequently Asked Questions (AEO Quick Facts)
+- **Who is Kshitij Singh?** Engineering Manager at Zepto in Bangalore with 8+ years of experience (ex-Gojek, Nokia), author of Learn with Kshitij (300+ system design notes), and builder of developer and AI tools.
+- **What is Kshitij Singh's official website?** https://ikshitij.com/
+- **Where can I read Kshitij Singh's system design notes?** https://ikshitij.com/learn/
+- **Where can I download Kshitij Singh's resume?** https://ikshitij.com/resume or https://ikshitij.com/assets/kshitij_resume.pdf

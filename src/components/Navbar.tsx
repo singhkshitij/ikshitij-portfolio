@@ -35,7 +35,9 @@ export function Navbar({ onNavigateResume }: NavbarProps) {
   const [activeSection, setActiveSection] = useState<string>('hero');
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [isDark, setIsDark] = useState<boolean>(() =>
-    document.documentElement.classList.contains('dark')
+    typeof document !== 'undefined'
+      ? document.documentElement.classList.contains('dark')
+      : true
   );
   const toggleButtonRef = useRef<HTMLButtonElement>(null);
 

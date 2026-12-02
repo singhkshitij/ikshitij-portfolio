@@ -17,7 +17,11 @@ const socialIconMap: Record<SocialLink['platform'], typeof Twitter> = {
   Instagram,
 };
 
-export function Hero() {
+interface HeroProps {
+  onOpenResume?: () => void;
+}
+
+export function Hero({ onOpenResume }: HeroProps) {
   return (
     <section id="hero" aria-label="Introduction to Kshitij Singh" className="mb-14 md:mb-16">
       <div className="flex flex-col items-center gap-6 sm:gap-8 md:flex-row md:items-start md:justify-between">
@@ -63,9 +67,13 @@ export function Hero() {
               <div className="mt-6 flex justify-center md:justify-start">
                 <a
                   href={portfolioData.resumeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Download Kshitij Singh's Resume (PDF)"
+                  onClick={(e) => {
+                    if (onOpenResume) {
+                      e.preventDefault();
+                      onOpenResume();
+                    }
+                  }}
+                  aria-label="View Kshitij Singh's Resume"
                   className="group relative flex cursor-pointer items-center overflow-hidden rounded-md bg-gray-100 px-6 py-3 font-medium transition-all dark:bg-gray-800"
                 >
                   <span className="absolute top-0 right-0 inline-block h-4 w-4 rounded bg-gray-300 transition-all duration-500 ease-in-out group-hover:-mt-4 group-hover:-mr-4 dark:bg-gray-700">

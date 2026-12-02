@@ -1,0 +1,16 @@
+{
+  "name": "Kshitij Singh — Portfolio",
+  "short_name": "Kshitij Singh",
+  "description": "Official portfolio of Kshitij Singh (Kshitij), Engineering Manager, Builder & System Design Author.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#030712",
+  "theme_color": "#030712",
+  "icons": [
+    {
+      "src": "/assets/kshitij.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

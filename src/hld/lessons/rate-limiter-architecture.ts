@@ -6,30 +6,29 @@ export const rateLimiterArchitectureLesson: HldLesson = {
   moduleId: 'reliability',
   title: 'How a Distributed Rate Limiter Works at 100K+ RPM',
   subtitle:
-    'Stop traffic tsunamis, bots, and noisy neighbors using API Gateways, Redis Token Buckets, atomic Lua scripts, and HTTP 429 headers.',
+    'Block traffic tsunamis, bots, and noisy neighbors using API Gateways, atomic Redis Lua Token Buckets, and HTTP 429 headers.',
   difficulty: 'Intermediate',
   summary:
-    'See how production distributed rate limiters protect backend services during 10× traffic spikes. Step visually through token bucket refill mechanics, atomic Redis Lua execution to stop race conditions, HTTP 429 rejection at the gateway, and fail-open resilience when Redis degrades.',
+    'Walk through a production distributed rate limiter handling 100K+ RPM. See how Token Bucket refill works inside one atomic Redis Lua script, how gateways drop floods with HTTP 429, and how to handle Redis outages safely.',
   seo: {
-    metaTitle: 'Distributed Rate Limiter System Design: Animated HLD | Kshitij',
+    metaTitle: 'Distributed Rate Limiter System Design: HLD | Kshitij',
     metaDescription:
-      'Visual animated system design of a Distributed Rate Limiter at 100K+ RPM. Learn Token Bucket vs Sliding Window, atomic Redis Lua scripts, and HTTP 429 protection.',
+      'Visual animated guide to Distributed Rate Limiters at 100K+ RPM. Compare Token Bucket vs Sliding Window, atomic Redis Lua scripts, and fail-open resilience.',
     primaryKeyword: 'distributed rate limiter system design',
     secondaryKeywords: [
       'token bucket vs leaky bucket',
       'redis lua rate limiter',
       'api gateway rate limiting architecture',
       'HTTP 429 retry-after system design',
-      'sliding window counter rate limiter',
     ],
     publishedAt: '2026-12-03',
     updatedAt: '2026-12-03',
-    readingTimeMinutes: 10,
+    readingTimeMinutes: 7,
   },
   reel: {
     hook: 'How One Bot Script Takes Down a 100K RPM API',
     tag: 'HLD VISUAL · 13',
-    cta: 'Interactive Redis Token Bucket walkthrough at ikshitij.com/hld',
+    cta: 'Interactive Redis Token Bucket at ikshitij.com/hld',
     accent: 'rose',
   },
   diagram: {
@@ -77,10 +76,10 @@ export const rateLimiterArchitectureLesson: HldLesson = {
         pos: { x: 126, y: 155 },
         reelPos: { x: 145, y: 76 },
         inspector: {
-          role: 'Everyday mobile and web shoppers sending normal request volumes within configured quotas.',
-          examples: ['iOS / Android Apps', 'Authenticated Browsers'],
-          bottleneck: 'Without per-user/IP rate limits, legitimate users suffer 503 timeouts when a single noisy neighbor saturates the cluster.',
-          scalingTip: 'Always isolate rate-limit keys by user_id (authenticated) or subnet/API key rather than one global bucket.',
+          role: 'Normal mobile and web shoppers sending steady traffic within quota.',
+          examples: ['iOS / Android Apps', 'Browsers'],
+          bottleneck: 'Without per-user limits, real buyers hit 503 timeouts when one scraper saturates the pool.',
+          scalingTip: 'Key limits by authenticated user_id or API key instead of one shared IP.',
         },
       },
       {
@@ -91,10 +90,10 @@ export const rateLimiterArchitectureLesson: HldLesson = {
         pos: { x: 126, y: 345 },
         reelPos: { x: 395, y: 76 },
         inspector: {
-          role: 'Price scrapers, credential-stuffing bots, or buggy client retry loops sending 10–50× normal request volume.',
-          examples: ['Automated Scrapers', 'Runaway Mobile Retry Loops', 'Flash-Sale Bots'],
-          bottleneck: 'Unchecked spikes exhaust backend worker threads, database connections, and downstream paid LLM/SMS quotas.',
-          scalingTip: 'Reject abusive traffic as early as possible (CDN WAF + API Gateway) before it touches business microservices.',
+          role: 'Price scrapers, credential-stuffing bots, or broken client retry loops.',
+          examples: ['Scrapers', 'Buggy Mobile Retries', 'Flash-Sale Bots'],
+          bottleneck: 'Floods exhaust worker threads, DB pools, and paid SMS/LLM budgets in seconds.',
+          scalingTip: 'Drop bad traffic at the CDN WAF or API Gateway before it enters your VPC.',
         },
       },
       {
@@ -105,10 +104,10 @@ export const rateLimiterArchitectureLesson: HldLesson = {
         pos: { x: 382, y: 248 },
         reelPos: { x: 270, y: 222 },
         inspector: {
-          role: 'Intercepts every inbound HTTP request, extracts the limit key (user_id, IP, route), and enforces allow/drop decisions.',
-          examples: ['Envoy Ratelimit', 'Kong Gateway', 'NGINX / Go Middleware'],
-          bottleneck: 'Adding a synchronous network hop to Redis on every request requires strict timeouts (<5ms) so the limiter never slows the API.',
-          scalingTip: 'Load rules asynchronously into local gateway RAM and evaluate Redis counters over pipelined/persistent TCP pools.',
+          role: 'Extracts the rate-limit key (user_id, IP, route) and enforces allow/drop decisions.',
+          examples: ['Envoy', 'Kong', 'NGINX / Go Middleware'],
+          bottleneck: 'A slow synchronous Redis call adds latency to every API request.',
+          scalingTip: 'Keep rules in local gateway RAM and cap Redis calls with a strict 3–5ms timeout.',
         },
       },
       {
@@ -119,10 +118,10 @@ export const rateLimiterArchitectureLesson: HldLesson = {
         pos: { x: 562, y: 148 },
         reelPos: { x: 145, y: 356 },
         inspector: {
-          role: 'Stores shared token counts and refill timestamps across all stateless API Gateway instances in RAM.',
+          role: 'Holds shared token counts and refill timestamps across all gateway pods in RAM.',
           examples: ['Redis Cluster', 'Valkey', 'Dragonfly'],
-          bottleneck: 'Naive GET-then-SET across multiple gateway pods creates race conditions allowing 2–5× limit bypasses.',
-          scalingTip: 'Execute refill + decrement inside a single atomic Redis Lua script (EVALSHA) so check-and-update is strictly serialized.',
+          bottleneck: 'Separate GET then SET calls across pods create race conditions that leak 2–5x past the limit.',
+          scalingTip: 'Run refill and decrement inside one atomic Redis Lua script (EVALSHA).',
         },
       },
       {
@@ -133,10 +132,10 @@ export const rateLimiterArchitectureLesson: HldLesson = {
         pos: { x: 562, y: 356 },
         reelPos: { x: 395, y: 356 },
         inspector: {
-          role: 'Defines per-endpoint quotas (e.g., 100 req/min on /checkout, 5 req/min on /otp) synced to gateway memory.',
-          examples: ['etcd / Consul', 'GitOps YAML Config', 'S3 + Polling'],
-          bottleneck: 'Querying rules from disk per request would add huge latency; rules must stay hot in local gateway memory.',
-          scalingTip: 'Push dynamic emergency throttle overrides within 5 seconds during live production incidents.',
+          role: 'Stores per-route limits (100/min on /checkout, 5/min on /otp) synced into gateway RAM.',
+          examples: ['etcd', 'Consul', 'GitOps YAML'],
+          bottleneck: 'Fetching rules over the network per request wastes latency.',
+          scalingTip: 'Support hot-reloading emergency throttles within 5 seconds during incidents.',
         },
       },
       {
@@ -147,10 +146,10 @@ export const rateLimiterArchitectureLesson: HldLesson = {
         pos: { x: 814, y: 168 },
         reelPos: { x: 145, y: 526 },
         inspector: {
-          role: 'Core revenue-critical microservice executing checkout, pricing, and inventory operations.',
-          examples: ['Checkout Service', 'Pricing API', 'OTP / Auth Service'],
-          bottleneck: 'Expensive downstream calls (DB writes, payment gateways) collapse fast when concurrency exceeds capacity.',
-          scalingTip: 'Combine outer edge rate limiting with inner service concurrency limits (adaptive load shedding).',
+          role: 'Revenue-critical microservice running checkout, pricing, and stock checks.',
+          examples: ['Checkout API', 'Pricing Service', 'Auth / OTP'],
+          bottleneck: 'Heavy DB writes and third-party calls fall over fast once concurrency crosses capacity.',
+          scalingTip: 'Pair outer gateway rate limits with inner concurrency limits (adaptive load shedding).',
         },
       },
       {
@@ -161,10 +160,10 @@ export const rateLimiterArchitectureLesson: HldLesson = {
         pos: { x: 814, y: 345 },
         reelPos: { x: 395, y: 526 },
         inspector: {
-          role: 'Durable transactional database storing orders, payments, and stock counts.',
-          examples: ['PostgreSQL', 'MongoDB Cluster'],
-          bottleneck: 'Once connection pool saturation hits 100%, latency spikes vertically and recovery takes minutes.',
-          scalingTip: 'Rate limiting keeps DB CPU inside the 40–60% safe operating zone even during a 20× traffic tsunami.',
+          role: 'Durable transactional store for orders, payments, and inventory.',
+          examples: ['PostgreSQL', 'MongoDB'],
+          bottleneck: 'Once the connection pool hits 100%, latency spikes vertically and takes minutes to drain.',
+          scalingTip: 'Edge throttling keeps DB CPU inside the safe 40–60% band even during a 20x surge.',
         },
       },
     ],
@@ -181,12 +180,12 @@ export const rateLimiterArchitectureLesson: HldLesson = {
     {
       id: 'rl-unprotected',
       stepNumber: 1,
-      title: 'Step 1: Traffic Tsunami Without Rate Limiting',
+      title: '1. Traffic tsunami without a rate limiter',
       reelCaption: 'A 40K RPS scraper flood hits your API and starves real users.',
       reelDurationSec: 5,
       explanation:
-        'During a flash sale or scraper attack, abusive traffic surges to 40,000 RPS alongside 2,000 RPS of paying customers. Without a rate limiter at the API Gateway, every single request flows straight into the Order Service and Primary Database. Connection pools hit 100%, latency balloons past 8 seconds, and real customers see 503 Service Unavailable errors.',
-      takeaway: 'An unprotected backend treats a malicious scraper and a paying checkout user identically — taking everyone down together.',
+        'A scraper surge hits 40,000 RPS alongside 2,000 RPS of real buyers. With no limiter at the gateway, every call flows straight into Order Service and Postgres. Connection pools hit 100%, p99 passes 8 seconds, and paying users see 503 errors.',
+      takeaway: 'Without edge throttling, a scraper and a paying checkout compete for the same DB connections.',
       nodeStates: {
         users: 'warning',
         bots: 'error',
@@ -209,21 +208,21 @@ export const rateLimiterArchitectureLesson: HldLesson = {
         { id: 'p-d1', edgeId: 'svc-db', label: '503 Timeout', tone: 'rose', durationSec: 1.2, delaySec: 0.6 },
       ],
       metrics: [
-        { label: 'Inbound Traffic', value: '42,000 RPS', delta: '21× Normal', trend: 'bad' },
+        { label: 'Inbound Traffic', value: '42,000 RPS', delta: '21x Normal', trend: 'bad' },
         { label: 'Legit User p99', value: '8,400 ms', delta: '503 Failures', trend: 'bad' },
         { label: 'DB Connections', value: '500 / 500', delta: 'Saturated', trend: 'bad' },
-        { label: 'Error Rate', value: '68%', delta: 'Total Outage', trend: 'bad' },
+        { label: 'Error Rate', value: '68%', delta: 'Outage', trend: 'bad' },
       ],
     },
     {
       id: 'rl-rules-loaded',
       stepNumber: 2,
-      title: 'Step 2: API Gateway Loads Quota Rules & Checks Redis Atomically',
+      title: '2. Gateway checks token quota atomically in Redis',
       reelCaption: 'Gateway runs a 0.6ms atomic Redis Lua script to check tokens.',
       reelDurationSec: 5,
       explanation:
-        'Now we enable distributed rate limiting at the API Gateway. Quota rules (e.g., burst capacity = 20 tokens, refill rate = 10 tokens/sec per user_id or IP) are cached locally in gateway memory so rule lookups cost 0ms. For each request, the gateway sends a single atomic Redis Lua script (EVALSHA) that calculates refilled tokens and decrements 1 token in a single indivisible operation.',
-      takeaway: 'Never do separate Redis GET + DECR calls from multiple gateways — concurrent requests will read the same count and bypass your limit.',
+        'Quota rules (burst = 20 tokens, refill = 10/sec per user_id) stay in local gateway RAM for zero-latency reads. On each request, the gateway runs one Redis Lua script (EVALSHA) that refills elapsed tokens and subtracts 1 atomically.',
+      takeaway: 'Never split Redis GET and DECR into two calls. Concurrent pods will read stale counts and leak past the limit.',
       nodeStates: {
         users: 'active',
         bots: 'idle',
@@ -245,7 +244,7 @@ export const rateLimiterArchitectureLesson: HldLesson = {
         { id: 'p-rl3', edgeId: 'gw-redis', reverse: true, label: 'OK (19 left)', tone: 'emerald', durationSec: 1.3, delaySec: 1.2 },
       ],
       metrics: [
-        { label: 'Limiter Overhead', value: '0.7 ms', delta: 'Redis Pipeline', trend: 'good' },
+        { label: 'Limiter Overhead', value: '0.7 ms', delta: '1 Redis Hop', trend: 'good' },
         { label: 'Race Conditions', value: '0', delta: 'Atomic Lua', trend: 'good' },
         { label: 'Tokens Left', value: '19 / 20', delta: 'Allowed', trend: 'good' },
         { label: 'Rule Lookup', value: '0.01 ms', delta: 'Local RAM', trend: 'good' },
@@ -254,12 +253,12 @@ export const rateLimiterArchitectureLesson: HldLesson = {
     {
       id: 'rl-legit-allowed',
       stepNumber: 3,
-      title: 'Step 3: Legitimate Users Consume Tokens & Pass Cleanly',
-      reelCaption: 'Real shoppers have tokens available — requests sail through at 28ms.',
+      title: '3. Legitimate shoppers pass cleanly at 28ms p99',
+      reelCaption: 'Real shoppers have tokens available and sail through at 28ms.',
       reelDurationSec: 4.5,
       explanation:
-        'Because legitimate user uid:4821 stays within their 10 req/s quota (with burst allowance up to 20 for page loads), Redis returns allowed = true with 19 remaining tokens. The gateway forwards the request to the Order Service and attaches standard transparency headers: X-RateLimit-Remaining: 19 and X-RateLimit-Limit: 20.',
-      takeaway: 'Token Bucket naturally allows short legitimate bursts (like loading 5 widgets at once) while capping sustained rate.',
+        'User uid:4821 stays under 10 req/s (with burst room up to 20 for page loads). Redis returns allowed = 1 with 19 tokens remaining. The gateway forwards the call to Order Service and sets X-RateLimit-Remaining: 19.',
+      takeaway: 'Token Bucket allows short natural bursts (like loading 5 widgets at once) while capping sustained rate.',
       nodeStates: {
         users: 'healthy',
         bots: 'idle',
@@ -280,21 +279,21 @@ export const rateLimiterArchitectureLesson: HldLesson = {
         { id: 'p-ok3', edgeId: 'svc-db', label: 'Clean Write', tone: 'emerald', durationSec: 1.5, delaySec: 0.9 },
       ],
       metrics: [
-        { label: 'Legit User p99', value: '28 ms', delta: '99.9% faster', trend: 'good' },
-        { label: 'Service CPU', value: '32%', delta: 'Healthy', trend: 'good' },
-        { label: 'DB Connections', value: '42 / 500', delta: '91% Headroom', trend: 'good' },
+        { label: 'Legit User p99', value: '28 ms', delta: 'Healthy SLA', trend: 'good' },
+        { label: 'Service CPU', value: '32%', delta: 'Steady', trend: 'good' },
+        { label: 'DB Connections', value: '42 / 500', delta: '91% Free', trend: 'good' },
         { label: 'Status Code', value: '200 OK', delta: 'X-RateLimit', trend: 'good' },
       ],
     },
     {
       id: 'rl-bot-throttled',
       stepNumber: 4,
-      title: 'Step 4: Bot Exhausts Bucket — Instant HTTP 429 at the Edge',
-      reelCaption: 'Bot bucket hits 0 tokens → blocked with HTTP 429 before backend!',
+      title: '4. Bot drains its bucket and gets HTTP 429 at the edge',
+      reelCaption: 'Bot bucket hits 0 tokens and gets HTTP 429 before the backend.',
       reelDurationSec: 5,
       explanation:
-        'Within 5 milliseconds, the scraper IP drains all 20 tokens in its Redis bucket to zero. Every subsequent request from that bot is rejected immediately at the API Gateway with HTTP 429 Too Many Requests and a Retry-After header. Zero abusive traffic reaches the Order Service or Primary Database — saving thousands of dollars in autoscaling and protecting paying shoppers.',
-      takeaway: 'Dropping 40,000 RPS at the gateway costs pennies in CPU compared to running them through microservices and SQL.',
+        'The scraper burns all 20 tokens in milliseconds. Every excess request gets rejected immediately at the API Gateway with HTTP 429 Too Many Requests and a Retry-After header. Order Service and Postgres never even see the flood.',
+      takeaway: 'Dropping 40,000 RPS at the gateway costs pennies compared to letting them hit microservices and SQL.',
       nodeStates: {
         users: 'healthy',
         bots: 'error',
@@ -318,20 +317,20 @@ export const rateLimiterArchitectureLesson: HldLesson = {
       ],
       metrics: [
         { label: 'Blocked at Edge', value: '39,980 RPS', delta: '99.95% Dropped', trend: 'good' },
-        { label: 'Backend Traffic', value: '2,020 RPS', delta: 'Completely Flat', trend: 'good' },
-        { label: 'Legit User p99', value: '31 ms', delta: 'Zero Impact', trend: 'good' },
+        { label: 'Backend Traffic', value: '2,020 RPS', delta: 'Flat Load', trend: 'good' },
+        { label: 'Legit User p99', value: '31 ms', delta: 'No Impact', trend: 'good' },
         { label: 'Response Header', value: '429 + Retry', delta: 'RFC 6585', trend: 'good' },
       ],
     },
     {
       id: 'rl-fail-open',
       stepNumber: 5,
-      title: 'Step 5: Resilience — What If Redis Itself Times Out?',
-      reelCaption: 'If Redis blips, fail-open with local fallback so real users keep buying.',
+      title: '5. Resilience when Redis itself times out',
+      reelCaption: 'If Redis blips, fail-open with local fallback so real buyers stay up.',
       reelDurationSec: 5.5,
       explanation:
-        'A distributed rate limiter must never become a Single Point of Failure. Set an aggressive 5ms Redis timeout at the gateway. If Redis becomes unreachable, choose per-route degradation: "Fail-Open + Local In-Memory Bucket" for revenue endpoints like /checkout (so shoppers can still buy with a coarse per-pod safety cap), and "Fail-Closed" for high-cost security endpoints like /send-otp or /reset-password.',
-      takeaway: 'Revenue paths fail-open with local fallback; security/SMS-cost paths fail-closed. Never let a Redis hiccup take down checkout.',
+        'A rate limiter should never become a single point of failure. Put a strict 5ms timeout on Redis. If Redis stalls, fail-open to a coarse in-memory per-pod bucket for revenue routes like /checkout, and fail-closed on high-cost security routes like /send-otp.',
+      takeaway: 'Revenue endpoints fail-open with local fallback. Security and SMS-cost endpoints fail-closed.',
       nodeStates: {
         users: 'healthy',
         bots: 'warning',
@@ -363,14 +362,14 @@ export const rateLimiterArchitectureLesson: HldLesson = {
   deepDive: [
     {
       id: 'atomic-lua-script',
-      heading: 'Why Atomic Redis Lua Scripts Are Mandatory in Multi-Pod Gateways',
+      heading: 'Why Atomic Redis Lua Scripts Are Required Across Pods',
       paragraphs: [
-        'In a single-server toy prototype, reading a counter from Redis, checking if count < limit, and incrementing it works fine. In production with 20 API Gateway pods handling 100K+ RPM, two pods routinely read tokens = 1 at the exact same microsecond, both decide the request is allowed, and both write back tokens = 0. Under heavy concurrency, this TOCTOU (Time-of-Check to Time-of-Use) race lets bursts leak 3–10× past your configured threshold.',
-        'Because Redis executes Lua scripts atomically on its single-threaded command loop, bundling timestamp refill calculation, quota check, token decrement, and key TTL expiry inside one EVALSHA script eliminates race conditions completely with just 1 network round trip.',
+        'With 20 stateless gateway pods handling 100K+ RPM, separate GET and SET calls race constantly. Two pods read tokens = 1 at the same microsecond, both allow the call, and both write tokens = 0. Under heavy bursts, naive read-modify-write lets 3–10x extra traffic slip through.',
+        'Redis runs Lua scripts single-threaded and atomically. Packing refill math, quota check, token decrement, and TTL expiry into one EVALSHA call removes the race condition in a single network hop.',
       ],
       codeSnippet: {
         language: 'lua',
-        title: 'Production Atomic Token Bucket Script for Redis (EVALSHA)',
+        title: 'Atomic Token Bucket script for Redis (EVALSHA)',
         code: `-- KEYS[1] = "rl:user:4821", ARGV = {capacity, refill_per_sec, now_ms, requested}
 local capacity   = tonumber(ARGV[1])
 local rate       = tonumber(ARGV[2])
@@ -397,196 +396,196 @@ return { allowed, math.floor(tokens) }`,
       },
     },
     {
-      id: 'five-rate-limiting-algorithms',
-      heading: 'Choosing the Right Algorithm: Token Bucket vs. Sliding Window Counter',
+      id: 'picking-the-algorithm',
+      heading: 'Picking the Right Algorithm in Practice',
       paragraphs: [
-        'Interviewers love comparing the five classic rate-limiting algorithms. The practical reality in modern production stacks is that 90% of high-scale companies converge on either Token Bucket (when short user bursts should feel snappy) or Sliding Window Counter (when strict smooth enforcement with tiny memory overhead is required).',
+        'Textbooks list five algorithms. Most real production teams settle on two: Token Bucket or Sliding Window Counter.',
       ],
       bulletPoints: [
         {
           title: 'Token Bucket (Stripe, AWS API Gateway, Envoy)',
           detail:
-            'Stores only 2 numbers per key (tokens + last_refill_ts — ~48 bytes). Permits controlled bursts up to bucket capacity while bounding long-term average rate.',
+            'Stores just two numbers per key (tokens and timestamp, ~160 bytes in Redis). Allows short user bursts up to capacity while capping the steady rate.',
         },
         {
-          title: 'Fixed Window Counter (Watch the Boundary Burst Bug!)',
+          title: 'Fixed Window Counter (Watch the 2x Edge Bug)',
           detail:
-            'Simplest to code (INCR key + EXPIRE 60), but allows 2× the limit across a minute boundary (e.g., 100 requests at 12:00:59 and 100 more at 12:01:01 = 200 in 2 seconds).',
+            'Cheap to implement (INCR + EXPIRE 60), but a client can fire 100 calls at 12:00:59 and 100 more at 12:01:01, pushing 200 calls in 2 seconds.',
         },
         {
-          title: 'Sliding Window Counter (Cloudflare Production Favorite)',
+          title: 'Sliding Window Counter (Cloudflare)',
           detail:
-            'Approximates a rolling window using a weighted average of the current and previous fixed windows. Eliminates boundary spikes while keeping O(1) memory (just 2 counters per key).',
+            'Weights the previous and current window counts to approximate a rolling window. Kills boundary bursts while keeping O(1) memory per key.',
         },
       ],
     },
     {
-      id: 'multi-region-synchronization',
-      heading: 'Scaling Across Multiple Regions Without Global Latency',
+      id: 'multi-region-and-extreme-scale',
+      heading: 'Multi-Region and 500K+ RPS Scaling Tricks',
       paragraphs: [
-        'Never send synchronous rate-limiter checks from a Mumbai API Gateway to a Redis cluster in US-East — the 180ms round trip destroys your latency SLA. For multi-region architectures, route users to regional Redis clusters via GeoDNS (sticky sessions) or run local regional quota slices that asynchronously sync global counters every 1–2 seconds via gossip or Kafka streams.',
-        'At extreme scale (500K+ RPS), even local Redis round trips can bottleneck on a single hot key. Use a Two-Tier Limiter: batch-allocate 50 tokens at a time from Redis into local gateway RAM so 49 out of 50 requests validate in 100 nanoseconds locally with zero network calls.',
+        'Never make a Mumbai gateway wait on a US-East Redis cluster (180ms RTT kills your latency SLA). Keep a Redis cluster per region with GeoDNS sticky routing, or sync coarse global counters asynchronously every 1–2 seconds.',
+        'Past 500K RPS, even local Redis calls can bottleneck on a hot key. Batch-lease 50 tokens at a time from Redis into local gateway RAM so 49 out of 50 checks happen locally in nanoseconds.',
       ],
     },
   ],
   capacityMath: {
-    heading: 'Redis Memory & Throughput Sizing for 100K+ RPM (10M Active Users)',
+    heading: 'Redis Sizing for 100K+ RPM (10M Daily Users)',
     scenario:
-      'You are protecting an API handling 120,000 RPM (2,000 average RPS, 10,000 burst RPS) across 10 million daily active users with Token Bucket rate limiting in Redis.',
+      'Protect an API doing 120,000 RPM (2,000 avg RPS, 10,000 burst RPS) across 10M daily active users using Redis Token Buckets.',
     assumptions: [
-      'Peak check throughput: 10,000 Redis EVALSHA calls/sec',
-      'Active concurrent keys inside a 5-minute TTL window: 500,000 keys (not all 10M users at the exact same minute)',
-      'Memory per Redis Hash key (key name + tokens + ts + Redis dict overhead): ~160 bytes',
-      'Single Redis shard easily sustains 60,000–100,000 simple Lua ops/sec',
+      'Peak checks: 10,000 EVALSHA calls/sec',
+      'Active keys within a 5-min TTL window: 500,000 keys',
+      'Redis Hash overhead per key: ~160 bytes',
+      'Single Redis shard handles 60K–100K simple Lua ops/sec',
     ],
     calculations: [
       {
-        label: 'Peak Redis RAM Usage (Active Window)',
-        formula: '500,000 active keys × 160 bytes',
-        result: '~80 MB RAM (tiny! Even 10M simultaneous users is only 1.6 GB)',
+        label: 'Active Redis RAM',
+        formula: '500,000 keys × 160 bytes',
+        result: '~80 MB (10M all at once is still only 1.6 GB)',
       },
       {
-        label: 'Redis Shard CPU Capacity Needed',
-        formula: '10,000 ops/sec ÷ 70,000 ops/sec per shard',
-        result: '1 primary shard (+ 1 replica for HA); 3-node cluster for headroom',
+        label: 'Redis Shards Needed',
+        formula: '10,000 ops/s ÷ 70,000 ops/s per shard',
+        result: '1 shard (+ replica); 3 shards for safety',
       },
       {
-        label: 'Network Bandwidth (Gateway ↔ Redis)',
-        formula: '10,000 ops/sec × 180 bytes round-trip payload',
-        result: '~1.8 MB/s (~14.4 Mbps — negligible inside a VPC)',
+        label: 'VPC Network Traffic',
+        formula: '10,000 ops/s × 180 bytes round trip',
+        result: '~1.8 MB/s (~14.4 Mbps)',
       },
     ],
     conclusion:
-      'Token Bucket rate limiting is astonishingly memory-efficient. A modest 3-shard Redis Cluster with 4 GB RAM per node can guard hundreds of thousands of RPM with sub-millisecond overhead.',
+      'Token Bucket rate limiting uses very little memory. A small 3-shard Redis cluster handles hundreds of thousands of RPM with under 1ms overhead.',
   },
   comparison: {
-    heading: 'Rate Limiting Algorithms Compared Side-by-Side',
+    heading: 'Rate Limiting Algorithms Compared',
     summary:
-      'Select your rate limiting algorithm based on burst tolerance, boundary strictness, and per-user Redis memory cost.',
+      'Trade off burst allowance, edge accuracy, and per-key RAM.',
     columns: [
       'Algorithm',
       'Memory / Key',
-      'Burst Handling',
-      'Boundary Accuracy',
-      'Production Verdict',
+      'Bursts',
+      'Edge Accuracy',
+      'When to Pick',
     ],
     rows: [
       [
         'Token Bucket',
         'O(1) (~160 B)',
-        'Allows controlled bursts',
+        'Controlled bursts OK',
         'Exact',
-        'Default choice for most public & internal APIs',
+        'Default pick for most APIs',
       ],
       [
-        'Leaky Bucket (Queue)',
-        'O(queue size)',
-        'Smooths bursts to constant drip',
+        'Leaky Bucket',
+        'O(queue)',
+        'Smoothed to flat drip',
         'Exact',
-        'Best when downstream needs strictly steady write pace',
+        'Fragile downstream needing steady pace',
       ],
       [
-        'Fixed Window Counter',
+        'Fixed Window',
         'O(1) (~80 B)',
-        'Allows 2× burst at window edges',
-        'Poor at edges',
-        'Only for coarse non-critical quotas',
+        '2x burst at edge',
+        'Loose at edges',
+        'Coarse non-critical quotas only',
       ],
       [
         'Sliding Window Log',
         'O(N timestamps)',
-        'Strict zero-burst over window',
+        'Zero burst over window',
         '100% Exact',
-        'Expensive RAM; use only for low-RPM sensitive routes (OTP)',
+        'Low-RPM strict routes (OTP, login)',
       ],
       [
         'Sliding Window Counter',
         'O(1) (~160 B)',
         'Smoothly damped',
         '~99.99% Exact',
-        'Top choice for high-volume edge/WAF protection',
+        'High-volume edge/WAF protection',
       ],
     ],
   },
   cheatSheet: {
     whenToUse: [
-      'Protect public APIs, login/OTP endpoints, expensive LLM inference endpoints, and flash-sale checkouts from bots and noisy neighbors.',
-      'Place primary rate limiting at the API Gateway / Edge layer so rejected traffic never consumes application compute or DB connections.',
-      'Always return HTTP 429 Too Many Requests with Retry-After and X-RateLimit-Remaining headers so well-behaved SDKs back off cleanly.',
+      'Guard public APIs, OTP/login endpoints, LLM inference, and flash sales from bots and retry loops.',
+      'Enforce limits at the API Gateway or edge so dropped traffic never touches app pods or DB pools.',
+      'Return HTTP 429 with Retry-After and X-RateLimit-Remaining headers so SDKs back off cleanly.',
     ],
     whenToAvoid: [
-      'Do not rely purely on static IP rate limits for consumer mobile apps — carrier-grade NAT (CGNAT) puts thousands of real users behind one mobile IP; key by authenticated user_id whenever possible.',
-      'Do not use Sliding Window Log (Redis Sorted Sets storing every timestamp) on 100K RPS routes — memory explodes linearly with request count.',
+      'Avoid limiting consumer mobile apps purely by IP. Carrier NAT (CGNAT) puts thousands of real users behind one IPv4 address.',
+      'Avoid Sliding Window Log (Redis Sorted Sets of every timestamp) on high-RPS endpoints because RAM grows linearly with traffic.',
     ],
     keyNumbers: [
-      { label: 'Redis Lua check latency', value: '0.5 – 1.5 ms' },
-      { label: 'Gateway Redis timeout', value: '3 – 5 ms strict cap' },
-      { label: 'Token Bucket RAM / key', value: '~160 bytes' },
-      { label: 'HTTP throttle status', value: '429 Too Many Requests' },
-      { label: 'Single Redis shard RPS', value: '60K – 100K ops/s' },
-      { label: 'Fixed Window edge bug', value: 'Up to 2× burst spike' },
+      { label: 'Redis Lua hop', value: '0.5 – 1.5 ms' },
+      { label: 'Gateway Redis timeout', value: '3 – 5 ms cap' },
+      { label: 'Token Bucket RAM', value: '~160 bytes/key' },
+      { label: 'Throttle HTTP code', value: '429 Too Many Req' },
+      { label: '1 Redis shard cap', value: '60K – 100K ops/s' },
+      { label: 'Fixed Window bug', value: 'Up to 2x burst' },
     ],
     commonMistakes: [
-      'Using GET followed by INCR in application code instead of an atomic Redis Lua script, creating race conditions.',
-      'Forgetting Fail-Open vs Fail-Closed policy when Redis goes down.',
-      'Rate-limiting strictly by IP address for mobile users behind corporate Wi-Fi or 4G/5G CGNAT.',
+      'Doing separate GET + INCR in app code instead of an atomic Redis Lua script.',
+      'Forgetting a Fail-Open vs Fail-Closed policy when Redis degrades.',
+      'Rate-limiting authenticated mobile users by IP instead of user_id.',
     ],
   },
   quiz: [
     {
       id: 'q1-fixed-window',
       prompt:
-        'Your API uses a Fixed Window rate limiter set to 100 requests per minute. A client sends 100 requests at 12:00:58 and 100 more requests at 12:01:02. How many requests succeed within that 4-second span?',
+        'Your API uses a Fixed Window limit of 100 req/min. A client sends 100 calls at 12:00:58 and 100 more at 12:01:02. How many succeed in those 4 seconds?',
       options: [
-        '100 requests succeed; the next 100 get HTTP 429',
-        'All 200 requests succeed because the minute bucket reset at 12:01:00',
-        '150 requests succeed due to weighted averaging',
-        '0 requests succeed because bursts violate fixed windows',
+        '100 succeed; the next 100 get HTTP 429',
+        'All 200 succeed because the minute counter reset at 12:01:00',
+        '150 succeed due to weighted averaging',
+        '0 succeed because bursts violate fixed windows',
       ],
       correctIndex: 1,
       explanation:
-        'This is the famous Fixed Window edge-burst flaw: because the counter resets cleanly at 12:01:00, a client can send 2× the quota across a 2-second boundary. Switching to Token Bucket or Sliding Window Counter fixes this completely.',
+        'Fixed Window resets cleanly at 12:01:00, letting a client push 2x the limit across a 2-second boundary. Use Token Bucket or Sliding Window Counter to prevent this.',
     },
     {
       id: 'q2-redis-fail',
       prompt:
-        'During an evening grocery rush, your Rate Limiter’s Redis cluster experiences a 30-second network partition. What is the safest strategy for POST /api/checkout vs POST /api/send-otp?',
+        'Your rate-limiter Redis cluster drops packets for 30 seconds during peak dinner rush. What is the safest policy for /api/checkout vs /api/send-otp?',
       options: [
-        'Fail-Closed on both so zero unverified traffic enters the VPC',
-        'Fail-Open with local per-pod fallback on /checkout, and Fail-Closed on /send-otp',
-        'Retry Redis synchronously 5 times with exponential backoff on every HTTP request',
-        'Fall back to querying PostgreSQL on every request to count user requests',
+        'Fail-Closed on both so zero unchecked calls enter',
+        'Fail-Open with a local per-pod cap on /checkout, and Fail-Closed on /send-otp',
+        'Retry Redis 5 times synchronously on every request',
+        'Fall back to counting requests in PostgreSQL',
       ],
       correctIndex: 1,
       explanation:
-        'Failing closed on /checkout halts 100% of company revenue for a Redis blip — instead fail-open with a coarse local in-memory cap. Failing open on /send-otp exposes you to massive SMS-pumping fraud, so security/paid endpoints should fail-closed (or tighten aggressively).',
+        'Failing closed on /checkout stops 100% of revenue for a Redis hiccup, so fail-open with a local safety cap. Failing open on /send-otp invites SMS-pumping fraud, so fail-closed there.',
     },
   ],
   faqs: [
     {
-      question: 'Where should a distributed rate limiter live in system architecture?',
+      question: 'Where should a distributed rate limiter sit?',
       answer:
-        'Place the primary rate limiter inside the API Gateway or Edge Proxy (such as Envoy, Kong, NGINX, or Cloudflare) backed by a low-latency Redis cluster. Blocking abusive traffic at the perimeter prevents bad requests from consuming application threads, downstream microservice hops, or database connections.',
+        'Put it inside the API Gateway or edge proxy (Envoy, Kong, NGINX, Cloudflare) backed by Redis. Rejecting abusive traffic at the edge keeps bad requests off your app servers and database pools.',
     },
     {
-      question: 'Why use Redis Lua scripts instead of Redis MULTI/EXEC or separate GET/SET calls?',
+      question: 'Why use a Redis Lua script instead of separate GET and SET calls?',
       answer:
-        'Separate GET and SET calls across multiple gateway instances suffer from race conditions where concurrent requests read stale token counts and bypass quotas. A single Redis Lua script (invoked via EVALSHA) runs atomically inside Redis’s single-threaded engine in one network round trip, guaranteeing exact quota enforcement.',
+        'Separate GET and SET calls from multiple gateway pods race each other, letting concurrent requests bypass the quota. One Redis Lua script (EVALSHA) runs atomically in a single round trip.',
     },
     {
-      question: 'What is the difference between Token Bucket and Leaky Bucket rate limiting?',
+      question: 'What is the difference between Token Bucket and Leaky Bucket?',
       answer:
-        'Token Bucket allows short bursts up to the bucket capacity as long as tokens have accumulated, making user-facing APIs feel responsive while capping average rate. Leaky Bucket drains requests from a FIFO queue at a strictly constant outflow rate, smoothing bursts into flat traffic for fragile downstream systems.',
+        'Token Bucket allows short bursts up to bucket capacity while capping the average rate, which feels snappy for users. Leaky Bucket drains a FIFO queue at a strictly constant outflow rate to protect fragile downstream systems.',
     },
     {
       question: 'Should a rate limiter fail-open or fail-closed if Redis goes down?',
       answer:
-        'It depends on the endpoint’s business risk. Revenue-critical endpoints like product browsing and checkout should fail-open with a local in-memory per-pod safety limiter so real customers are not locked out. High-risk or high-cost endpoints like OTP SMS triggers, password resets, and expensive AI endpoints should fail-closed.',
+        'Fail-open with a coarse local in-memory cap on revenue paths like browsing and checkout so buyers are not blocked. Fail-closed on security or paid paths like OTP SMS, password reset, and costly AI endpoints.',
     },
     {
-      question: 'Why is rate limiting strictly by IP address dangerous for mobile apps?',
+      question: 'Why is IP-only rate limiting risky for mobile apps?',
       answer:
-        'Mobile telecom carriers use Carrier-Grade NAT (CGNAT), and offices/universities use shared NAT gateways, meaning thousands of legitimate users often share one public IPv4 address. Always rate-limit authenticated traffic by user_id or API key, reserving IP limits for unauthenticated edge DDoS thresholds.',
+        'Mobile carriers use Carrier-Grade NAT (CGNAT) and offices share NAT gateways, putting thousands of real users behind one IPv4 address. Always limit logged-in traffic by user_id or API key.',
     },
   ],
   relatedSlugs: ['how-a-request-travels', 'consistent-hashing'],

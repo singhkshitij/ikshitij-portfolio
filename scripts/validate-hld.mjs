@@ -38,17 +38,25 @@ const ALLOWED_ICONS = new Set([
 ]);
 
 const FORBIDDEN_CLICHES = [
-  "in today's fast-paced world",
-  'in todays fast-paced world',
+  "in today's",
+  'in todays',
   'delve into',
+  'delving into',
   'game-changer',
   'game changer',
   'revolutionize',
-  'it is important to note that',
+  'it is important to note',
+  'crucial to understand',
   'tapestry',
   'ever-evolving landscape',
   'unlock the power of',
-  'in conclusion, ',
+  'in conclusion,',
+  'moreover,',
+  'furthermore,',
+  'notably,',
+  'serves as a ',
+  'seamlessly',
+  'leverage the power',
 ];
 
 function countWords(text) {
@@ -88,13 +96,15 @@ function collectLessonWordCount(lesson) {
 
 function collectProseText(lesson) {
   return [
+    lesson.subtitle,
     lesson.summary,
-    ...lesson.steps.map((s) => s.explanation),
-    ...lesson.deepDive.flatMap((d) => d.paragraphs),
+    ...lesson.steps.flatMap((s) => [s.explanation, s.takeaway]),
+    ...lesson.deepDive.flatMap((d) => [
+      ...d.paragraphs,
+      ...(d.bulletPoints ?? []).map((b) => b.detail),
+    ]),
     ...lesson.faqs.map((f) => f.answer),
-  ]
-    .join(' ')
-    .toLowerCase();
+  ].join(' ');
 }
 
 async function main() {
@@ -153,11 +163,16 @@ async function main() {
       errors.push(`${prefix} seo.updatedAt must be YYYY-MM-DD.`);
     }
 
-    // 3. Anti-Thin-Content Depth Checks
+    // 3. Thoroughness & Knowledge Density Checks (No Fluff Padding)
     const totalWords = collectLessonWordCount(lesson);
-    if (totalWords < 1100) {
+    if (totalWords < 650) {
       errors.push(
-        `${prefix} total lesson word count is ${totalWords} (minimum 1,100 words required to avoid thin content).`
+        `${prefix} total lesson word count is ${totalWords} (minimum 650 words to cover topic thoroughly without being thin).`
+      );
+    }
+    if (totalWords > 1650) {
+      warnings.push(
+        `${prefix} total lesson word count is ${totalWords} (consider tightening fluff; ideal dense target is 850–1,450 words).`
       );
     }
 
@@ -188,16 +203,16 @@ async function main() {
       if (q.correctIndex < 0 || q.correctIndex >= q.options.length) {
         errors.push(`${prefix} quiz "${q.id}" has invalid correctIndex.`);
       }
-      if (countWords(q.explanation) < 18) {
-        errors.push(`${prefix} quiz "${q.id}" explanation must be >= 18 words.`);
+      if (countWords(q.explanation) < 15) {
+        errors.push(`${prefix} quiz "${q.id}" explanation must be >= 15 words.`);
       }
     }
     if (lesson.faqs.length < 5) {
       errors.push(`${prefix} faqs must have at least 5 Q&A items.`);
     }
     for (const faq of lesson.faqs) {
-      if (countWords(faq.answer) < 28) {
-        errors.push(`${prefix} FAQ "${faq.question}" answer is too short (${countWords(faq.answer)} words, min 28).`);
+      if (countWords(faq.answer) < 18) {
+        errors.push(`${prefix} FAQ "${faq.question}" answer is too short (${countWords(faq.answer)} words, min 18).`);
       }
     }
 
@@ -229,7 +244,7 @@ async function main() {
       for (let j = i + 1; j < nodes.length; j++) {
         const a = nodes[i];
         const b = nodes[j];
-        if (Math.abs(a.pos.x - b.pos.x) < 136 && Math.abs(a.pos.y - b.pos.y) < 74) {
+        if (Math.abs(a.pos.x - b.pos.x) < 146 && Math.abs(a.pos.y - b.pos.y) < 76) {
           errors.push(
             `${prefix} LANDSCAPE OVERLAP between "${a.id}" (${a.pos.x},${a.pos.y}) and "${b.id}" (${b.pos.x},${b.pos.y}).`
           );
@@ -250,7 +265,7 @@ async function main() {
       if (!nodeIds.has(e.to)) errors.push(`${prefix} edge "${e.id}" references missing to node "${e.to}".`);
     }
 
-    // 5. Step & Reel Pacing Checks
+    // 5. Step & Video Pipeline Pacing Checks
     if (lesson.steps.length < 4 || lesson.steps.length > 8) {
       errors.push(`${prefix} steps.length is ${lesson.steps.length} (must be 4–8).`);
     }
@@ -286,18 +301,25 @@ async function main() {
     });
 
     if (totalReelSec < 18 || totalReelSec > 55) {
-      warnings.push(`${prefix} total Reel runtime is ${totalReelSec}s (ideal target: 22–45s).`);
+      warnings.push(`${prefix} total video runtime is ${totalReelSec}s (ideal target: 22–45s).`);
     }
     if (countWords(lesson.reel.hook) > 11) {
       errors.push(`${prefix} reel.hook is too long (${countWords(lesson.reel.hook)} words, max 11).`);
     }
 
-    // 6. Anti-AI-Slop Check
-    const prose = collectProseText(lesson);
+    // 6. Human Voice & Anti-AI-Slop Checks
+    const rawProse = collectProseText(lesson);
+    const lowerProse = rawProse.toLowerCase();
     for (const cliche of FORBIDDEN_CLICHES) {
-      if (prose.includes(cliche)) {
-        errors.push(`${prefix} contains forbidden AI-cliché phrase: "${cliche}".`);
+      if (lowerProse.includes(cliche)) {
+        errors.push(`${prefix} contains robotic/AI-cliché phrase: "${cliche}".`);
       }
+    }
+    const emDashCount = (rawProse.match(/—/g) || []).length;
+    if (emDashCount > 3) {
+      errors.push(
+        `${prefix} uses ${emDashCount} em-dashes (—) in prose (max 3; use periods, commas, or colons for natural human cadence).`
+      );
     }
 
     console.log(

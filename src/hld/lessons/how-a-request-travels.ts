@@ -6,30 +6,29 @@ export const howARequestTravelsLesson: HldLesson = {
   moduleId: 'fundamentals',
   title: 'How a Web Request Travels Across the Internet',
   subtitle:
-    'Trace every hop from browser click to database row — DNS, TLS, CDN, load balancing, caching, and response delivery.',
+    'Follow one HTTPS request from browser tap to database row across DNS, TLS, CDN, load balancer, Redis, and PostgreSQL.',
   difficulty: 'Beginner',
   summary:
-    'Learn the end-to-end lifecycle of an HTTPS request in a production distributed system. Step through DNS lookup, TLS handshake, CDN edge offload, Layer-7 load balancing, Redis cache hit vs miss, and PostgreSQL reads while watching real latency budgets shift at every layer.',
+    'Trace every network and backend hop in a web request: DNS lookup, TLS 1.3 handshake, CDN edge termination, L7 load balancing, Redis cache hit vs miss, and PostgreSQL index scans, with realistic latency numbers at each step.',
   seo: {
-    metaTitle: 'How a Web Request Travels: Animated HLD Lesson | Kshitij',
+    metaTitle: 'How a Web Request Travels: Visual HLD Lesson | Kshitij',
     metaDescription:
-      'Interactive animated guide to how an HTTPS web request travels through DNS, TLS, CDN, L7 Load Balancer, Redis cache, and PostgreSQL with real latency math.',
+      'Step-by-step animated guide to how an HTTPS web request travels through DNS, TLS, CDN, L7 load balancer, Redis, and PostgreSQL with real latency math.',
     primaryKeyword: 'how a web request travels',
     secondaryKeywords: [
       'web request lifecycle system design',
       'DNS TLS CDN load balancer flow',
       'HTTP request architecture diagram',
-      'high level design fundamentals',
       'system design latency breakdown',
     ],
     publishedAt: '2026-12-03',
     updatedAt: '2026-12-03',
-    readingTimeMinutes: 9,
+    readingTimeMinutes: 6,
   },
   reel: {
     hook: 'What Happens in 85ms When You Tap Buy?',
     tag: 'HLD VISUAL · 01',
-    cta: 'Full interactive diagram & latency math at ikshitij.com/hld',
+    cta: 'Full interactive diagram at ikshitij.com/hld',
     accent: 'emerald',
   },
   diagram: {
@@ -77,10 +76,10 @@ export const howARequestTravelsLesson: HldLesson = {
         pos: { x: 105, y: 245 },
         reelPos: { x: 270, y: 66 },
         inspector: {
-          role: 'Initiates DNS queries, negotiates TCP/TLS, sends HTTP/2 or HTTP/3 requests, and renders responses.',
-          examples: ['Chrome / Safari', 'iOS & Android Apps', 'curl / API SDKs'],
-          bottleneck: 'Cold connections incur full DNS + TCP + TLS round trips; poor mobile networks add 40–150ms RTT.',
-          scalingTip: 'Enable HTTP/3 (QUIC) with 0-RTT resumption, connection keep-alive, and Brotli compression.',
+          role: 'Resolves DNS, opens a TCP/TLS connection, sends the HTTP request, and parses the response.',
+          examples: ['Chrome', 'iOS / Android', 'curl'],
+          bottleneck: 'Cold mobile connections burn 100–300ms on DNS, TCP, and TLS before the API even runs.',
+          scalingTip: 'Use HTTP/3 (QUIC), keep-alive connections, and Brotli compression.',
         },
       },
       {
@@ -91,10 +90,10 @@ export const howARequestTravelsLesson: HldLesson = {
         pos: { x: 330, y: 135 },
         reelPos: { x: 140, y: 186 },
         inspector: {
-          role: 'Translates human-readable hostnames like api.shop.com into the nearest healthy edge IP address.',
-          examples: ['Cloudflare 1.1.1.1', 'AWS Route 53', 'Google Public DNS'],
-          bottleneck: 'Short TTLs force frequent cache misses; uncached recursive lookups add 25–120ms.',
-          scalingTip: 'Use Anycast GeoDNS with sensible TTLs (60–300s) and automated health-checked failover.',
+          role: 'Maps hostnames like api.shop.com to the nearest healthy edge IP address.',
+          examples: ['Cloudflare 1.1.1.1', 'Route 53', 'Google DNS'],
+          bottleneck: 'Low TTLs force frequent lookups. Uncached recursive resolution adds 25–100ms.',
+          scalingTip: 'Use Anycast GeoDNS with 60–300s TTLs and health-checked failover.',
         },
       },
       {
@@ -105,10 +104,10 @@ export const howARequestTravelsLesson: HldLesson = {
         pos: { x: 330, y: 345 },
         reelPos: { x: 400, y: 186 },
         inspector: {
-          role: 'Terminates TLS close to the user (5–15ms away), serves cached assets/pages, and filters DDoS traffic.',
-          examples: ['Cloudflare', 'Fastly', 'AWS CloudFront', 'Akamai'],
-          bottleneck: 'Cache misses must traverse the WAN back to the origin region, inflating tail latency.',
-          scalingTip: 'Enable origin shielding, tiered caching, and stale-while-revalidate headers for catalog pages.',
+          role: 'Terminates TLS 10–15ms from the user, serves cached assets, and absorbs DDoS spikes.',
+          examples: ['Cloudflare', 'Fastly', 'CloudFront'],
+          bottleneck: 'Cache misses travel across the WAN to your origin region, inflating tail latency.',
+          scalingTip: 'Turn on origin shielding and stale-while-revalidate for public catalog pages.',
         },
       },
       {
@@ -119,10 +118,10 @@ export const howARequestTravelsLesson: HldLesson = {
         pos: { x: 578, y: 155 },
         reelPos: { x: 140, y: 336 },
         inspector: {
-          role: 'Distributes incoming HTTP requests across healthy stateless application instances using path rules and health checks.',
+          role: 'Inspects HTTP paths and headers, checks pod health, and spreads traffic across app servers.',
           examples: ['Envoy', 'NGINX', 'AWS ALB', 'HAProxy'],
-          bottleneck: 'Single-AZ LB or misconfigured timeouts can silently drop requests or pile up slow-loris sockets.',
-          scalingTip: 'Run active-active across availability zones with least-request routing and graceful connection draining.',
+          bottleneck: 'Naive round-robin keeps sending requests to a hung server unless health checks and timeouts are tight.',
+          scalingTip: 'Run multi-AZ with least-outstanding-requests routing and graceful connection draining.',
         },
       },
       {
@@ -133,10 +132,10 @@ export const howARequestTravelsLesson: HldLesson = {
         pos: { x: 578, y: 345 },
         reelPos: { x: 400, y: 336 },
         inspector: {
-          role: 'Runs business logic, validates auth tokens, orchestrates cache/DB calls, and serializes JSON responses.',
-          examples: ['Golang Services', 'Node.js / Java Spring', 'Kubernetes Pods'],
-          bottleneck: 'Thread/goroutine exhaustion or unbounded DB connection pools during downstream latency spikes.',
-          scalingTip: 'Keep servers strictly stateless so horizontal auto-scalers can add pods in under 30 seconds.',
+          role: 'Validates auth, runs business logic, queries Redis or PostgreSQL, and serializes JSON.',
+          examples: ['Go Services', 'Node.js', 'Spring Boot'],
+          bottleneck: 'Goroutine/thread pileups or exhausted DB connection pools during downstream slowdowns.',
+          scalingTip: 'Keep servers stateless so autoscaling adds capacity in under 30 seconds.',
         },
       },
       {
@@ -147,10 +146,10 @@ export const howARequestTravelsLesson: HldLesson = {
         pos: { x: 828, y: 155 },
         reelPos: { x: 140, y: 506 },
         inspector: {
-          role: 'Serves hot key-value lookups directly from RAM in sub-millisecond latency, shielding the primary database.',
-          examples: ['Redis Cluster', 'Valkey', 'Memcached', 'Dragonfly'],
-          bottleneck: 'Hot keys saturating a single shard CPU, or mass TTL expiry causing a cache stampede.',
-          scalingTip: 'Add jittered TTLs, local L1 in-process LRU cache for ultra-hot keys, and single-flight request coalescing.',
+          role: 'Serves hot key-value reads directly from RAM in ~1ms so PostgreSQL stays quiet.',
+          examples: ['Redis Cluster', 'Valkey', 'Memcached'],
+          bottleneck: 'Hot keys pegging one shard CPU, or mass TTL expiry causing a cache stampede.',
+          scalingTip: 'Add TTL jitter, single-flight coalescing, and an L1 in-process LRU cache for hot keys.',
         },
       },
       {
@@ -161,10 +160,10 @@ export const howARequestTravelsLesson: HldLesson = {
         pos: { x: 828, y: 345 },
         reelPos: { x: 400, y: 506 },
         inspector: {
-          role: 'Authoritative persistent store enforcing ACID transactions, relational integrity, and durable WAL commits.',
-          examples: ['PostgreSQL', 'MySQL / Vitess', 'Aurora', 'CockroachDB'],
-          bottleneck: 'Disk IOPS, lock contention, and connection overhead make databases the first tier to saturate at scale.',
-          scalingTip: 'Use PgBouncer connection pooling, covering B-Tree indexes, and read replicas for read-heavy routes.',
+          role: 'Source of truth for ACID writes, durable WAL commits, and indexed relational queries.',
+          examples: ['PostgreSQL', 'MySQL', 'Aurora'],
+          bottleneck: 'Disk IOPS, row locks, and per-connection RAM make the DB the first tier to saturate.',
+          scalingTip: 'Put PgBouncer in front, index hot filters, and offload reads to replicas.',
         },
       },
     ],
@@ -181,12 +180,12 @@ export const howARequestTravelsLesson: HldLesson = {
     {
       id: 'step-dns',
       stepNumber: 1,
-      title: 'Step 1: DNS Resolution Finds the Nearest IP',
+      title: '1. DNS resolves the hostname to the nearest edge IP',
       reelCaption: 'First, your browser asks DNS where api.shop.com lives.',
       reelDurationSec: 4.5,
       explanation:
-        'Before a single HTTP byte leaves your device, the browser checks its local DNS cache and operating system stub resolver. On a miss, it queries a recursive DNS resolver (such as 1.1.1.1 or your ISP). Using Anycast GeoDNS, the authoritative nameserver returns the IP address of the closest healthy Edge Point of Presence (PoP) rather than a single distant data center.',
-      takeaway: 'Cached DNS takes <1ms; a cold recursive lookup costs 20–60ms before TCP even starts.',
+        'Your browser checks its local cache and OS resolver first. On a miss, it asks a recursive resolver (like 1.1.1.1). Anycast GeoDNS answers with the IP of the closest healthy Edge PoP, not a distant origin server.',
+      takeaway: 'Cached DNS takes under 1ms. A cold lookup burns 20–60ms before TCP even starts.',
       nodeStates: {
         client: 'active',
         dns: 'active',
@@ -214,12 +213,12 @@ export const howARequestTravelsLesson: HldLesson = {
     {
       id: 'step-tls-cdn',
       stepNumber: 2,
-      title: 'Step 2: TCP + TLS Handshake at the CDN Edge',
-      reelCaption: 'TLS terminates at a nearby CDN Edge — saving 100ms+.',
+      title: '2. TCP + TLS 1.3 terminate close to the user at the CDN Edge',
+      reelCaption: 'TLS terminates at a nearby CDN Edge, saving 100ms+.',
       reelDurationSec: 4.5,
       explanation:
-        'With the IP in hand, the browser opens an encrypted connection to the CDN Edge PoP located 10–15ms away instead of crossing oceans to your origin servers. TLS 1.3 completes cryptographic negotiation in just 1 round trip (or 0-RTT for returning sessions). If the requested asset is static (JS bundle, product photo, or edge-cached catalog JSON), the CDN replies immediately and the journey ends here.',
-      takeaway: 'Terminating TLS at the edge turns a 180ms cross-continent handshake into a 25ms local handshake.',
+        'The client connects to a CDN Edge PoP 10–15ms away instead of crossing continents to your cloud VPC. TLS 1.3 finishes encryption in 1 round trip (0-RTT for resumed sessions). Static files and edge-cached responses stop right here.',
+      takeaway: 'Edge TLS turns a 180ms cross-continent handshake into a 25ms local one.',
       nodeStates: {
         client: 'active',
         dns: 'healthy',
@@ -246,12 +245,12 @@ export const howARequestTravelsLesson: HldLesson = {
     {
       id: 'step-lb-routing',
       stepNumber: 3,
-      title: 'Step 3: Origin Miss Routes to L7 Load Balancer & App Pool',
+      title: '3. Dynamic API calls travel to the L7 Load Balancer and app pool',
       reelCaption: 'Dynamic API calls bypass edge cache into the L7 Load Balancer.',
       reelDurationSec: 4.5,
       explanation:
-        'Because /api/v1/product/sku-42 contains personalized pricing and live inventory, the CDN forwards it over a persistent, pre-warmed connection pool to your origin Layer-7 Load Balancer. The load balancer inspects headers and URL paths, strips bad traffic, and routes the request to the least-loaded healthy stateless server in your application pool.',
-      takeaway: 'Keep-alive pools between CDN and origin eliminate repeat TCP/TLS handshakes on every dynamic API call.',
+        'Live inventory and user pricing cannot sit in public edge cache. The CDN forwards GET /api/v1/product/sku-42 over a pre-warmed persistent connection to your origin L7 Load Balancer, which routes it to the least-busy healthy app pod.',
+      takeaway: 'Keep-alive pools between CDN and origin avoid repeating TCP/TLS handshakes on every API call.',
       nodeStates: {
         client: 'healthy',
         dns: 'healthy',
@@ -280,12 +279,12 @@ export const howARequestTravelsLesson: HldLesson = {
     {
       id: 'step-cache-miss',
       stepNumber: 4,
-      title: 'Step 4: Cold Cache Miss Falls Back to PostgreSQL',
+      title: '4. Cold cache miss falls back to PostgreSQL on SSD',
       reelCaption: 'First request misses Redis and queries PostgreSQL on disk.',
       reelDurationSec: 5,
       explanation:
-        'Following the Cache-Aside pattern, the application server checks Redis first using key product:sku-42. On a cold cache miss, Redis responds in under 1 millisecond with nil. The server then queries PostgreSQL via a connection pooler (PgBouncer), hitting a B-Tree primary key index on SSD storage (~18ms) and populates Redis with a 5-minute TTL so subsequent users stay fast.',
-      takeaway: 'Even one indexed DB query (~18ms) is 15–20× slower than an in-memory Redis lookup (~1ms).',
+        'The app checks Redis for product:sku-42 first (Cache-Aside). Redis returns nil in under 1ms. The app queries PostgreSQL through PgBouncer, runs a B-Tree primary key lookup (~18ms), and writes the result into Redis with a 5-minute TTL.',
+      takeaway: 'An indexed SQL read (~18ms) is roughly 15–20x slower than an in-memory Redis read (~1ms).',
       nodeStates: {
         client: 'healthy',
         dns: 'healthy',
@@ -315,12 +314,12 @@ export const howARequestTravelsLesson: HldLesson = {
     {
       id: 'step-cache-hit',
       stepNumber: 5,
-      title: 'Step 5: Warm Cache Hit Protects the Database',
-      reelCaption: 'Next 10,000 users hit Redis in 1ms — PostgreSQL stays idle.',
+      title: '5. Warm Redis hits shield PostgreSQL from 95%+ of read load',
+      reelCaption: 'Next 10,000 users hit Redis in 1ms while PostgreSQL stays idle.',
       reelDurationSec: 5,
       explanation:
-        'Now the second through ten-thousandth visitors request the same product page. The application server checks Redis and gets an immediate in-memory hit in 0.9ms. PostgreSQL receives zero read traffic for this SKU, keeping database CPU flat and cutting p99 backend latency by over 85%.',
-      takeaway: 'A 95% cache hit ratio gives your primary database a 20× effective read-scaling multiplier.',
+        'Every subsequent shopper requesting sku-42 hits Redis RAM in 0.9ms. PostgreSQL sees zero reads for that key, keeping database CPU flat and cutting backend p99 latency by over 85%.',
+      takeaway: 'A 95% cache hit ratio cuts database read QPS by 20x.',
       nodeStates: {
         client: 'healthy',
         dns: 'healthy',
@@ -349,12 +348,12 @@ export const howARequestTravelsLesson: HldLesson = {
     {
       id: 'step-response',
       stepNumber: 6,
-      title: 'Step 6: Compressed Response Streams Back to Browser',
-      reelCaption: 'Brotli-compressed JSON returns 200 OK in under 45ms total.',
+      title: '6. Compressed JSON streams back over the open HTTP/2 connection',
+      reelCaption: 'Brotli-compressed JSON returns 200 OK in under 45ms.',
       reelDurationSec: 5,
       explanation:
-        'The application server serializes the payload, attaches Cache-Control and ETag headers, and streams it back through the load balancer and CDN Edge. The edge applies Brotli compression (shrinking a 48KB JSON payload down to ~8KB) and flushes packets back to the browser over the existing HTTP/2 stream, completing a warm-connection request in under 45ms end-to-end.',
-      takeaway: 'Real-world speed is rarely one magic trick — it is shaving 10–30ms off every hop in the critical path.',
+        'The app serializes the payload, sets Cache-Control and ETag headers, and streams it back through the load balancer and CDN. Brotli shrinks a 48KB JSON response down to ~8KB, finishing a warm request in under 45ms.',
+      takeaway: 'Fast systems rarely come from one trick. You shave 10–30ms off every hop in the path.',
       nodeStates: {
         client: 'healthy',
         dns: 'healthy',
@@ -384,40 +383,40 @@ export const howARequestTravelsLesson: HldLesson = {
   ],
   deepDive: [
     {
-      id: 'why-request-lifecycle-matters',
-      heading: 'Why Mastering the Web Request Lifecycle Wins System Design Interviews',
+      id: 'where-latency-goes',
+      heading: 'Where Latency Actually Goes',
       paragraphs: [
-        'Every high-level design problem — whether you are architecting a 10-minute quick-commerce catalog at 100K+ RPM, a global news feed, or a low-latency payment API — starts with a single question: where does time go between a user tap and a painted pixel? Engineers who guess blindly add caches or microservices in the wrong tier. Engineers who map the exact network, compute, and storage hops pinpoint bottlenecks in seconds.',
-        'Notice how the critical path splits cleanly into three latency domains: the Wide-Area Network (DNS + TCP/TLS + user-to-edge RTT), the Compute Tier (load balancing, TLS termination, serialization, business logic), and the Data Tier (RAM cache vs SSD B-Tree lookup). Optimizing a 12ms SQL query to 6ms barely helps if a mobile client on 4G is spending 240ms repeating cold TCP and TLS handshakes across continents.',
+        'Most engineers jump straight to SQL tuning when an API feels slow. That misses the bigger picture. Cutting a query from 12ms to 6ms barely shows up if a user on 4G spends 280ms on cold DNS, TCP, and TLS handshakes to a distant region.',
+        'Break every request into three buckets: WAN handshakes (DNS + TCP + TLS), compute routing (LB + serialization + app logic), and data access (RAM cache vs disk I/O). Fix the largest bucket first.',
       ],
       bulletPoints: [
         {
-          title: 'First-Byte Bottleneck (Cold Connection)',
+          title: 'Cold connections hurt mobile users most',
           detail:
-            'On a brand-new connection without HTTP/3 or CDN edge termination, DNS (30ms) + TCP SYN/ACK (1 RTT) + TLS 1.3 (1 RTT) + HTTP request (1 RTT) can easily burn 250–400ms before your application code executes line one.',
+            'Without edge TLS or HTTP/3, DNS (30ms) + TCP (1 RTT) + TLS 1.3 (1 RTT) + HTTP (1 RTT) easily consumes 250–400ms before your backend executes a single line.',
         },
         {
-          title: 'Tail Latency Amplification (p99 vs p50)',
+          title: 'Fan-out amplifies tail latency',
           detail:
-            'If a homepage triggers 8 downstream microservices in parallel and each has a 1% chance of a slow GC pause or DB miss, the probability that the user experiences a slow page jumps to nearly 8% (1 - 0.99^8).',
+            'If one homepage call hits 8 backend services in parallel and each has a 1% chance of a slow GC pause, your user sees a slow page nearly 8% of the time (1 - 0.99^8).',
         },
         {
-          title: 'Connection Pooling Is Non-Negotiable',
+          title: 'Pool every database connection',
           detail:
-            'Opening a fresh PostgreSQL connection takes 5–15ms and ~5–10MB of backend RAM. Always place a pooler like PgBouncer in transaction mode between stateless Go/Node pods and PostgreSQL.',
+            'Opening a raw PostgreSQL connection costs 5–15ms and ~5–10MB of server RAM. Put PgBouncer in transaction mode between stateless pods and Postgres.',
         },
       ],
     },
     {
-      id: 'edge-vs-origin-architecture',
-      heading: 'What Should Run at the Edge vs. Inside Your VPC Origin?',
+      id: 'edge-vs-origin',
+      heading: 'What Belongs at the Edge vs. Origin',
       paragraphs: [
-        'A common architectural mistake is sending 100% of traffic through your application fleet. Static media, JavaScript chunks, immutable product metadata, and even short-TTL public catalog feeds belong at CDN Edge PoPs. Pushing TLS termination and DDoS absorption to the edge keeps malformed packets and TLS handshake CPU load completely off your Kubernetes clusters.',
-        'Conversely, personalized mutations (checkout, cart updates, wallet debits) must reach your VPC origin cleanly through an L7 Load Balancer. Between your CDN and origin load balancer, maintain persistent HTTP/2 keep-alive connections and mutual TLS (mTLS) so origin fetches never waste round trips renegotiating sockets.',
+        'Push static assets, JS bundles, product photos, and short-TTL public catalog endpoints to CDN Edge PoPs. Letting the edge terminate TLS and drop DDoS packets keeps huge CPU load completely off your Kubernetes nodes.',
+        'Send personalized mutations (checkout, cart writes, wallet debits) straight to your origin L7 Load Balancer over persistent HTTP/2 pools with mTLS. Never cache user-specific writes at a shared CDN.',
       ],
       codeSnippet: {
         language: 'http',
-        title: 'Production Cache-Control Header for High-Read Catalog APIs',
+        title: 'Cache-Control header for high-read catalog APIs',
         code: `HTTP/2 200 OK
 Content-Type: application/json; charset=utf-8
 Content-Encoding: br
@@ -427,186 +426,186 @@ Vary: Accept-Encoding`,
       },
     },
     {
-      id: 'failure-modes-every-hop',
-      heading: 'Production Failure Modes at Every Hop',
+      id: 'what-breaks-at-each-hop',
+      heading: 'What Breaks in Production at Each Hop',
       paragraphs: [
-        'In real production systems handling tens of thousands of requests per second, clean happy-path diagrams break in predictable ways. Walking an interviewer proactively through how each hop fails — and how your architecture degrades gracefully — immediately signals senior/staff-level maturity.',
+        'Happy-path diagrams are easy. Systems fall over in specific, repeatable ways under peak traffic:',
       ],
       bulletPoints: [
         {
-          title: 'DNS Propagation & Stale ISP Caches',
+          title: 'Stale ISP DNS caches',
           detail:
-            'Some residential ISPs ignore ultra-low TTLs (<30s). Rely on Anycast BGP health checks at the edge rather than expecting DNS updates alone to evacuate a failing region within seconds.',
+            'Residential ISPs routinely ignore ultra-low TTLs (<30s). Use Anycast BGP failover at the edge instead of relying on DNS edits for fast disaster recovery.',
         },
         {
-          title: 'Cache Stampede (Thundering Herd)',
+          title: 'Cache stampede on TTL expiry',
           detail:
-            'When a viral product key expires in Redis at 5,000 RPS, all 5,000 concurrent app requests miss simultaneously and hammer PostgreSQL. Mitigate using single-flight request coalescing or probabilistic early expiration.',
+            'When a viral SKU expires at 5,000 RPS, all 5,000 requests miss together and slam Postgres. Use single-flight coalescing so only one goroutine fetches from DB while others wait.',
         },
         {
-          title: 'L7 Load Balancer Slow-Backend Queueing',
+          title: 'Hung backends behind round-robin LBs',
           detail:
-            'If one app server hangs due to a deadlock, naive round-robin continues sending it 1/Nth of all requests. Always pair least-outstanding-requests routing with strict upstream timeouts and active /healthz probes.',
+            'One deadlocked pod keeps getting 1/Nth of traffic under naive round-robin. Pair least-outstanding-requests routing with strict upstream timeouts and active /healthz probes.',
         },
       ],
     },
   ],
   capacityMath: {
-    heading: 'Back-of-the-Envelope Latency & Throughput Math (100K RPM)',
+    heading: 'Quick Capacity Math (100K RPM Product API)',
     scenario:
-      'Suppose an e-commerce product detail API receives 100,000 requests per minute during an evening flash sale, with an average uncompressed JSON response of 30 KB (6 KB after Brotli compression) and a 95% Redis cache hit ratio.',
+      'A product detail API takes 100,000 requests per minute during a flash sale, with 30 KB JSON payloads (6 KB after Brotli) and a 95% Redis hit rate.',
     assumptions: [
-      'Peak traffic: 100,000 RPM ≈ 1,667 RPS (bursts 3× up to 5,000 RPS)',
-      'Redis cache hit ratio: 95% (5% miss rate reaches PostgreSQL)',
-      'Single stateless Go pod handles ~1,000 RPS comfortably at <50% CPU',
-      'Compressed egress payload: 6 KB per response',
+      'Traffic: 100,000 RPM = 1,667 avg RPS (3x peak burst = 5,000 RPS)',
+      'Redis hit ratio: 95% (5% misses hit PostgreSQL)',
+      'One stateless Go pod handles ~1,000 RPS comfortably under 50% CPU',
+      'Compressed payload: 6 KB per response',
     ],
     calculations: [
       {
-        label: 'Sustained & Burst RPS',
-        formula: '100,000 / 60 = 1,667 RPS; 3× burst = 5,000 RPS',
-        result: '1,667 avg / 5,000 peak RPS',
+        label: 'Peak Burst RPS',
+        formula: '(100,000 / 60) × 3',
+        result: '5,000 peak RPS',
       },
       {
-        label: 'Database Read QPS After Cache',
-        formula: '5,000 peak RPS × (1 - 0.95 miss rate)',
-        result: '250 DB QPS (easily handled by 1 primary + 1 replica)',
+        label: 'Database QPS After Cache',
+        formula: '5,000 RPS × 5% miss rate',
+        result: '250 DB QPS (1 primary + 1 replica)',
       },
       {
-        label: 'Required App Server Fleet (with N+2 headroom)',
-        formula: 'ceil(5,000 / 1,000) × 1.5 safety factor',
-        result: '8–10 stateless pods across 3 AZs',
+        label: 'App Pod Fleet (N+2 headroom)',
+        formula: 'ceil(5,000 / 1,000) × 1.5',
+        result: '8–10 pods across 3 AZs',
       },
       {
         label: 'Compressed Egress Bandwidth',
-        formula: '5,000 RPS × 6 KB × 8 bits/byte',
+        formula: '5,000 RPS × 6 KB × 8 bits',
         result: '240 Mbps (~30 MB/s)',
       },
     ],
     conclusion:
-      'Without the 95% Redis layer, PostgreSQL would face 5,000 QPS directly — requiring expensive vertical scaling or 4+ read replicas. With CDN offload + Redis, a modest 8-pod cluster handles 100K+ RPM with sub-50ms p95 latency.',
+      'Without Redis, Postgres takes 5,000 QPS directly and needs heavy vertical scaling or 4+ replicas. With CDN offload and a 95% Redis hit rate, 8 small pods handle 100K+ RPM easily.',
   },
   comparison: {
-    heading: 'Latency Budget Comparison Across Caching & Edge Tiers',
+    heading: 'Where a Request Can Terminate',
     summary:
-      'Comparing where a request terminates shows why pushing reads closer to the client yields order-of-magnitude latency and cost wins.',
+      'Stopping reads closer to the user cuts latency by orders of magnitude, at the cost of looser freshness.',
     columns: [
-      'Termination Tier',
+      'Tier',
       'Typical Latency',
-      'Freshness / Consistency',
-      'Best Use Case',
-      'Primary Risk',
+      'Freshness',
+      'Best For',
+      'Main Risk',
     ],
     rows: [
       [
-        'Browser Local Cache',
+        'Browser Cache',
         '0–1 ms',
-        'Eventual (TTL bound)',
-        'Versioned JS/CSS bundles, immutable icons',
-        'Stale UI if assets lack content hashes',
+        'TTL bound',
+        'Hashed JS/CSS bundles, icons',
+        'Stale UI without content hashes',
       ],
       [
         'CDN Edge PoP',
         '8–25 ms',
         'Seconds to minutes',
-        'Product images, SEO HTML, public catalog JSON',
-        'Purge propagation lag on urgent price drops',
+        'Images, SEO HTML, public catalog',
+        'Purge lag on sudden price changes',
       ],
       [
-        'Redis In-Memory Cache',
-        '1–3 ms (+edge RTT)',
+        'Redis Cache',
+        '1–3 ms (+edge)',
         'Sub-second via invalidation',
-        'Hot product SKUs, user sessions, rate limits',
-        'Hot-key CPU saturation or stampede on expiry',
+        'Hot SKUs, sessions, rate limits',
+        'Hot-key CPU spike or stampede',
       ],
       [
-        'PostgreSQL Primary',
-        '12–40 ms (+edge RTT)',
-        'Strong ACID consistency',
-        'Checkout inventory lock, wallet ledger, orders',
-        'Connection exhaustion & IOPS saturation at scale',
+        'PostgreSQL',
+        '12–40 ms (+edge)',
+        'Strong ACID',
+        'Checkout, inventory lock, ledger',
+        'Connection exhaustion & IOPS cap',
       ],
     ],
   },
   cheatSheet: {
     whenToUse: [
-      'Always map the full DNS → Edge → LB → App → Cache → DB path at the start of any web-scale HLD interview.',
-      'Terminate TLS and serve immutable/semi-static responses at the CDN Edge before requests hit your cloud VPC.',
-      'Use HTTP/2 or HTTP/3 multiplexing plus server-side connection pools (CDN→LB and App→DB) to kill handshake overhead.',
+      'Start every web-scale system design by tracing DNS -> CDN -> L7 LB -> App -> Cache -> DB.',
+      'Terminate TLS at the CDN edge and keep persistent HTTP/2 pools to origin.',
+      'Use PgBouncer and single-flight caching whenever read traffic outstrips writes.',
     ],
     whenToAvoid: [
-      'Do not cache strictly transactional endpoints (payments, stock decrements, auth token issuance) at the CDN edge.',
-      'Avoid prematurely splitting the stateless App Server tier into 15 microservices before identifying actual team or scaling bottlenecks.',
+      'Never cache transactional writes (payments, stock decrements, OTPs) at a CDN edge.',
+      'Skip splitting stateless app servers into microservices until you hit a real team or scaling boundary.',
     ],
     keyNumbers: [
-      { label: 'DNS cached / uncached', value: '<1 ms / 25–60 ms' },
+      { label: 'DNS cached / cold', value: '<1 ms / 25–60 ms' },
       { label: 'TLS 1.3 handshake', value: '1 RTT (0-RTT resumed)' },
-      { label: 'In-DC Redis lookup', value: '0.5–1.5 ms' },
+      { label: 'In-DC Redis read', value: '0.5–1.5 ms' },
       { label: 'Indexed SSD SQL read', value: '5–20 ms' },
-      { label: 'Cross-continent fiber RTT', value: '120–180 ms' },
+      { label: 'Cross-continent RTT', value: '120–180 ms' },
       { label: 'Brotli JSON savings', value: '75–85% smaller' },
     ],
     commonMistakes: [
-      'Forgetting DNS + TCP + TLS round trips when estimating mobile user latency.',
-      'Drawing a direct line from Browser to Database or omitting the L7 Load Balancer health checks.',
-      'Ignoring what happens when Redis goes down or a hot key expires under peak traffic.',
+      'Ignoring DNS, TCP, and TLS round trips when estimating mobile latency.',
+      'Leaving out connection pooling between stateless pods and PostgreSQL.',
+      'Forgetting what happens to the DB when Redis flushes or a hot key expires.',
     ],
   },
   quiz: [
     {
       id: 'q1-tls-edge',
       prompt:
-        'Users in Mumbai report 380ms latency hitting a US-East origin API. Your backend execution time is only 15ms. What single change cuts the largest chunk of cold-connection latency?',
+        'Users in Mumbai see 380ms latency hitting a US-East API, even though your backend finishes in 15ms. What single change removes the biggest chunk of cold-request latency?',
       options: [
-        'Optimize PostgreSQL queries from 12ms to 4ms',
-        'Add a CDN Edge PoP in Mumbai to terminate TLS locally and reuse warm connections to US-East',
-        'Increase the number of Kubernetes app pods in US-East from 8 to 24',
-        'Switch JSON serialization from UTF-8 to Base64',
+        'Tune PostgreSQL queries from 12ms down to 4ms',
+        'Add a Mumbai CDN Edge PoP to terminate TLS locally over warm origin connections',
+        'Scale US-East app pods from 8 to 24',
+        'Base64-encode the JSON response',
       ],
       correctIndex: 1,
       explanation:
-        'A cold connection from Mumbai to US-East (~180ms RTT) burns ~360ms just on TCP + TLS handshakes. Terminating TLS at a Mumbai edge PoP (~12ms RTT) and riding pre-warmed persistent connections to origin immediately saves 1–2 full transoceanic round trips.',
+        'Mumbai to US-East is ~180ms RTT, so cold TCP + TLS handshakes burn ~360ms before the API runs. Terminating TLS 12ms away at a Mumbai edge PoP immediately cuts 1–2 full transoceanic round trips.',
     },
     {
       id: 'q2-cache-ratio',
       prompt:
-        'Your product API serves 4,000 RPS with a 95% Redis hit rate. If Redis unexpectedly flushes all keys at once, by what factor does PostgreSQL read QPS jump?',
+        'Your product API serves 4,000 RPS at a 95% Redis hit rate. If Redis flushes all keys at once, how much does PostgreSQL read QPS jump?',
       options: [
-        '2× (from 200 QPS to 400 QPS)',
-        '5× (from 800 QPS to 4,000 QPS)',
-        '20× (from 200 QPS to 4,000 QPS)',
+        '2x (200 to 400 QPS)',
+        '5x (800 to 4,000 QPS)',
+        '20x (200 to 4,000 QPS)',
         'No change because the L7 Load Balancer caches SQL rows',
       ],
       correctIndex: 2,
       explanation:
-        'At 95% hit rate, only 5% (200 QPS) reaches PostgreSQL. Dropping to 0% sends 100% (4,000 QPS) straight to the database — an instant 20× surge that frequently triggers cascading outages unless protected by single-flight coalescing and rate limiting.',
+        'At 95% hit rate, only 5% (200 QPS) reaches Postgres. Dropping to 0% sends all 4,000 QPS straight to disk, an instant 20x surge that triggers outages unless you have single-flight coalescing and rate limiting.',
     },
   ],
   faqs: [
     {
-      question: 'What is the exact order of steps when a browser sends an HTTPS request?',
+      question: 'What is the exact order of hops in an HTTPS web request?',
       answer:
-        'First, the browser resolves the domain name to an IP address via DNS. Next, it establishes a TCP (or QUIC/UDP) transport connection and performs a TLS handshake for encryption. Once encrypted, it sends the HTTP request to the CDN Edge or Load Balancer, which routes dynamic requests to a stateless application server that reads from Redis cache or PostgreSQL before returning a compressed HTTP response.',
+        'First DNS resolves the domain to an IP. Next the client opens TCP (or QUIC) and completes a TLS handshake. Then the HTTP request hits the CDN Edge or L7 Load Balancer, routes to a stateless app server, checks Redis or PostgreSQL, and returns a compressed response.',
     },
     {
-      question: 'Why does terminating TLS at a CDN Edge make dynamic APIs faster even on a cache miss?',
+      question: 'Why does a CDN speed up dynamic APIs even on a cache miss?',
       answer:
-        'Even when a dynamic API call cannot be cached at the edge, TCP and TLS handshakes require multiple round trips between client and terminator. Terminating TLS 10ms away from the user instead of 150ms away removes hundreds of milliseconds of handshake latency, while the CDN forwards the HTTP payload over already-open persistent connections to your origin.',
+        'TCP and TLS handshakes take multiple round trips. Terminating TLS at an edge PoP 12ms from the user avoids crossing the ocean for handshakes, while the CDN forwards the dynamic request over already-open persistent connections to origin.',
     },
     {
-      question: 'How does an L7 Load Balancer differ from a CDN in the web request flow?',
+      question: 'How is an L7 Load Balancer different from a CDN?',
       answer:
-        'A CDN operates globally across hundreds of Edge Points of Presence close to end users to cache assets, terminate TLS early, and mitigate DDoS attacks. An L7 Load Balancer typically sits at the entry of your cloud VPC/data center to inspect HTTP paths and headers, run health checks, and distribute origin traffic evenly across your application servers.',
+        'A CDN sits globally at edge locations near users to cache content, terminate TLS early, and absorb DDoS traffic. An L7 Load Balancer sits at your cloud VPC entry to inspect HTTP paths, run health checks, and balance traffic across app pods.',
     },
     {
-      question: 'What is the difference between a cold request and a warm request latency budget?',
+      question: 'What is the difference between a cold and warm request?',
       answer:
-        'A cold request includes uncached DNS resolution, a fresh TCP handshake, and a TLS 1.3 handshake (often 100–300ms overhead) plus a possible database cache miss. A warm request reuses an open HTTP/2 or HTTP/3 connection and hits an in-memory Redis cache, frequently completing in 20–50ms end-to-end.',
+        'A cold request pays full DNS, TCP, and TLS handshakes (often 100–300ms) plus a possible DB cache miss. A warm request reuses an open HTTP/2 or HTTP/3 connection and hits Redis RAM, often finishing in 20–50ms.',
     },
     {
-      question: 'Why should application servers stay stateless in high-level system design?',
+      question: 'Why keep application servers stateless?',
       answer:
-        'Stateless servers store zero user session data in local process memory; instead, shared state lives in Redis or a database. This allows the L7 Load Balancer to route any user request to any healthy server and lets auto-scalers add or terminate instances cleanly during traffic spikes.',
+        'Storing session state in Redis or Postgres instead of local server RAM lets the load balancer send any request to any healthy pod, and lets autoscaling add or kill servers without dropping logged-in users.',
     },
   ],
   relatedSlugs: ['consistent-hashing', 'rate-limiter-architecture'],

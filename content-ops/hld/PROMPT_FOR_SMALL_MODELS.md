@@ -21,12 +21,13 @@ YOU MUST OBEY EVERY RULE BELOW WITH ZERO EXCEPTIONS:
    - `nodeBadges[id].text`: <= 18 chars. `packet.label`: <= 18 chars.
    - `reel.hook`: 5–11 words. `step.reelCaption`: <= 16 words.
    - `step.reelDurationSec`: 3.5–7.0 (total across 5–6 steps: 24–45s).
-6. DEPTH (ANTI-THIN-CONTENT):
-   - Total lesson prose MUST exceed 1,400 words (hard validator floor: 1,100 words).
-   - Include 5 or 6 animated steps following the 5-Act Arc (Problem -> Mechanism -> Happy Path -> Failure Mode -> Production Resilience), with 4 changing `metrics` per step.
-   - Include 3 `deepDive` sections with at least 1 realistic `codeSnippet`.
-   - Include `capacityMath` (3+ assumptions, 3+ formula calculations), a `comparison` table (4–5 cols × 4–5 rows), `cheatSheet` (6 keyNumbers), 2 scenario `quiz` questions (4 options each), and 5–6 `faqs` (35–60 words per answer).
-7. FORBIDDEN AI SLOP: Never write "In today's fast-paced world", "delve into", "game-changer", "revolutionize", "it is important to note that", "tapestry", "ever-evolving landscape", "unlock the power of", or "In conclusion,".
+6. THOROUGHNESS & KNOWLEDGE DENSITY (ZERO FLUFF):
+   - Write like a senior engineer explaining to a peer: short sentences, concrete numbers, real failure modes, zero filler intros.
+   - Do NOT pad word count! Aim for 850–1,400 dense, thorough words (hard floor: 650 words; validator warns above 1,650).
+   - Cover the full topic thoroughly: 5–6 animated steps (Problem -> Mechanism -> Happy Path -> Failure Mode -> Production Safeguard) with 4 changing `metrics`, 3 tight `deepDive` sections with 1 real `codeSnippet`, `capacityMath` (3+ assumptions, 3+ formulas), `comparison` table (4–5 cols × 4–5 rows), `cheatSheet` (6 keyNumbers), 2 scenario `quiz` questions (4 options each), and 5–6 direct `faqs` (20–45 words per answer).
+7. HUMAN VOICE & ANTI-AI RULES (AUTO-VALIDATED):
+   - MAX 3 em-dashes (`—`) across the entire lesson's prose. Use periods, commas, or colons instead.
+   - NEVER write: "in today's", "delve into", "game-changer", "revolutionize", "it is important to note", "crucial to understand", "tapestry", "ever-evolving landscape", "unlock the power of", "in conclusion,", "moreover,", "furthermore,", "notably,", "serves as a", "seamlessly".
 8. VERIFICATION LOOP: After writing the file and registering it in `src/hld/lessons/index.ts`, run:
    `npm run validate:hld && npm run build`
    If ANY error appears, fix every error and re-run until exit code is 0.
@@ -70,5 +71,5 @@ Audit the TypeScript file you just generated against every constraint below and 
 3. Verify every `edge.id` in `step.activeEdges` and `step.packets` exists in `diagram.edges`.
 4. Verify NO two nodes have `|x1-x2| < 136 && |y1-y2| < 74` (landscape) OR `|rx1-rx2| < 126 && |ry1-ry2| < 68` (reel).
 5. Verify every `node.label <= 18 chars`, `sublabel <= 22 chars`, `badge.text <= 18 chars`, `packet.label <= 18 chars`.
-6. Verify total word count is > 1,300 words and ZERO forbidden cliché phrases appear.
+6. Verify prose is knowledge-dense (850–1,400 words, zero fluff), uses <= 3 em-dashes (`—`), and contains ZERO forbidden AI phrases (`moreover`, `furthermore`, `delve`, `seamlessly`, `it is important to note`, etc.).
 ```

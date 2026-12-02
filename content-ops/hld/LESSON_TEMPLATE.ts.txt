@@ -127,11 +127,11 @@ export const REPLACE_CAMEL_CASE_LESSON: HldLesson = {
       reelCaption: 'Short punchy narration caption for 9:16 Reels.',
       // RULE: 3.5 to 7.0 seconds (total across all steps: 22-45s)
       reelDurationSec: 4.5,
-      // RULE: 50-95 words, concrete technical prose
+      // RULE: 35-65 words. Short human sentences. Zero filler, max 3 em-dashes across whole lesson.
       explanation:
-        'Write 50-95 words describing exact packet flow, latency or failure mechanics, and why this step matters in production.',
-      // RULE: 14-28 words single engineering insight
-      takeaway: 'Concise senior-level engineering rule of thumb for this step.',
+        'Write 35-65 dense words explaining what happens at this hop, the numbers, and why it matters.',
+      // RULE: 10-22 words single engineering takeaway
+      takeaway: 'One crisp rule of thumb for this step.',
       // RULE: Every key MUST exist in diagram.nodes
       nodeStates: {
         client: 'active',
@@ -157,18 +157,18 @@ export const REPLACE_CAMEL_CASE_LESSON: HldLesson = {
     // ... Add steps 2 through 5 (or 6)
   ],
 
-  // RULE: 3 sections (min 2), include at least 1 real codeSnippet (Go/SQL/Lua/HTTP/YAML)
+  // RULE: 3 tight sections (min 2), include at least 1 real codeSnippet (Go/SQL/Lua/HTTP/YAML)
   deepDive: [
     {
       id: 'section-1',
       heading: 'Concrete Technical H2 Heading',
       paragraphs: [
-        'Paragraph 1 (70-110 words) with real engineering depth and concrete numbers.',
-        'Paragraph 2 (70-110 words) explaining real-world tradeoffs and pitfalls.',
+        'Short, knowledge-dense paragraph (40-70 words) with real numbers and production context.',
+        'Second direct paragraph (40-70 words) covering the trade-off or failure edge case.',
       ],
       bulletPoints: [
-        { title: 'Specific Pattern or Pitfall', detail: 'Concrete 25-45 word explanation.' },
-        { title: 'Specific Pattern or Pitfall 2', detail: 'Concrete 25-45 word explanation.' },
+        { title: 'Specific Pattern or Pitfall', detail: 'Concrete 18-35 word explanation.' },
+        { title: 'Specific Pattern or Pitfall 2', detail: 'Concrete 18-35 word explanation.' },
       ],
       codeSnippet: {
         language: 'go',
@@ -180,8 +180,8 @@ export const REPLACE_CAMEL_CASE_LESSON: HldLesson = {
 
   // RULE: >= 3 assumptions, >= 3 calculations with explicit formulas and concrete numbers
   capacityMath: {
-    heading: 'Back-of-the-Envelope Capacity Sizing (<Scale>)',
-    scenario: 'Describe concrete traffic scale, payload size, and SLA target.',
+    heading: 'Quick Capacity Math (<Scale>)',
+    scenario: 'Describe concrete traffic scale, payload size, and SLA target in 1-2 sentences.',
     assumptions: [
       'Assumption 1 with exact unit',
       'Assumption 2 with exact unit',
@@ -192,14 +192,14 @@ export const REPLACE_CAMEL_CASE_LESSON: HldLesson = {
       { label: 'Metric 2', formula: 'D ÷ E = F', result: 'Concrete result' },
       { label: 'Metric 3', formula: 'G × H = I', result: 'Concrete result' },
     ],
-    conclusion: 'Summarize what the math proves architecturally.',
+    conclusion: 'One direct sentence summarizing what the math proves.',
   },
 
   // RULE: 4-5 columns, 4-5 rows. EVERY row MUST have exact same length as columns!
   comparison: {
     heading: 'Architecture Approaches Compared',
-    summary: '1-2 sentences framing when to pick each option.',
-    columns: ['Approach', 'Latency', 'Complexity', 'Best Use Case', 'Primary Trade-off'],
+    summary: '1 concise sentence framing when to pick each option.',
+    columns: ['Approach', 'Latency', 'Complexity', 'Best Fit', 'Main Trade-off'],
     rows: [
       ['Option A', '1-2 ms', 'Low', 'Use case A', 'Trade-off A'],
       ['Option B', '5-15 ms', 'Medium', 'Use case B', 'Trade-off B'],
@@ -223,31 +223,31 @@ export const REPLACE_CAMEL_CASE_LESSON: HldLesson = {
     commonMistakes: ['Mistake 1', 'Mistake 2', 'Mistake 3'],
   },
 
-  // RULE: 2-3 scenario questions, EXACTLY 4 options each, explanation >= 20 words
+  // RULE: 2-3 scenario questions, EXACTLY 4 options each, explanation >= 15 words
   quiz: [
     {
       id: 'q1',
       prompt: 'Realistic production incident or interview scenario question?',
       options: ['Option A', 'Option B', 'Option C', 'Option D'],
       correctIndex: 1,
-      explanation: 'At least 20 words explaining why the correct option works and why distractors fail.',
+      explanation: 'Direct explanation (15-40 words) of why the right choice works and why distractors fail.',
     },
     {
       id: 'q2',
       prompt: 'Second realistic trade-off question?',
       options: ['Option A', 'Option B', 'Option C', 'Option D'],
       correctIndex: 2,
-      explanation: 'At least 20 words explaining the exact engineering reasoning.',
+      explanation: 'Direct explanation (15-40 words) of the exact engineering reasoning.',
     },
   ],
 
-  // RULE: 5-6 FAQs targeting People-Also-Ask search queries. Each answer >= 30 words!
+  // RULE: 5-6 FAQs targeting real search queries. Direct answer first (18-50 words each).
   faqs: [
-    { question: 'Direct question 1?', answer: 'Write 35-60 words starting with a direct answer in sentence one, followed by concrete production detail.' },
-    { question: 'Direct question 2?', answer: 'Write 35-60 words starting with a direct answer in sentence one, followed by concrete production detail.' },
-    { question: 'Direct question 3?', answer: 'Write 35-60 words starting with a direct answer in sentence one, followed by concrete production detail.' },
-    { question: 'Direct question 4?', answer: 'Write 35-60 words starting with a direct answer in sentence one, followed by concrete production detail.' },
-    { question: 'Direct question 5?', answer: 'Write 35-60 words starting with a direct answer in sentence one, followed by concrete production detail.' },
+    { question: 'Direct question 1?', answer: 'Direct answer in sentence one, followed by concrete production detail (18-50 words).' },
+    { question: 'Direct question 2?', answer: 'Direct answer in sentence one, followed by concrete production detail (18-50 words).' },
+    { question: 'Direct question 3?', answer: 'Direct answer in sentence one, followed by concrete production detail (18-50 words).' },
+    { question: 'Direct question 4?', answer: 'Direct answer in sentence one, followed by concrete production detail (18-50 words).' },
+    { question: 'Direct question 5?', answer: 'Direct answer in sentence one, followed by concrete production detail (18-50 words).' },
   ],
 
   // RULE: 2-3 slugs of ALREADY PUBLISHED lessons in src/hld/lessons/index.ts

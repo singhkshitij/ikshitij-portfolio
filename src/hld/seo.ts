@@ -30,24 +30,24 @@ const AUTHOR_REF = {
 
 export const hldHubFaqs = [
   {
-    question: 'What is High-Level Design (HLD) in software engineering interviews?',
+    question: 'What is High-Level Design (HLD)?',
     answer:
-      'High-Level Design (HLD) defines the macro architecture of a distributed system — how clients, DNS, CDNs, load balancers, stateless microservices, caches, databases, and queues interact to satisfy scalability, latency, and reliability requirements.',
+      'High-Level Design maps the macro architecture of a system: how clients, DNS, CDNs, load balancers, app servers, caches, databases, and queues work together to meet latency, scale, and reliability goals.',
   },
   {
-    question: 'How are these interactive HLD lessons different from static system design notes?',
+    question: 'How are these lessons different from static system design notes?',
     answer:
-      'Every lesson pairs a ByteByteGo-inspired pictorial architecture diagram with step-by-step packet animations, live changing latency and throughput metrics, clickable component inspectors, back-of-the-envelope capacity math, and interview trade-off quizzes.',
+      'Each lesson pairs an animated diagram with changing latency and QPS numbers, clickable component notes, capacity math, and real failure trade-offs instead of static wall-of-text summaries.',
   },
   {
-    question: 'Are these system design lessons free and usable without signing up?',
+    question: 'Are these lessons free to read without signing up?',
     answer:
-      'Yes. All animated HLD lessons under ikshitij.com/hld/ are completely free, require no account or paywall, and store your completion progress privately in your browser.',
+      'Yes. Every lesson under ikshitij.com/hld/ is free, requires no account, and saves your progress locally in your browser.',
   },
   {
-    question: 'Who authors the HLD lessons on ikshitij.com/hld/?',
+    question: 'Who writes these HLD lessons?',
     answer:
-      'All lessons are curated and authored by Kshitij Singh, an Engineering Manager at Zepto (ex-Gojek, Nokia) with 8+ years of experience scaling 100K+ RPM microservices, distributed caches, and AI support architectures.',
+      'Kshitij Singh, Engineering Manager at Zepto (ex-Gojek, Nokia), based on 8+ years scaling 100K+ RPM microservices, distributed caches, and backend platforms.',
   },
 ];
 

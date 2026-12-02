@@ -68,18 +68,18 @@ Every constraint below is **hard-checked by the automated validator**. Violating
 | `steps` | **4 to 8 steps** (sweet spot: **5 or 6**) | Sequential `stepNumber` `1..N`. |
 | `steps[].reelCaption` | **Max 16 words** (target: 8–13 words) | Short, punchy subtitle readable on a phone screen in 2 seconds. |
 | `steps[].reelDurationSec` | **3.5 to 7.0** | Total sum across all steps MUST be **22–45 seconds**. |
-| `steps[].explanation` | **50–95 words** | Technical, concrete, explains *why* and *what changed*. |
-| `steps[].takeaway` | **14–28 words** | Single punchy engineering rule-of-thumb. |
+| `steps[].explanation` | **35–65 words** | Direct, concrete, short sentences explaining *what happens* and *why*. |
+| `steps[].takeaway` | **10–22 words** | One crisp engineering rule-of-thumb. |
 | `steps[].metrics` | **Exactly 4 metrics** (min 3, max 4) | Must dynamically change across steps to show architectural impact! |
 | `steps[].nodeBadges[id].text` | **Max 18 characters** | Crisp status pill (e.g., `CACHE MISS`, `429 BLOCKED`, `CPU 98%`). |
 | `steps[].packets[].label` | **Max 18 characters** | Crisp traveling pill (e.g., `GET /sku`, `200 OK`, `EVALSHA -1`). |
-| **Total Prose Word Count** | **≥ 1,100 words** (target **1,400–1,900**) | Enforced automatically so Google NEVER flags thin content. |
+| **Total Prose Word Count** | **≥ 650 words** (dense target **850–1,400**) | Thorough coverage with zero fluff padding (warns above 1,650 words). |
 | `deepDive` | **3 sections** (min 2) | Include at least 1 real `codeSnippet` (Go, SQL, Lua, HTTP, YAML, or Pseudocode). |
 | `capacityMath` | **≥ 3 assumptions, ≥ 3 calculations** | Concrete back-of-the-envelope numbers (QPS, RAM, bandwidth, latency). |
 | `comparison` | **4–5 columns, 4–5 rows** | Every row MUST have the exact same length as `columns`. |
 | `cheatSheet` | `≥2 whenToUse`, `≥2 whenToAvoid`, `6 keyNumbers`, `≥3 commonMistakes` | Crisp interview revision bullets. |
-| `quiz` | **2–3 scenario questions** | Exactly **4 options** per question; `explanation` **≥ 20 words**. |
-| `faqs` | **5–6 Q&A pairs** | Each answer **≥ 30 words** (target 40–65 words), direct answer first! |
+| `quiz` | **2–3 scenario questions** | Exactly **4 options** per question; `explanation` **≥ 15 words**. |
+| `faqs` | **5–6 Q&A pairs** | Each answer **18–50 words**, direct answer in sentence 1! |
 | `relatedSlugs` | 2–3 published lesson slugs | Must point to real slugs in `src/hld/lessons/index.ts`. |
 
 ---
@@ -216,31 +216,30 @@ Every lesson is dual-purpose: interactive web lesson + vertical short-form video
 
 ---
 
-## 8. Google SEO, E-E-A-T & Anti-Thin-Content Rules
+## 8. Human Writing Voice, Knowledge Density & Google SEO Rules
 
-Google's Helpful Content and spam systems demote interactive widget pages that lack substantial, original technical prose. Every lesson MUST pass these standards:
+Google rewards thorough, first-principles technical depth — **not** bloated word counts. Write like a senior engineer explaining a system to a teammate on a whiteboard. Every sentence must carry concrete information.
 
-1. **Minimum Word Depth:** ≥ 1,100 words hard floor (aim for **1,400–1,900 words** of dense, practical engineering writing).
-2. **Real Engineering Authority (E-E-A-T):**
-   - Write from the perspective of a hands-on Engineering Manager / Staff Backend Engineer running 100K+ RPM Go/Node/Redis/PostgreSQL/Kafka systems.
-   - Name concrete production tools (Envoy, PgBouncer, Valkey, Cloudflare, Debezium, MurmurHash3) and concrete numbers (`0.6ms`, `16,384 slots`, `~160 bytes/key`, `1 RTT`).
-3. **Structured Featured-Snippet Targets:**
-   - Every lesson MUST include a **Back-of-the-Envelope Capacity Math** block with formulas and realistic results.
-   - Every lesson MUST include a **Comparison Table** (`4–5 columns × 4–5 rows`) comparing alternatives.
-   - Every lesson MUST include **5–6 FAQs** written to match Google "People Also Ask" queries — answer the question directly in Sentence 1, then explain the nuance in Sentences 2–3.
-4. **Strict Forbidden AI-Slop Blacklist (Auto-Rejected by Validator):**
-   Never use:
-   - `"In today's fast-paced world"`
-   - `"delve into"`
-   - `"game-changer"`
-   - `"revolutionize"`
-   - `"it is important to note that"`
-   - `"tapestry"`
-   - `"ever-evolving landscape"`
-   - `"unlock the power of"`
-   - `"In conclusion,"`
+1. **Knowledge Density Over Word Count:**
+   - Hard validator floor: **650 words** (just to ensure the topic is covered thoroughly across steps, deep dive, math, comparison, cheat sheet, and FAQs).
+   - **Sweet spot: 850–1,400 tight, high-signal words.** The validator warns above `1,650` words to stop models from padding prose with filler!
+   - Prefer short sentences (10–20 words). Cut every throat-clearing intro ("Let us examine...", "To understand X, we must first...").
+2. **Real Engineering Substance (E-E-A-T):**
+   - Cover the *full* topic thoroughly: happy path, exact failure modes, production tools (Envoy, PgBouncer, Valkey, Cloudflare, Debezium, MurmurHash3), concrete numbers (`0.6ms`, `16,384 slots`, `~160 bytes/key`, `1 RTT`), capacity math, and trade-offs.
+   - Answer FAQs directly in Sentence 1 (20–45 words total). No fluff preambles.
+3. **Human Cadence & Anti-AI Guardrails (Auto-Enforced by Validator):**
+   - **Max 3 em-dashes (`—`) across the entire lesson's prose.** Use periods, commas, or colons instead — excessive em-dashes are the #1 tell of AI-generated copy.
+   - **Forbidden robotic / AI-slop phrases (auto-rejected):**
+     - `"in today's"` / `"delve into"` / `"game-changer"` / `"revolutionize"`
+     - `"it is important to note"` / `"crucial to understand"` / `"serves as a"`
+     - `"moreover,"` / `"furthermore,"` / `"notably,"` / `"seamlessly"`
+     - `"tapestry"` / `"ever-evolving landscape"` / `"unlock the power of"` / `"in conclusion,"`
+4. **Structured Featured-Snippet Targets:**
+   - Include a crisp **Capacity Math** block (3+ assumptions, 3+ formulas).
+   - Include a **Comparison Table** (`4–5 columns × 4–5 rows`).
+   - Include **5–6 FAQs** answering real search queries directly.
 5. **Internal Linking Cluster:**
-   - Set `relatedSlugs` to 2–3 closely related **already-published** lessons so PageRank and user journeys flow cleanly across `/hld/`.
+   - Set `relatedSlugs` to 2–3 closely related **already-published** lessons.
 
 ---
 

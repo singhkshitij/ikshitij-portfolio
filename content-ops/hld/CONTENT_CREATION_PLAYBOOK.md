@@ -210,13 +210,9 @@ Every lesson is dual-purpose: interactive web lesson + vertical short-form video
 3. **Total Runtime Budget:**
    - Sum of `reelDurationSec` across all steps: **24 to 45 seconds**.
    - Never exceed 55 seconds (Reels/Shorts retention cliff).
-4. **Recording Workflow for Kshitij:**
-   - **Method A (In-Browser 1-Click WebM):** Open `/hld/<slug>`, click **Reel Studio (9:16)**, toggle Safe Zone to verify zero overlap, click **Record WebM**.
-   - **Method B (Clean OBS / Screen Recorder URL):** Open:
-     `https://ikshitij.com/hld/<slug>?mode=reel&clean=1&autoplay=1`
-     Resize window or crop OBS to the centered 9:16 stage (1080×1920) and press `R` to restart cleanly.
-   - **Method C (Headless Playwright Automated MP4 Batch Export):**
-     Launch Chromium at viewport `540×960` with `deviceScaleFactor: 2` (native `1080×1920` Full HD), record video of `http://localhost:4173/hld/<slug>?mode=reel&clean=1&autoplay=1` for `totalReelSec + 2` seconds, then convert `.webm` → `.mp4` via `ffmpeg -i in.webm -c:v libx264 -pix_fmt yuv420p out.mp4`.
+4. **Downstream Video Pipeline Integration (No Website UI):**
+   - The public `/hld/` web UI intentionally stays minimal with **no** Reel Studio buttons or modals.
+   - Instead, `reel`, `diagram.nodes[].reelPos`, `diagram.zones[].reel`, `steps[].reelCaption`, and `steps[].reelDurationSec` remain strict required fields on every `HldLesson` object (and `HldDiagramSvg` accepts `mode="reel"`) so a future standalone video pipeline (Remotion, Playwright, or FFmpeg) can deterministically batch-render 1080×1920 vertical Reels/Shorts directly from `src/hld/lessons/*.ts`.
 
 ---
 

@@ -24,7 +24,6 @@ interface HldDiagramSvgProps {
 
 interface Palette {
   bg: string;
-  dot: string;
   cardBg: string;
   cardBorder: string;
   textPrimary: string;
@@ -33,40 +32,47 @@ interface Palette {
   edgeLabelBg: string;
   edgeLabelText: string;
   ringTrack: string;
+  zoneBorder: string;
+  zoneFill: string;
+  zoneLabel: string;
 }
 
 const DARK_PALETTE: Palette = {
   bg: '#0c0c0f',
-  dot: 'rgba(255,255,255,0.06)',
-  cardBg: '#141419',
-  cardBorder: '#27272e',
-  textPrimary: '#f4f4f5',
-  textSecondary: '#a1a1aa',
-  edgeIdle: '#32323b',
-  edgeLabelBg: '#141419',
-  edgeLabelText: '#a1a1aa',
-  ringTrack: '#27272f',
+  cardBg: '#16161b',
+  cardBorder: '#2a2a32',
+  textPrimary: '#fafafa',
+  textSecondary: '#b4b4be',
+  edgeIdle: '#3a3a45',
+  edgeLabelBg: '#141418',
+  edgeLabelText: '#b4b4be',
+  ringTrack: '#2d2d36',
+  zoneBorder: 'rgba(255,255,255,0.1)',
+  zoneFill: 'rgba(255,255,255,0.015)',
+  zoneLabel: '#8e8e9a',
 };
 
 const LIGHT_PALETTE: Palette = {
-  bg: '#f8fafc',
-  dot: 'rgba(15,23,42,0.08)',
+  bg: '#f8f9fb',
   cardBg: '#ffffff',
-  cardBorder: '#e2e8f0',
-  textPrimary: '#09090b',
-  textSecondary: '#52525b',
+  cardBorder: '#d8dee6',
+  textPrimary: '#111827',
+  textSecondary: '#4b5563',
   edgeIdle: '#cbd5e1',
   edgeLabelBg: '#ffffff',
   edgeLabelText: '#475569',
   ringTrack: '#cbd5e1',
+  zoneBorder: 'rgba(15,23,42,0.12)',
+  zoneFill: 'rgba(15,23,42,0.018)',
+  zoneLabel: '#64748b',
 };
 
-const TONE_HEX: Record<PacketTone, { stroke: string; fill: string; text: string; bgSoft: string }> = {
-  emerald: { stroke: '#10b981', fill: '#10b981', text: '#ffffff', bgSoft: 'rgba(16,185,129,0.14)' },
-  blue: { stroke: '#3b82f6', fill: '#3b82f6', text: '#ffffff', bgSoft: 'rgba(59,130,246,0.14)' },
-  amber: { stroke: '#f59e0b', fill: '#f59e0b', text: '#09090b', bgSoft: 'rgba(245,158,11,0.16)' },
-  rose: { stroke: '#f43f5e', fill: '#f43f5e', text: '#ffffff', bgSoft: 'rgba(244,63,94,0.16)' },
-  zinc: { stroke: '#71717a', fill: '#52525b', text: '#ffffff', bgSoft: 'rgba(113,113,122,0.16)' },
+const TONE_HEX: Record<PacketTone, { stroke: string; fill: string; text: string }> = {
+  emerald: { stroke: '#10b981', fill: '#10b981', text: '#ffffff' },
+  blue: { stroke: '#3b82f6', fill: '#3b82f6', text: '#ffffff' },
+  amber: { stroke: '#d97706', fill: '#f59e0b', text: '#111827' },
+  rose: { stroke: '#e11d48', fill: '#f43f5e', text: '#ffffff' },
+  zinc: { stroke: '#71717a', fill: '#52525b', text: '#ffffff' },
 };
 
 function getStatusStyles(status: NodeStatus, palette: Palette) {
@@ -75,98 +81,47 @@ function getStatusStyles(status: NodeStatus, palette: Palette) {
       return {
         border: '#10b981',
         accent: '#10b981',
-        fill: palette.cardBg,
         opacity: 1,
-        strokeWidth: 2.2,
-        ring: 'rgba(16,185,129,0.22)',
+        strokeWidth: 2,
       };
     case 'healthy':
       return {
         border: '#10b981',
         accent: '#10b981',
-        fill: palette.cardBg,
         opacity: 1,
-        strokeWidth: 1.6,
-        ring: null,
+        strokeWidth: 1.5,
       };
     case 'cached':
-      return {
-        border: '#f59e0b',
-        accent: '#f59e0b',
-        fill: palette.cardBg,
-        opacity: 1,
-        strokeWidth: 2,
-        ring: 'rgba(245,158,11,0.2)',
-      };
     case 'warning':
       return {
         border: '#f59e0b',
         accent: '#f59e0b',
-        fill: palette.cardBg,
         opacity: 1,
         strokeWidth: 2,
-        ring: 'rgba(245,158,11,0.2)',
       };
     case 'error':
       return {
         border: '#f43f5e',
         accent: '#f43f5e',
-        fill: palette.cardBg,
         opacity: 1,
-        strokeWidth: 2.2,
-        ring: 'rgba(244,63,94,0.24)',
+        strokeWidth: 2,
       };
     case 'dimmed':
       return {
         border: palette.cardBorder,
         accent: palette.textSecondary,
-        fill: palette.cardBg,
-        opacity: 0.42,
-        strokeWidth: 1.2,
-        ring: null,
+        opacity: 0.38,
+        strokeWidth: 1.1,
       };
     case 'idle':
     default:
       return {
         border: palette.cardBorder,
-        accent: '#3b82f6',
-        fill: palette.cardBg,
-        opacity: 0.92,
-        strokeWidth: 1.3,
-        ring: null,
+        accent: '#64748b',
+        opacity: 0.94,
+        strokeWidth: 1.2,
       };
   }
-}
-
-function getZoneToneBorder(tone: string | undefined, isDark: boolean) {
-  const map: Record<string, { border: string; fill: string; label: string }> = {
-    emerald: {
-      border: isDark ? 'rgba(16,185,129,0.28)' : 'rgba(16,185,129,0.35)',
-      fill: isDark ? 'rgba(16,185,129,0.035)' : 'rgba(16,185,129,0.045)',
-      label: isDark ? '#34d399' : '#059669',
-    },
-    blue: {
-      border: isDark ? 'rgba(59,130,246,0.28)' : 'rgba(59,130,246,0.35)',
-      fill: isDark ? 'rgba(59,130,246,0.035)' : 'rgba(59,130,246,0.045)',
-      label: isDark ? '#60a5fa' : '#2563eb',
-    },
-    amber: {
-      border: isDark ? 'rgba(245,158,11,0.28)' : 'rgba(245,158,11,0.38)',
-      fill: isDark ? 'rgba(245,158,11,0.035)' : 'rgba(245,158,11,0.05)',
-      label: isDark ? '#fbbf24' : '#d97706',
-    },
-    rose: {
-      border: isDark ? 'rgba(244,63,94,0.3)' : 'rgba(244,63,94,0.38)',
-      fill: isDark ? 'rgba(244,63,94,0.04)' : 'rgba(244,63,94,0.05)',
-      label: isDark ? '#fb7185' : '#e11d48',
-    },
-    zinc: {
-      border: isDark ? 'rgba(161,161,170,0.22)' : 'rgba(100,116,139,0.26)',
-      fill: isDark ? 'rgba(255,255,255,0.02)' : 'rgba(15,23,42,0.025)',
-      label: isDark ? '#a1a1aa' : '#64748b',
-    },
-  };
-  return map[tone ?? 'zinc'] ?? map.zinc;
 }
 
 function buildEdgePath(
@@ -177,8 +132,7 @@ function buildEdgePath(
   const dx = toPos.x - fromPos.x;
   const dy = toPos.y - fromPos.y;
   const dist = Math.hypot(dx, dy) || 1;
-  // Trim endpoints slightly so arrows terminate neatly at node borders
-  const trim = 36;
+  const trim = 38;
   const ux = dx / dist;
   const uy = dy / dist;
   const sx = fromPos.x + ux * Math.min(trim, dist * 0.35);
@@ -191,7 +145,6 @@ function buildEdgePath(
   const cx = (sx + ex) / 2 + nx * curve;
   const cy = (sy + ey) / 2 + ny * curve;
 
-  // Quadratic Bezier midpoint at t=0.5
   const midX = 0.25 * sx + 0.5 * cx + 0.25 * ex;
   const midY = 0.25 * sy + 0.5 * cy + 0.25 * ey;
 
@@ -245,10 +198,9 @@ export function HldDiagramSvg({
   const palette = isDark ? DARK_PALETTE : LIGHT_PALETTE;
   const width = isReel ? 540 : 960;
   const height = isReel ? 620 : 500;
-  const cardW = isReel ? 122 : 132;
-  const cardH = isReel ? 64 : 68;
+  const cardW = isReel ? 128 : 144;
+  const cardH = isReel ? 66 : 72;
 
-  // Sync SVG SMIL animations with Play/Pause state
   useEffect(() => {
     const svg = svgRef.current;
     if (!svg) return;
@@ -259,7 +211,7 @@ export function HldDiagramSvg({
         svg.pauseAnimations?.();
       }
     } catch {
-      // Some non-browser environments don't implement SMIL controls
+      // ignore in non-SMIL environments
     }
   }, [isPlaying, step.id, svgRef]);
 
@@ -278,7 +230,6 @@ export function HldDiagramSvg({
 
   const getPos = (node: DiagramNode) => (isReel ? node.reelPos : node.pos);
 
-  // Build edge geometries
   const edgeGeos = new Map<
     string,
     { edge: DiagramEdge; d: string; dReverse: string; midX: number; midY: number }
@@ -301,95 +252,81 @@ export function HldDiagramSvg({
 
     return (
       <g aria-label="Consistent Hashing Ring Topology">
-        {/* Subtle inner radar circle */}
         <circle
           cx={cx}
           cy={cy}
           r={r}
           fill="none"
           stroke={palette.ringTrack}
-          strokeWidth="3.5"
-        />
-        <circle
-          cx={cx}
-          cy={cy}
-          r={r - 12}
-          fill="none"
-          stroke={palette.ringTrack}
-          strokeWidth="1"
-          strokeDasharray="3 5"
-          opacity="0.5"
+          strokeWidth="3"
         />
 
-        {/* Degree compass labels */}
         {[
           { deg: 0, text: '0°' },
           { deg: 90, text: '90°' },
           { deg: 180, text: '180°' },
           { deg: 270, text: '270°' },
         ].map((tick) => {
-          const p = polarToCartesian(cx, cy, r - 24, tick.deg);
+          const p = polarToCartesian(cx, cy, r - 22, tick.deg);
           return (
             <text
               key={tick.deg}
               x={p.x}
-              y={p.y + 3}
+              y={p.y + 4}
               textAnchor="middle"
               fill={palette.textSecondary}
-              fontSize="10"
+              fontSize="11"
               fontFamily="Geist Mono, ui-monospace, monospace"
-              opacity="0.7"
+              opacity="0.75"
             >
               {tick.text}
             </text>
           );
         })}
 
-        {/* Center Hash Ring caption */}
         <text
           x={cx}
           y={cy - 4}
           textAnchor="middle"
           fill={palette.textPrimary}
-          fontSize="12"
+          fontSize="13"
           fontWeight="600"
-          fontFamily="Geist, system-ui, sans-serif"
+          fontFamily="Geist Variable, Geist, system-ui, sans-serif"
         >
           HASH RING
         </text>
         <text
           x={cx}
-          y={cy + 13}
+          y={cy + 14}
           textAnchor="middle"
           fill={palette.textSecondary}
-          fontSize="10"
+          fontSize="11"
           fontFamily="Geist Mono, ui-monospace, monospace"
         >
           CW ↻ 0 → 2³²-1
         </text>
 
-        {/* Active clockwise arcs */}
         {ring.activeArcs?.map((arc, i) => {
           const tone = TONE_HEX[arc.tone];
           const midDeg =
-            arc.fromDeg + (((arc.toDeg - arc.fromDeg) % 360) + 360) % 360 / 2;
-          const labelPt = polarToCartesian(cx, cy, r + 26, midDeg);
+            arc.fromDeg + ((((arc.toDeg - arc.fromDeg) % 360) + 360) % 360) / 2;
+          const labelPt = polarToCartesian(cx, cy, r + 28, midDeg);
           return (
             <g key={`arc-${i}`}>
               <path
                 d={describeClockwiseArc(cx, cy, r, arc.fromDeg, arc.toDeg)}
                 fill="none"
                 stroke={tone.stroke}
-                strokeWidth="5"
+                strokeWidth="4.5"
                 strokeLinecap="round"
               />
               {arc.label && (
                 <text
                   x={labelPt.x}
-                  y={labelPt.y + 3}
+                  y={labelPt.y + 4}
                   textAnchor="middle"
                   fill={tone.stroke}
-                  fontSize="10.5"
+                  fontSize="11.5"
                   fontWeight="700"
                   fontFamily="Geist Mono, ui-monospace, monospace"
                 >
@@ -400,14 +337,13 @@ export function HldDiagramSvg({
           );
         })}
 
-        {/* Ring items (servers, virtual nodes, keys) */}
         {ring.items.map((item) => {
           const tone = TONE_HEX[item.tone];
           const pt = polarToCartesian(cx, cy, r, item.angleDeg);
           const labelPt = polarToCartesian(
             cx,
             cy,
-            item.kind === 'key' ? r + 20 : r + (item.isVirtual ? 22 : 24),
+            item.kind === 'key' ? r + 22 : r + (item.isVirtual ? 23 : 26),
             item.angleDeg
           );
 
@@ -418,14 +354,14 @@ export function HldDiagramSvg({
                   points={`${pt.x},${pt.y - 7} ${pt.x + 7},${pt.y} ${pt.x},${pt.y + 7} ${pt.x - 7},${pt.y}`}
                   fill={tone.fill}
                   stroke={palette.bg}
-                  strokeWidth="1.8"
+                  strokeWidth="2"
                 />
                 <text
                   x={labelPt.x}
-                  y={labelPt.y + 3.5}
+                  y={labelPt.y + 4}
                   textAnchor="middle"
                   fill={tone.stroke}
-                  fontSize="10.5"
+                  fontSize="11.5"
                   fontWeight="700"
                   fontFamily="Geist Mono, ui-monospace, monospace"
                 >
@@ -450,7 +386,7 @@ export function HldDiagramSvg({
                 y={labelPt.y + 4}
                 textAnchor="middle"
                 fill={item.isFailed ? '#f43f5e' : palette.textPrimary}
-                fontSize={item.isVirtual ? '9.5' : '11'}
+                fontSize={item.isVirtual ? '10.5' : '12'}
                 fontWeight="700"
                 fontFamily="Geist Mono, ui-monospace, monospace"
               >
@@ -470,7 +406,7 @@ export function HldDiagramSvg({
       role="img"
       aria-labelledby={`${uid}-title ${uid}-desc`}
       className="h-full w-full select-none"
-      style={{ background: palette.bg, borderRadius: isReel ? '16px' : '12px' }}
+      style={{ background: palette.bg, borderRadius: '10px' }}
     >
       <title id={`${uid}-title`}>
         {`${lesson.diagram.ariaTitle} — ${step.title}`}
@@ -480,19 +416,6 @@ export function HldDiagramSvg({
       </desc>
 
       <defs>
-        {/* Architectural dot matrix background */}
-        <pattern
-          id={`${uid}-dots`}
-          x="0"
-          y="0"
-          width="20"
-          height="20"
-          patternUnits="userSpaceOnUse"
-        >
-          <circle cx="2" cy="2" r="1" fill={palette.dot} />
-        </pattern>
-
-        {/* Crisp arrowheads per tone */}
         {(['idle', 'emerald', 'blue', 'amber', 'rose', 'zinc'] as const).map(
           (toneKey) => {
             const arrowColor =
@@ -514,32 +437,20 @@ export function HldDiagramSvg({
           }
         )}
 
-        {/* Hidden motion paths for packets */}
         {Array.from(edgeGeos.entries()).map(([edgeId, geo]) => (
           <g key={`mpaths-${edgeId}`}>
             <path id={`${uid}-path-${edgeId}-fwd`} d={geo.d} fill="none" />
             <path id={`${uid}-path-${edgeId}-rev`} d={geo.dReverse} fill="none" />
           </g>
         ))}
-
-        {/* Soft glow filter for moving packets */}
-        <filter id={`${uid}-glow`} x="-40%" y="-40%" width="180%" height="180%">
-          <feGaussianBlur stdDeviation="2.5" result="blur" />
-          <feMerge>
-            <feMergeNode in="blur" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
       </defs>
 
-      {/* Canvas Background */}
+      {/* Clean Minimal Canvas Background */}
       <rect width={width} height={height} fill={palette.bg} />
-      <rect width={width} height={height} fill={`url(#${uid}-dots)`} />
 
-      {/* Architectural Tier Zones */}
+      {/* Quiet Architectural Tier Zones */}
       {lesson.diagram.zones.map((zone) => {
         const box = isReel && zone.reel ? zone.reel : zone;
-        const zTone = getZoneToneBorder(zone.tone, isDark);
         return (
           <g key={zone.id}>
             <rect
@@ -547,19 +458,19 @@ export function HldDiagramSvg({
               y={box.y}
               width={box.width}
               height={box.height}
-              rx="14"
-              fill={zTone.fill}
-              stroke={zTone.border}
-              strokeWidth="1.2"
-              strokeDasharray="5 4"
+              rx="12"
+              fill={palette.zoneFill}
+              stroke={palette.zoneBorder}
+              strokeWidth="1"
+              strokeDasharray="4 4"
             />
             <text
               x={box.x + 12}
-              y={box.y + 18}
-              fill={zTone.label}
-              fontSize="9.5"
-              fontWeight="700"
-              letterSpacing="0.08em"
+              y={box.y + 19}
+              fill={palette.zoneLabel}
+              fontSize="10.5"
+              fontWeight="600"
+              letterSpacing="0.06em"
               fontFamily="Geist Mono, ui-monospace, monospace"
             >
               {zone.label}
@@ -568,7 +479,7 @@ export function HldDiagramSvg({
         );
       })}
 
-      {/* Optional Ring Overlay (e.g., Consistent Hashing) */}
+      {/* Optional Ring Overlay */}
       {step.ringOverlay && renderRingOverlay(step.ringOverlay)}
 
       {/* Edges / Connections */}
@@ -595,7 +506,7 @@ export function HldDiagramSvg({
               d={d}
               fill="none"
               stroke={strokeColor}
-              strokeWidth={isActive ? 2.4 : 1.5}
+              strokeWidth={isActive ? 2.2 : 1.4}
               strokeDasharray={dashArray}
               opacity={isActive ? 0.95 : 0.45}
               markerEnd={`url(#${uid}-arrow-${edgeToneKey})`}
@@ -605,26 +516,25 @@ export function HldDiagramSvg({
                   : undefined
               }
             />
-            {/* Edge Label Pill */}
             {edge.label && (
               <g transform={`translate(${midX}, ${midY})`}>
                 <rect
-                  x={-(edge.label.length * 3.3 + 8)}
-                  y="-9.5"
-                  width={edge.label.length * 6.6 + 16}
-                  height="19"
+                  x={-(edge.label.length * 3.5 + 9)}
+                  y="-10.5"
+                  width={edge.label.length * 7 + 18}
+                  height="21"
                   rx="6"
                   fill={palette.edgeLabelBg}
                   stroke={isActive ? strokeColor : palette.cardBorder}
                   strokeWidth="1"
-                  opacity={isActive ? 0.96 : 0.72}
+                  opacity={isActive ? 0.98 : 0.78}
                 />
                 <text
                   x="0"
-                  y="3.5"
+                  y="3.8"
                   textAnchor="middle"
                   fill={isActive ? palette.textPrimary : palette.edgeLabelText}
-                  fontSize="9.5"
+                  fontSize="10.5"
                   fontWeight={isActive ? '600' : '500'}
                   fontFamily="Geist Mono, ui-monospace, monospace"
                 >
@@ -662,39 +572,16 @@ export function HldDiagramSvg({
               }
             }}
           >
-            {/* Outer highlight halo when active, error, or selected */}
-            {(style.ring || isSelected) && (
-              <rect
-                x={-cardW / 2 - 4}
-                y={-cardH / 2 - 4}
-                width={cardW + 8}
-                height={cardH + 8}
-                rx="14"
-                fill={isSelected ? 'rgba(16,185,129,0.22)' : style.ring ?? 'none'}
-              />
-            )}
-
-            {/* Main Pictorial Card Body */}
+            {/* Clean Card Body */}
             <rect
               x={-cardW / 2}
               y={-cardH / 2}
               width={cardW}
               height={cardH}
-              rx="11"
-              fill={style.fill}
+              rx="10"
+              fill={palette.cardBg}
               stroke={isSelected ? '#10b981' : style.border}
               strokeWidth={isSelected ? 2.4 : style.strokeWidth}
-            />
-
-            {/* Top subtle status bar inside card */}
-            <rect
-              x={-cardW / 2 + 10}
-              y={-cardH / 2}
-              width={cardW - 20}
-              height="2.5"
-              rx="1.2"
-              fill={style.accent}
-              opacity={status === 'dimmed' || status === 'idle' ? 0.35 : 0.9}
             />
 
             {/* Pictorial SVG Icon */}
@@ -702,53 +589,53 @@ export function HldDiagramSvg({
               type={node.icon}
               color={palette.textPrimary}
               accent={style.accent}
-              x={-cardW / 2 + 22}
+              x={-cardW / 2 + 23}
               y={0}
               size={isReel ? 23 : 26}
             />
 
-            {/* Component Title & Sublabel */}
+            {/* Readable Component Label & Sublabel */}
             <text
-              x={-cardW / 2 + 41}
+              x={-cardW / 2 + 43}
               y={node.sublabel ? -4 : 4}
               fill={palette.textPrimary}
-              fontSize={isReel ? '11' : '11.5'}
-              fontWeight="700"
-              fontFamily="Geist, system-ui, sans-serif"
+              fontSize={isReel ? '11.5' : '12.5'}
+              fontWeight="600"
+              fontFamily="Geist Variable, Geist, system-ui, sans-serif"
             >
               {node.label}
             </text>
             {node.sublabel && (
               <text
-                x={-cardW / 2 + 41}
-                y={12}
+                x={-cardW / 2 + 43}
+                y={13}
                 fill={palette.textSecondary}
-                fontSize={isReel ? '9' : '9.5'}
+                fontSize={isReel ? '9.5' : '10.5'}
                 fontFamily="Geist Mono, ui-monospace, monospace"
               >
                 {node.sublabel}
               </text>
             )}
 
-            {/* Floating Step Status Badge (e.g., CACHE MISS, 429, 100% CPU) */}
+            {/* Floating Step Status Badge */}
             {badge && (
               <g transform={`translate(0, ${-cardH / 2 - 12})`}>
                 <rect
-                  x={-(badge.text.length * 3.4 + 10)}
-                  y="-9.5"
-                  width={badge.text.length * 6.8 + 20}
-                  height="19"
-                  rx="9.5"
+                  x={-(badge.text.length * 3.6 + 11)}
+                  y="-10"
+                  width={badge.text.length * 7.2 + 22}
+                  height="20"
+                  rx="10"
                   fill={TONE_HEX[badge.tone].fill}
                 />
                 <text
                   x="0"
-                  y="3.5"
+                  y="3.8"
                   textAnchor="middle"
                   fill={TONE_HEX[badge.tone].text}
-                  fontSize="9.2"
-                  fontWeight="800"
-                  letterSpacing="0.03em"
+                  fontSize="10"
+                  fontWeight="700"
+                  letterSpacing="0.02em"
                   fontFamily="Geist Mono, ui-monospace, monospace"
                 >
                   {badge.text}
@@ -766,7 +653,7 @@ export function HldDiagramSvg({
         const dur = `${Math.max(0.5, (pkt.durationSec ?? 1.8) / speed).toFixed(2)}s`;
         const begin = `${((pkt.delaySec ?? 0) / speed).toFixed(2)}s`;
         const pathHref = `#${uid}-path-${pkt.edgeId}-${pkt.reverse ? 'rev' : 'fwd'}`;
-        const pillW = pkt.label.length * 6.1 + 18;
+        const pillW = pkt.label.length * 6.5 + 18;
 
         return (
           <g key={`${step.id}-${pkt.id}`}>
@@ -782,7 +669,6 @@ export function HldDiagramSvg({
                 <mpath href={pathHref} />
               </animateMotion>
 
-              {/* Glowing Packet Core */}
               <circle
                 cx="0"
                 cy="0"
@@ -790,25 +676,23 @@ export function HldDiagramSvg({
                 fill={tone.fill}
                 stroke={palette.bg}
                 strokeWidth="2"
-                filter={`url(#${uid}-glow)`}
               />
 
-              {/* Riding Packet Pill */}
-              <g transform="translate(0, -17)">
+              <g transform="translate(0, -18)">
                 <rect
                   x={-pillW / 2}
-                  y="-9"
+                  y="-10"
                   width={pillW}
-                  height="18"
-                  rx="9"
+                  height="20"
+                  rx="10"
                   fill={tone.fill}
                 />
                 <text
                   x="0"
-                  y="3.2"
+                  y="3.6"
                   textAnchor="middle"
                   fill={tone.text}
-                  fontSize="9"
+                  fontSize="10"
                   fontWeight="700"
                   fontFamily="Geist Mono, ui-monospace, monospace"
                 >

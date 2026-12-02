@@ -1,15 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import {
-  ArrowRight,
-  BookOpen,
-  CheckCircle2,
-  Clock,
-  Film,
-  HelpCircle,
-  Layers,
-  Play,
-  Search,
-} from 'lucide-react';
+import { ArrowRight, CheckCircle2, Play, Search } from 'lucide-react';
 import { hldLessons } from '../lessons';
 import { hldModules, plannedLessons } from '../modules';
 import type { HldModuleId } from '../types';
@@ -80,185 +70,103 @@ export function HldHubPage({ onNavigate }: HldHubPageProps) {
   const completedCount = hldLessons.filter((l) =>
     completedSlugs.includes(l.slug)
   ).length;
-  const totalPlanned =
-    hldLessons.length +
-    plannedLessons.filter((p) => !publishedSlugSet.has(p.slug)).length;
 
   return (
-    <div className="min-h-screen bg-[#fafafa] text-zinc-950 antialiased dark:bg-[#09090b] dark:text-zinc-50">
+    <div className="min-h-screen bg-[#fafafa] text-zinc-900 antialiased dark:bg-[#09090b] dark:text-zinc-100">
       <HldNavbar onNavigate={onNavigate} currentPath="/hld/" />
 
-      <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6 md:py-14">
-        {/* Hero Header */}
-        <section className="mb-12 grid items-start gap-8 lg:grid-cols-[1.35fr_1fr]">
-          <div className="space-y-5">
-            <div className="font-mono text-xs font-semibold tracking-wider text-emerald-600 uppercase dark:text-emerald-400">
-              Interactive System Design Curriculum · /hld/
-            </div>
+      <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6 md:py-14">
+        {/* Clean Minimal Hero */}
+        <section className="mb-12 max-w-3xl space-y-5">
+          <p className="font-mono text-xs font-medium tracking-wider text-emerald-600 uppercase dark:text-emerald-400">
+            Visual High-Level Design
+          </p>
 
-            <h1 className="text-3xl leading-[1.08] font-bold tracking-[-0.035em] text-zinc-950 sm:text-5xl dark:text-white">
-              High-Level Design, Animated Step by Step.
-            </h1>
+          <h1 className="text-3xl leading-[1.12] font-bold tracking-[-0.03em] text-zinc-950 sm:text-5xl dark:text-white">
+            System design, animated step by step.
+          </h1>
 
-            <p className="max-w-2xl text-base leading-relaxed text-zinc-600 sm:text-lg dark:text-zinc-300">
-              See how real production systems handle 100K+ RPM before drawing boxes on a whiteboard.
-              Every lesson combines ByteByteGo-style pictorial architecture diagrams, live changing
-              latency &amp; throughput telemetry, capacity math, and 9:16 vertical Reel playback.
-            </p>
+          <p className="text-lg leading-relaxed text-zinc-600 dark:text-zinc-300">
+            Watch how production architectures route requests, survive failures, and scale past
+            100K+ RPM. Every lesson pairs an interactive diagram with real latency math and
+            engineering trade-offs.
+          </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <a
-                href={`/hld/${hldLessons[0].slug}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate(`/hld/${hldLessons[0].slug}`);
-                }}
-                className="inline-flex h-10 items-center gap-2 rounded-lg bg-zinc-950 px-5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
-              >
-                <Play className="h-4 w-4" aria-hidden="true" />
-                <span>Start Lesson 01</span>
-              </a>
+          <div className="flex flex-wrap items-center gap-4 pt-1">
+            <a
+              href={`/hld/${hldLessons[0].slug}`}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate(`/hld/${hldLessons[0].slug}`);
+              }}
+              className="inline-flex h-10 items-center gap-2 rounded-lg bg-zinc-950 px-5 text-sm font-medium text-white transition-colors hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
+            >
+              <Play className="h-4 w-4" aria-hidden="true" />
+              <span>Start Lesson 01</span>
+            </a>
 
-              <a
-                href="#syllabus"
-                className="inline-flex h-10 items-center gap-2 rounded-lg border border-zinc-200 bg-white px-4 text-sm font-medium text-zinc-800 transition-colors hover:bg-zinc-50 dark:border-white/10 dark:bg-white/[0.03] dark:text-zinc-200 dark:hover:bg-white/[0.08]"
-              >
-                <BookOpen className="h-4 w-4 text-zinc-400" aria-hidden="true" />
-                <span>Browse Syllabus</span>
-              </a>
-            </div>
-          </div>
-
-          {/* Right: Progress & Curriculum Telemetry Card */}
-          <div className="rounded-2xl border border-zinc-200/90 bg-white p-5 shadow-xs dark:border-white/[0.09] dark:bg-zinc-900/45">
-            <div className="flex items-center justify-between font-mono text-xs text-zinc-500 dark:text-zinc-400">
-              <span>CURRICULUM PROGRESS</span>
-              <span className="font-bold text-emerald-600 dark:text-emerald-400">
-                {completedCount}/{hldLessons.length} LIVE COMPLETED
-              </span>
-            </div>
-            <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-white/10">
-              <div
-                className="h-full rounded-full bg-emerald-500 transition-all duration-300"
-                style={{
-                  width: `${
-                    hldLessons.length
-                      ? Math.round((completedCount / hldLessons.length) * 100)
-                      : 0
-                  }%`,
-                }}
-              />
-            </div>
-
-            <div className="mt-5 grid grid-cols-3 gap-2.5 border-t border-zinc-200/80 pt-4 text-center dark:border-white/[0.08]">
-              <div>
-                <div className="font-mono text-xl font-bold text-zinc-950 dark:text-white">
-                  {hldLessons.length}
-                </div>
-                <div className="font-mono text-[10px] text-zinc-500 uppercase">
-                  Interactive Live
-                </div>
-              </div>
-              <div>
-                <div className="font-mono text-xl font-bold text-zinc-950 dark:text-white">
-                  {totalPlanned}
-                </div>
-                <div className="font-mono text-[10px] text-zinc-500 uppercase">
-                  Planned Roadmap
-                </div>
-              </div>
-              <div>
-                <div className="font-mono text-xl font-bold text-zinc-950 dark:text-white">
-                  9:16
-                </div>
-                <div className="font-mono text-[10px] text-zinc-500 uppercase">
-                  Reel Studio Ready
-                </div>
-              </div>
-            </div>
-
-            <p className="mt-4 border-t border-zinc-200/80 pt-3.5 text-xs leading-relaxed text-zinc-500 dark:border-white/[0.08] dark:text-zinc-400">
-              Authored by{' '}
-              <a
-                href="/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/');
-                }}
-                className="font-medium text-zinc-900 underline dark:text-zinc-200"
-              >
-                Kshitij Singh
-              </a>{' '}
-              (Engineering Manager @ Zepto, ex-Gojek, Nokia). 100% free, zero paywall, progress
-              saved locally in your browser.
-            </p>
-          </div>
-        </section>
-
-        {/* Search & Module Filter Bar */}
-        <section aria-label="Filter HLD lessons" className="mb-8 space-y-3">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="relative flex-1 sm:max-w-md">
-              <Search
-                className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-zinc-400"
-                aria-hidden="true"
-              />
-              <input
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search lessons (e.g. consistent hashing, rate limiter, DNS)..."
-                aria-label="Search HLD lessons"
-                className="h-10 w-full rounded-xl border border-zinc-200/90 bg-white pr-4 pl-10 text-sm text-zinc-950 placeholder:text-zinc-400 focus:border-emerald-500 focus:outline-none dark:border-white/[0.1] dark:bg-zinc-900/60 dark:text-white dark:placeholder:text-zinc-500"
-              />
-            </div>
-
-            <div className="flex flex-wrap items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => setSelectedModule('all')}
-                className={`cursor-pointer rounded-lg border px-3 py-1.5 font-mono text-xs transition-colors ${
-                  selectedModule === 'all'
-                    ? 'border-zinc-950 bg-zinc-950 font-semibold text-white dark:border-white dark:bg-white dark:text-zinc-950'
-                    : 'border-zinc-200 bg-white text-zinc-600 hover:text-zinc-950 dark:border-white/10 dark:bg-white/[0.03] dark:text-zinc-400 dark:hover:text-white'
-                }`}
-              >
-                All Modules
-              </button>
-              {hldModules.map((mod) => (
-                <button
-                  key={mod.id}
-                  type="button"
-                  onClick={() => setSelectedModule(mod.id)}
-                  className={`cursor-pointer rounded-lg border px-2.5 py-1.5 font-mono text-xs transition-colors ${
-                    selectedModule === mod.id
-                      ? 'border-zinc-950 bg-zinc-950 font-semibold text-white dark:border-white dark:bg-white dark:text-zinc-950'
-                      : 'border-zinc-200 bg-white text-zinc-600 hover:text-zinc-950 dark:border-white/10 dark:bg-white/[0.03] dark:text-zinc-400 dark:hover:text-white'
-                  }`}
-                >
-                  {mod.shortTitle}
-                </button>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Published Interactive Lessons Showcase */}
-        <section aria-label="Published interactive lessons" className="mb-16">
-          <div className="mb-5 flex items-center justify-between">
-            <h2 className="text-xl font-bold tracking-tight text-zinc-950 sm:text-2xl dark:text-white">
-              Interactive Animated Lessons
-            </h2>
-            <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
-              {filteredPublished.length} available now
+            <span className="text-sm text-zinc-500 dark:text-zinc-400">
+              {completedCount} of {hldLessons.length} live lessons completed
             </span>
           </div>
+        </section>
+
+        {/* Minimal Search & Module Filter */}
+        <section aria-label="Filter HLD lessons" className="mb-10 space-y-4">
+          <div className="relative max-w-md">
+            <Search
+              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-zinc-400"
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search lessons (e.g. consistent hashing, rate limiter)..."
+              aria-label="Search HLD lessons"
+              className="h-10 w-full rounded-lg border border-zinc-200 bg-white pr-4 pl-10 text-sm text-zinc-950 placeholder:text-zinc-400 focus:border-zinc-400 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-white dark:placeholder:text-zinc-500 dark:focus:border-zinc-600"
+            />
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setSelectedModule('all')}
+              className={`cursor-pointer rounded-md px-3 py-1.5 text-sm transition-colors ${
+                selectedModule === 'all'
+                  ? 'bg-zinc-950 font-medium text-white dark:bg-white dark:text-zinc-950'
+                  : 'text-zinc-600 hover:bg-zinc-200/60 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white'
+              }`}
+            >
+              All
+            </button>
+            {hldModules.map((mod) => (
+              <button
+                key={mod.id}
+                type="button"
+                onClick={() => setSelectedModule(mod.id)}
+                className={`cursor-pointer rounded-md px-3 py-1.5 text-sm transition-colors ${
+                  selectedModule === mod.id
+                    ? 'bg-zinc-950 font-medium text-white dark:bg-white dark:text-zinc-950'
+                    : 'text-zinc-600 hover:bg-zinc-200/60 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white'
+                }`}
+              >
+                {mod.shortTitle}
+              </button>
+            ))}
+          </div>
+        </section>
+
+        {/* Published Interactive Lessons */}
+        <section aria-label="Published interactive lessons" className="mb-16">
+          <h2 className="mb-6 text-xl font-bold tracking-tight text-zinc-950 sm:text-2xl dark:text-white">
+            Interactive Lessons
+          </h2>
 
           {filteredPublished.length === 0 ? (
-            <div className="rounded-2xl border border-zinc-200/80 bg-white p-10 text-center font-mono text-sm text-zinc-500 dark:border-white/[0.08] dark:bg-zinc-900/40">
-              No published lessons match &quot;{query}&quot; in this module yet. Check the syllabus
-              roadmap below.
-            </div>
+            <p className="text-base text-zinc-500 dark:text-zinc-400">
+              No published lessons match &quot;{query}&quot; in this module yet.
+            </p>
           ) : (
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {filteredPublished.map((lesson) => {
@@ -268,9 +176,8 @@ export function HldHubPage({ onNavigate }: HldHubPageProps) {
                 return (
                   <article
                     key={lesson.slug}
-                    className="group flex flex-col overflow-hidden rounded-2xl border border-zinc-200/90 bg-white transition-all hover:border-emerald-500/50 hover:shadow-md dark:border-white/[0.09] dark:bg-zinc-900/45"
+                    className="group flex flex-col overflow-hidden rounded-xl border border-zinc-200/90 bg-white transition-colors hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-900/40 dark:hover:border-zinc-600"
                   >
-                    {/* Live Pictorial Miniature Diagram Preview */}
                     <a
                       href={`/hld/${lesson.slug}`}
                       onClick={(e) => {
@@ -278,7 +185,7 @@ export function HldHubPage({ onNavigate }: HldHubPageProps) {
                         onNavigate(`/hld/${lesson.slug}`);
                       }}
                       aria-label={`Open animated lesson: ${lesson.title}`}
-                      className="relative block aspect-[960/500] overflow-hidden border-b border-zinc-200/80 bg-zinc-950 p-1.5 dark:border-white/[0.08]"
+                      className="block aspect-[960/500] overflow-hidden border-b border-zinc-200/80 p-1.5 dark:border-zinc-800"
                     >
                       <HldDiagramSvg
                         lesson={lesson}
@@ -287,26 +194,18 @@ export function HldHubPage({ onNavigate }: HldHubPageProps) {
                         theme={theme}
                         isPlaying={false}
                       />
-                      <span className="absolute top-3 left-3 rounded-md bg-zinc-950/85 px-2 py-0.5 font-mono text-[10px] font-bold text-emerald-400 backdrop-blur-xs">
-                        LESSON {String(lesson.lessonNumber).padStart(2, '0')}
-                      </span>
-                      <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-md bg-zinc-950/85 px-2 py-0.5 font-mono text-[10px] text-zinc-200 backdrop-blur-xs">
-                        <Film className="h-3 w-3 text-emerald-400" aria-hidden="true" />
-                        9:16 Reel
-                      </span>
                     </a>
 
                     <div className="flex flex-1 flex-col justify-between p-5">
                       <div>
-                        <div className="flex items-center gap-2 font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
-                          <span>{lesson.difficulty}</span>
-                          <span>·</span>
-                          <span className="inline-flex items-center gap-1">
-                            <Clock className="h-3 w-3" aria-hidden="true" />
-                            {lesson.seo.readingTimeMinutes} min
+                        <div className="flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
+                          <span className="font-mono font-medium text-emerald-600 dark:text-emerald-400">
+                            {String(lesson.lessonNumber).padStart(2, '0')}
                           </span>
                           <span>·</span>
-                          <span>{lesson.steps.length} steps</span>
+                          <span>{lesson.difficulty}</span>
+                          <span>·</span>
+                          <span>{lesson.seo.readingTimeMinutes} min</span>
                           {isDone && (
                             <CheckCircle2
                               className="ml-auto h-4 w-4 text-emerald-500"
@@ -315,7 +214,7 @@ export function HldHubPage({ onNavigate }: HldHubPageProps) {
                           )}
                         </div>
 
-                        <h3 className="mt-2 text-lg leading-snug font-bold tracking-tight text-zinc-950 group-hover:text-emerald-600 dark:text-white dark:group-hover:text-emerald-400">
+                        <h3 className="mt-2.5 text-lg leading-snug font-semibold tracking-tight text-zinc-950 group-hover:text-emerald-600 dark:text-white dark:group-hover:text-emerald-400">
                           <a
                             href={`/hld/${lesson.slug}`}
                             onClick={(e) => {
@@ -327,25 +226,22 @@ export function HldHubPage({ onNavigate }: HldHubPageProps) {
                           </a>
                         </h3>
 
-                        <p className="mt-2 text-xs leading-relaxed text-zinc-600 dark:text-zinc-300">
+                        <p className="mt-2 text-[15px] leading-relaxed text-zinc-600 dark:text-zinc-300">
                           {lesson.subtitle}
                         </p>
                       </div>
 
-                      <div className="mt-4 flex items-center justify-between border-t border-zinc-200/70 pt-3.5 dark:border-white/[0.07]">
-                        <span className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
-                          {lesson.quiz.length} quizzes · Capacity math
-                        </span>
+                      <div className="mt-5">
                         <a
                           href={`/hld/${lesson.slug}`}
                           onClick={(e) => {
                             e.preventDefault();
                             onNavigate(`/hld/${lesson.slug}`);
                           }}
-                          className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-emerald-600 hover:underline dark:text-emerald-400"
+                          className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-950 group-hover:text-emerald-600 dark:text-zinc-100 dark:group-hover:text-emerald-400"
                         >
-                          <span>Launch</span>
-                          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>Start lesson</span>
+                          <ArrowRight className="h-4 w-4" aria-hidden="true" />
                         </a>
                       </div>
                     </div>
@@ -356,23 +252,19 @@ export function HldHubPage({ onNavigate }: HldHubPageProps) {
           )}
         </section>
 
-        {/* Full 6-Module Curriculum Syllabus */}
+        {/* Full 6-Module Syllabus */}
         <section id="syllabus" aria-label="Full HLD Curriculum Syllabus" className="mb-16 space-y-6">
           <div>
-            <div className="flex items-center gap-2 font-mono text-xs font-semibold tracking-wider text-emerald-600 uppercase dark:text-emerald-400">
-              <Layers className="h-4 w-4" aria-hidden="true" />
-              <span>Structured 6-Module Roadmap</span>
-            </div>
-            <h2 className="mt-1 text-2xl font-bold tracking-tight text-zinc-950 dark:text-white">
-              Complete High-Level System Design Syllabus
+            <h2 className="text-2xl font-bold tracking-tight text-zinc-950 dark:text-white">
+              Curriculum Syllabus
             </h2>
-            <p className="mt-1.5 max-w-3xl text-sm text-zinc-600 dark:text-zinc-300">
-              Follow the curriculum from raw network fundamentals through sharding, distributed
-              reliability, event streaming, and full end-to-end production system case studies.
+            <p className="mt-1.5 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-300">
+              Six structured modules moving from request fundamentals through sharding,
+              reliability, messaging, and end-to-end system design case studies.
             </p>
           </div>
 
-          <div className="grid gap-5 md:grid-cols-2">
+          <div className="grid gap-8 md:grid-cols-2">
             {hldModules
               .filter((m) => selectedModule === 'all' || m.id === selectedModule)
               .map((mod) => {
@@ -384,73 +276,56 @@ export function HldHubPage({ onNavigate }: HldHubPageProps) {
                 return (
                   <div
                     key={mod.id}
-                    className="rounded-2xl border border-zinc-200/90 bg-white p-5 dark:border-white/[0.09] dark:bg-zinc-900/40"
+                    className="border-t border-zinc-200/80 pt-5 dark:border-zinc-800"
                   >
-                    <div className="flex items-start justify-between gap-3">
-                      <div>
-                        <span className="font-mono text-[10.5px] font-bold tracking-wider text-zinc-400 uppercase">
-                          MODULE 0{mod.order}
-                        </span>
-                        <h3 className="mt-0.5 text-base font-bold text-zinc-950 dark:text-white">
-                          {mod.title}
-                        </h3>
-                      </div>
-                      <span className="shrink-0 rounded-md border border-zinc-200 bg-zinc-50 px-2 py-0.5 font-mono text-[10.5px] text-zinc-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300">
-                        {liveInMod.length} live · {plannedInMod.length} planned
-                      </span>
-                    </div>
-                    <p className="mt-1.5 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+                    <span className="font-mono text-xs text-zinc-400">
+                      Module 0{mod.order}
+                    </span>
+                    <h3 className="mt-1 text-lg font-semibold text-zinc-950 dark:text-white">
+                      {mod.title}
+                    </h3>
+                    <p className="mt-1 text-[15px] leading-relaxed text-zinc-600 dark:text-zinc-400">
                       {mod.description}
                     </p>
 
-                    <ul className="mt-4 divide-y divide-zinc-200/70 border-t border-zinc-200/70 dark:divide-white/[0.06] dark:border-white/[0.06]">
+                    <ul className="mt-4 space-y-3">
                       {liveInMod.map((l) => (
-                        <li key={l.slug} className="py-2.5">
+                        <li key={l.slug}>
                           <a
                             href={`/hld/${l.slug}`}
                             onClick={(e) => {
                               e.preventDefault();
                               onNavigate(`/hld/${l.slug}`);
                             }}
-                            className="group flex items-center justify-between gap-3"
+                            className="group flex items-baseline justify-between gap-3"
                           >
-                            <div className="min-w-0">
-                              <div className="flex items-center gap-2">
-                                <span className="font-mono text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
-                                  {String(l.lessonNumber).padStart(2, '0')}
-                                </span>
-                                <span className="truncate text-sm font-semibold text-zinc-950 group-hover:text-emerald-600 dark:text-white dark:group-hover:text-emerald-400">
-                                  {l.title}
-                                </span>
-                              </div>
-                            </div>
-                            <span className="shrink-0 rounded bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
-                              INTERACTIVE
+                            <span className="text-[15px] font-medium text-zinc-950 group-hover:text-emerald-600 dark:text-zinc-100 dark:group-hover:text-emerald-400">
+                              <span className="mr-2 font-mono text-xs text-emerald-600 dark:text-emerald-400">
+                                {String(l.lessonNumber).padStart(2, '0')}
+                              </span>
+                              {l.title}
+                            </span>
+                            <span className="shrink-0 text-xs font-medium text-emerald-600 dark:text-emerald-400">
+                              Live
                             </span>
                           </a>
                         </li>
                       ))}
 
                       {plannedInMod.map((p) => (
-                        <li key={p.slug} className="py-2.5 opacity-75">
-                          <div className="flex items-start justify-between gap-3">
-                            <div className="min-w-0">
-                              <div className="flex items-center gap-2">
-                                <span className="font-mono text-[11px] text-zinc-400">
-                                  {String(p.lessonNumber).padStart(2, '0')}
-                                </span>
-                                <span className="truncate text-sm font-medium text-zinc-700 dark:text-zinc-300">
-                                  {p.title}
-                                </span>
-                              </div>
-                              <p className="mt-0.5 pl-6 text-[11.5px] text-zinc-500 dark:text-zinc-400">
-                                {p.teaser}
-                              </p>
-                            </div>
-                            <span className="shrink-0 rounded border border-zinc-200 px-1.5 py-0.5 font-mono text-[9.5px] text-zinc-500 dark:border-white/10 dark:text-zinc-400">
-                              SOON
+                        <li
+                          key={p.slug}
+                          className="flex items-baseline justify-between gap-3 text-zinc-500 dark:text-zinc-400"
+                        >
+                          <span className="text-[15px]">
+                            <span className="mr-2 font-mono text-xs text-zinc-400">
+                              {String(p.lessonNumber).padStart(2, '0')}
                             </span>
-                          </div>
+                            {p.title}
+                          </span>
+                          <span className="shrink-0 text-xs text-zinc-400">
+                            Soon
+                          </span>
                         </li>
                       ))}
                     </ul>
@@ -460,74 +335,75 @@ export function HldHubPage({ onNavigate }: HldHubPageProps) {
           </div>
         </section>
 
-        {/* High-Value SEO Editorial Guide for /hld/ Hub */}
-        <section className="mb-16 grid gap-6 rounded-2xl border border-zinc-200/90 bg-white p-6 sm:p-8 lg:grid-cols-2 dark:border-white/[0.09] dark:bg-zinc-900/40">
+        {/* Clean Editorial Overview */}
+        <section className="mb-16 grid gap-10 border-t border-zinc-200/80 pt-10 md:grid-cols-2 dark:border-zinc-800">
           <div className="space-y-3">
             <h2 className="text-xl font-bold tracking-tight text-zinc-950 dark:text-white">
-              How to Use Visual HLD Lessons for Senior Interviews
+              How to Study HLD Visually
             </h2>
-            <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
-              Memorizing static architecture diagrams fails the moment an interviewer asks &ldquo;what
-              happens when Redis flushes?&rdquo; or &ldquo;why did p99 jump to 8 seconds during a flash
-              sale?&rdquo; Each animated lesson here deliberately shows the system under baseline load,
-              under failure, and after applying the right distributed pattern — tying every box on the
-              diagram directly to latency, QPS, and memory numbers.
+            <p className="text-base leading-7 text-zinc-600 dark:text-zinc-300">
+              Static architecture diagrams rarely explain what breaks under load. Each animated
+              lesson here walks from baseline traffic through a real production failure and into
+              the scaling safeguard — pairing every component with concrete latency, QPS, and
+              memory numbers.
             </p>
-            <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
-              Start by stepping through the live animation with your own narration aloud. Click any
-              component node to inspect its real-world technology stack and scaling bottleneck, then
-              verify your intuition with the trade-off quiz and back-of-the-envelope capacity math.
+            <p className="text-base leading-7 text-zinc-600 dark:text-zinc-300">
+              Click any component in a diagram to inspect its real-world stack, primary bottleneck,
+              and scaling tip, then test your intuition with the capacity math and scenario quiz.
             </p>
           </div>
 
           <div className="space-y-3">
             <h2 className="text-xl font-bold tracking-tight text-zinc-950 dark:text-white">
-              The 5-Step Production HLD Framework
+              The 5-Step Interview Framework
             </h2>
-            <ol className="list-decimal space-y-2 pl-5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
+            <ol className="list-decimal space-y-2.5 pl-5 text-base leading-7 text-zinc-600 dark:text-zinc-300">
               <li>
-                <strong className="text-zinc-950 dark:text-white">Clarify Scale &amp; SLAs:</strong>{' '}
-                Lock down read/write ratio, peak RPS, latency p99 target, and consistency guarantees.
+                <strong className="font-medium text-zinc-950 dark:text-white">
+                  Clarify Scale &amp; SLAs:
+                </strong>{' '}
+                Lock down read/write ratios, peak RPS, latency p99, and consistency targets.
               </li>
               <li>
-                <strong className="text-zinc-950 dark:text-white">Do the Math Early:</strong> Size QPS,
-                bandwidth, RAM cache footprint, and storage growth before picking databases.
+                <strong className="font-medium text-zinc-950 dark:text-white">
+                  Run the Math Early:
+                </strong>{' '}
+                Estimate QPS, cache RAM, bandwidth, and storage before picking tools.
               </li>
               <li>
-                <strong className="text-zinc-950 dark:text-white">Trace the Happy Path:</strong> Connect
-                Client → DNS/CDN → L7 LB → Stateless App → Cache → Durable Store.
+                <strong className="font-medium text-zinc-950 dark:text-white">
+                  Trace the Happy Path:
+                </strong>{' '}
+                Connect Client → DNS/CDN → L7 LB → Stateless App → Cache → Store.
               </li>
               <li>
-                <strong className="text-zinc-950 dark:text-white">Break Every Hop:</strong> Introduce
-                hot keys, cache stampedes, replica lag, and bot floods to justify each added component.
+                <strong className="font-medium text-zinc-950 dark:text-white">
+                  Break Every Hop:
+                </strong>{' '}
+                Introduce hot keys, cache misses, replica lag, and bot surges.
               </li>
               <li>
-                <strong className="text-zinc-950 dark:text-white">State Trade-Offs Clearly:</strong>{' '}
-                Compare alternatives (Token Bucket vs Sliding Window, Fail-Open vs Fail-Closed).
+                <strong className="font-medium text-zinc-950 dark:text-white">
+                  State Trade-Offs Clearly:
+                </strong>{' '}
+                Compare alternatives with concrete pros, cons, and failure behavior.
               </li>
             </ol>
           </div>
         </section>
 
-        {/* Hub FAQs (1:1 with FAQPage JSON-LD) */}
-        <section id="faq" aria-label="Frequently Asked Questions" className="space-y-4">
-          <div className="flex items-center gap-2 font-mono text-xs font-semibold tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
-            <HelpCircle className="h-4 w-4" aria-hidden="true" />
-            <span>Frequently Asked Questions</span>
-          </div>
+        {/* Hub FAQs */}
+        <section id="faq" aria-label="Frequently Asked Questions" className="space-y-5">
           <h2 className="text-2xl font-bold tracking-tight text-zinc-950 dark:text-white">
-            About Visual HLD Lessons
+            Frequently Asked Questions
           </h2>
-          <dl className="grid gap-4 md:grid-cols-2">
+          <dl className="divide-y divide-zinc-200/80 border-t border-zinc-200/80 dark:divide-zinc-800 dark:border-zinc-800">
             {hldHubFaqs.map((faq) => (
-              <div
-                key={faq.question}
-                className="rounded-xl border border-zinc-200/80 bg-white p-5 dark:border-white/[0.08] dark:bg-zinc-900/40"
-              >
-                <dt className="text-sm font-bold text-zinc-950 dark:text-white">
+              <div key={faq.question} className="py-5">
+                <dt className="text-base font-semibold text-zinc-950 dark:text-white">
                   {faq.question}
                 </dt>
-                <dd className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
+                <dd className="mt-2 text-base leading-7 text-zinc-600 dark:text-zinc-300">
                   {faq.answer}
                 </dd>
               </div>
@@ -536,8 +412,8 @@ export function HldHubPage({ onNavigate }: HldHubPageProps) {
         </section>
       </main>
 
-      <footer className="mt-16 border-t border-zinc-200/80 py-8 text-center font-mono text-xs text-zinc-500 dark:border-white/[0.08] dark:text-zinc-400">
-        <div className="mx-auto max-w-6xl px-4">
+      <footer className="mt-16 border-t border-zinc-200/80 py-8 text-center text-sm text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
+        <div className="mx-auto max-w-5xl px-4">
           © {new Date().getFullYear()}{' '}
           <a
             href="/"
@@ -549,7 +425,7 @@ export function HldHubPage({ onNavigate }: HldHubPageProps) {
           >
             Kshitij Singh
           </a>{' '}
-          · Visual High-Level System Design
+          · Visual High-Level Design
         </div>
       </footer>
     </div>

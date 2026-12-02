@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import {
   Download,
+  FileText,
   Github,
   Instagram,
   Languages,
@@ -64,7 +65,7 @@ export function Hero({ onOpenResume }: HeroProps) {
                 </span>
               </div>
 
-              <div className="mt-6 flex justify-center md:justify-start">
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-3 md:justify-start">
                 <a
                   href={portfolioData.resumeUrl}
                   onClick={(e) => {
@@ -85,10 +86,20 @@ export function Hero({ onOpenResume }: HeroProps) {
                   <span className="absolute bottom-0 left-0 h-full w-full -translate-x-full rounded-md bg-gray-200 transition-all delay-200 duration-500 ease-in-out group-hover:translate-x-0 dark:bg-gray-700" />
                   <span className="relative w-full text-left text-gray-900 transition-colors duration-200 ease-in-out group-hover:text-gray-900 dark:text-gray-100 dark:group-hover:text-gray-100">
                     <span className="flex items-center gap-2">
-                      <Download className="h-4 w-4" aria-hidden="true" />
+                      <FileText className="h-4 w-4" aria-hidden="true" />
                       Resume
                     </span>
                   </span>
+                </a>
+
+                <a
+                  href={portfolioData.staticResumeUrl}
+                  download="Kshitij_Singh_Resume.pdf"
+                  aria-label="Download Kshitij Singh's Resume PDF"
+                  className="inline-flex items-center gap-2 rounded-md border border-gray-200 bg-white px-5 py-3 font-medium text-gray-800 shadow-xs transition-colors hover:bg-gray-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:hover:bg-gray-800"
+                >
+                  <Download className="h-4 w-4" aria-hidden="true" />
+                  Download PDF
                 </a>
               </div>
             </div>

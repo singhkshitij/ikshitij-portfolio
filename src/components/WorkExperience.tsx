@@ -8,131 +8,127 @@ function ExperienceCard({ item, index }: { item: ExperienceItem; index: number }
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.4, delay: index * 0.05 }}
-      className="relative flex items-start gap-3 sm:gap-4"
+      transition={{ duration: 0.35, delay: index * 0.04 }}
+      className="relative pl-6 sm:pl-8"
     >
-      {/* Date Pill Column */}
-      <div className="flex w-[4.5rem] shrink-0 flex-col items-center justify-start pt-1.5 sm:w-20 sm:pt-2 md:w-28">
-        <time className="flex flex-col items-center rounded-xl bg-gray-50/80 px-2.5 py-2 text-center shadow-sm sm:px-4 sm:py-3 dark:bg-gray-900/80">
-          <span className="text-[11px] font-semibold tracking-wide text-blue-600 uppercase sm:text-xs dark:text-blue-400">
-            {item.startMonth}
-          </span>
-          <span className="text-2xl leading-tight font-bold text-gray-900 sm:text-3xl dark:text-white">
-            {item.startDay}
-          </span>
-          <span className="text-[11px] text-gray-500 sm:text-xs dark:text-gray-400">
-            {item.startYear}
-          </span>
-        </time>
+      {/* Timeline Node */}
+      <span
+        aria-hidden="true"
+        className={`absolute top-6 -left-[5px] flex h-2.5 w-2.5 items-center justify-center rounded-full ring-4 ring-[#fafafa] dark:ring-[#09090b] ${
+          item.isCurrent
+            ? 'bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.75)]'
+            : 'bg-zinc-300 dark:bg-zinc-600'
+        }`}
+      />
 
-        <div className="mt-2 text-center">
-          {item.isCurrent ? (
-            <span className="rounded-full bg-green-100 px-2 py-0.5 text-[10px] font-medium text-green-700 dark:bg-green-900/30 dark:text-green-400">
-              {item.endLabel}
-            </span>
-          ) : (
-            <span className="text-[10px] text-gray-500 sm:text-[11px] dark:text-gray-400">
-              {item.endLabel}
-            </span>
-          )}
-        </div>
-      </div>
-
-      {/* Role Detail Card */}
-      <div className="w-full min-w-0 flex-1">
-        <div className="group relative overflow-hidden rounded-2xl border border-gray-100 bg-white p-4 shadow-sm transition-shadow hover:shadow-lg sm:p-5 dark:border-gray-800 dark:bg-gray-900/80">
-          <div className="relative mb-3">
-            <h3 className="text-base font-bold text-gray-900 md:text-lg dark:text-white">
+      <div className="group rounded-xl border border-zinc-200/80 bg-white/80 p-4.5 backdrop-blur-sm transition-colors hover:border-zinc-300 sm:p-5.5 dark:border-white/[0.08] dark:bg-zinc-900/40 dark:hover:border-white/[0.16]">
+        {/* Header Row */}
+        <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+          <div>
+            <h3 className="text-base font-semibold tracking-tight text-zinc-950 sm:text-lg dark:text-white">
               {item.title}
             </h3>
-            <div className="mt-1 flex flex-wrap items-center gap-2 text-sm">
-              <span className="font-semibold text-blue-600 dark:text-blue-400">
+            <div className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm">
+              <span className="font-medium text-zinc-800 dark:text-zinc-200">
                 {item.company}
               </span>
-              <span className="flex items-center gap-1 text-gray-500 dark:text-gray-400">
+              <span className="text-zinc-300 dark:text-zinc-700">·</span>
+              <span className="inline-flex items-center gap-1 text-xs text-zinc-500 dark:text-zinc-400">
                 <MapPin className="h-3 w-3" aria-hidden="true" />
                 {item.location}
               </span>
+              <span className="rounded border border-zinc-200/80 bg-zinc-50 px-1.5 py-0.5 font-mono text-[10px] text-zinc-500 uppercase dark:border-white/[0.08] dark:bg-white/[0.03] dark:text-zinc-400">
+                {item.type}
+              </span>
             </div>
-            <span className="mt-2 inline-flex w-fit items-center justify-center rounded-md border border-transparent bg-gray-100 px-2 py-0.5 text-xs font-normal text-gray-600 dark:bg-gray-800 dark:text-gray-300">
-              {item.type}
-            </span>
           </div>
 
-          <p
-            className={`relative text-sm leading-relaxed text-gray-600 dark:text-gray-300 ${
-              expanded ? '' : 'line-clamp-3'
-            }`}
-          >
-            {item.description}
-          </p>
-
-          <AnimatePresence initial={false}>
-            {expanded && (item.highlights.length > 0 || item.skills.length > 0) && (
-              <motion.div
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: 'auto', opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.25, ease: 'easeInOut' }}
-                className="overflow-hidden"
-              >
-                {item.highlights.length > 0 && (
-                  <div className="mt-4 border-t border-gray-100 pt-4 dark:border-gray-800">
-                    <h4 className="mb-2 text-xs font-semibold tracking-wider text-gray-500 uppercase dark:text-gray-400">
-                      Key Achievements
-                    </h4>
-                    <ul className="space-y-2">
-                      {item.highlights.map((highlight) => (
-                        <li
-                          key={highlight}
-                          className="flex items-start gap-2 text-sm text-gray-600 dark:text-gray-300"
-                        >
-                          <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-blue-500" />
-                          <span>{highlight}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-
-                {item.skills.length > 0 && (
-                  <div className="mt-4 border-t border-gray-100 pt-4 dark:border-gray-800">
-                    <h4 className="mb-2 text-xs font-semibold tracking-wider text-gray-500 uppercase dark:text-gray-400">
-                      Technologies &amp; Skills
-                    </h4>
-                    <div className="flex flex-wrap gap-1.5">
-                      {item.skills.map((skill) => (
-                        <span
-                          key={skill}
-                          className="inline-flex w-fit items-center justify-center rounded-md border border-gray-200 bg-gray-50 px-2 py-0.5 text-xs font-normal text-gray-700 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300"
-                        >
-                          {skill}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </motion.div>
+          <time className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-md border border-zinc-200/80 bg-zinc-50 px-2.5 py-1 font-mono text-[11px] text-zinc-600 dark:border-white/[0.08] dark:bg-white/[0.03] dark:text-zinc-400">
+            {item.isCurrent && (
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
             )}
-          </AnimatePresence>
-
-          <button
-            type="button"
-            onClick={() => setExpanded((prev) => !prev)}
-            className="mt-3 inline-flex cursor-pointer items-center gap-1 text-xs font-medium text-blue-600 transition-colors hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
-          >
-            {expanded ? 'Show Less' : 'Show More'}
-            <ChevronDown
-              className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                expanded ? 'rotate-180' : ''
-              }`}
-              aria-hidden="true"
-            />
-          </button>
+            <span>
+              {item.startMonth} {item.startYear} —{' '}
+              {item.isCurrent ? 'Present' : item.endLabel.replace(/^to\s+/i, '')}
+            </span>
+          </time>
         </div>
+
+        {/* Description */}
+        <p
+          className={`text-sm leading-relaxed text-zinc-600 dark:text-zinc-300 ${
+            expanded ? '' : 'line-clamp-3'
+          }`}
+        >
+          {item.description}
+        </p>
+
+        {/* Expandable Achievements & Tech */}
+        <AnimatePresence initial={false}>
+          {expanded && (item.highlights.length > 0 || item.skills.length > 0) && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.22, ease: 'easeInOut' }}
+              className="overflow-hidden"
+            >
+              {item.highlights.length > 0 && (
+                <div className="mt-4 border-t border-zinc-200/70 pt-3.5 dark:border-white/[0.07]">
+                  <h4 className="mb-2 font-mono text-[10px] font-medium tracking-wider text-zinc-400 uppercase dark:text-zinc-500">
+                    Key Achievements
+                  </h4>
+                  <ul className="space-y-1.5">
+                    {item.highlights.map((highlight) => (
+                      <li
+                        key={highlight}
+                        className="flex items-start gap-2 text-sm text-zinc-700 dark:text-zinc-300"
+                      >
+                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
+                        <span>{highlight}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {item.skills.length > 0 && (
+                <div className="mt-4 border-t border-zinc-200/70 pt-3.5 dark:border-white/[0.07]">
+                  <h4 className="mb-2 font-mono text-[10px] font-medium tracking-wider text-zinc-400 uppercase dark:text-zinc-500">
+                    Technologies &amp; Skills
+                  </h4>
+                  <div className="flex flex-wrap gap-1.5">
+                    {item.skills.map((skill) => (
+                      <span
+                        key={skill}
+                        className="inline-flex items-center rounded-md border border-zinc-200/80 bg-zinc-50 px-2 py-0.5 font-mono text-[11px] text-zinc-700 dark:border-white/[0.08] dark:bg-white/[0.04] dark:text-zinc-300"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <button
+          type="button"
+          onClick={() => setExpanded((prev) => !prev)}
+          className="mt-3 inline-flex cursor-pointer items-center gap-1 font-mono text-xs text-zinc-500 transition-colors hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white"
+        >
+          <span>{expanded ? 'Show Less' : 'Show More'}</span>
+          <ChevronDown
+            className={`h-3.5 w-3.5 transition-transform duration-200 ${
+              expanded ? 'rotate-180' : ''
+            }`}
+            aria-hidden="true"
+          />
+        </button>
       </div>
     </motion.article>
   );
@@ -140,32 +136,28 @@ function ExperienceCard({ item, index }: { item: ExperienceItem; index: number }
 
 export function WorkExperience() {
   return (
-    <section id="work" aria-labelledby="work-heading" className="mb-16">
-      <div className="space-y-6">
-        <motion.h2
+    <section id="work" aria-labelledby="work-heading" className="mb-16 md:mb-20">
+      <div className="mb-6 flex items-center gap-3">
+        <span className="font-mono text-xs text-zinc-400 dark:text-zinc-500">
+          02 //
+        </span>
+        <h2
           id="work-heading"
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.4 }}
-          className="text-2xl font-bold text-black dark:text-white"
+          className="text-xl font-semibold tracking-tight text-zinc-950 sm:text-2xl dark:text-white"
         >
           Work Experience
-        </motion.h2>
+        </h2>
+        <div className="h-px flex-1 bg-zinc-200/80 dark:bg-white/[0.07]" />
+      </div>
 
-        <div className="w-full">
-          <div className="relative w-full pt-4">
-            <div className="relative space-y-8 md:space-y-12">
-              {portfolioData.experience.map((item, idx) => (
-                <ExperienceCard
-                  key={`${item.company}-${item.title}-${item.startYear}`}
-                  item={item}
-                  index={idx}
-                />
-              ))}
-            </div>
-          </div>
-        </div>
+      <div className="relative ml-2 border-l border-zinc-200/90 space-y-5 dark:border-white/[0.08]">
+        {portfolioData.experience.map((item, idx) => (
+          <ExperienceCard
+            key={`${item.company}-${item.title}-${item.startYear}`}
+            item={item}
+            index={idx}
+          />
+        ))}
       </div>
     </section>
   );

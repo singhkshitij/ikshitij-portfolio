@@ -7,62 +7,60 @@ export function Certifications() {
     <section
       id="certifications"
       aria-labelledby="certifications-heading"
-      className="mb-16"
+      className="mb-16 md:mb-20"
     >
-      <div className="space-y-6">
-        <motion.h2
+      <div className="mb-6 flex items-center gap-3">
+        <span className="font-mono text-xs text-zinc-400 dark:text-zinc-500">
+          06 //
+        </span>
+        <h2
           id="certifications-heading"
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.4 }}
-          className="text-2xl font-bold text-black dark:text-white"
+          className="text-xl font-semibold tracking-tight text-zinc-950 sm:text-2xl dark:text-white"
         >
           Certifications
-        </motion.h2>
+        </h2>
+        <div className="h-px flex-1 bg-zinc-200/80 dark:bg-white/[0.07]" />
+      </div>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {portfolioData.certifications.map((cert, idx) => (
-            <motion.div
-              key={cert.name}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.35, delay: idx * 0.06 }}
-              className="group relative overflow-hidden rounded-xl border border-gray-100 bg-gradient-to-br from-white to-gray-50 p-6 transition-all duration-300 hover:shadow-lg dark:border-gray-800 dark:from-gray-900 dark:to-gray-800"
-            >
-              <div className="pr-16">
-                <h3 className="mb-2 text-lg font-semibold text-gray-900 dark:text-white">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {portfolioData.certifications.map((cert, idx) => (
+          <motion.div
+            key={cert.name}
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-40px' }}
+            transition={{ duration: 0.35, delay: idx * 0.05 }}
+            className="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-zinc-200/80 bg-white/80 p-5 backdrop-blur-sm transition-colors hover:border-zinc-300 dark:border-white/[0.08] dark:bg-zinc-900/40 dark:hover:border-white/[0.16]"
+          >
+            <div>
+              <div className="mb-3 flex items-start justify-between gap-3">
+                <h3 className="text-base font-semibold tracking-tight text-zinc-950 dark:text-white">
                   {cert.name}
                 </h3>
-                <p className="mb-3 text-sm font-medium text-blue-600 dark:text-blue-400">
-                  {cert.issuer}
-                </p>
-                <div className="mb-4 space-y-2">
-                  <div className="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400">
-                    <Calendar className="h-3 w-3 shrink-0" aria-hidden="true" />
-                    <span>{cert.issueDate}</span>
-                  </div>
-                  {cert.expiryDate && (
-                    <div className="flex items-center gap-2 text-xs text-amber-600 dark:text-amber-400">
-                      <Calendar className="h-3 w-3 shrink-0" aria-hidden="true" />
-                      <span>{cert.expiryDate}</span>
-                    </div>
-                  )}
-                </div>
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-emerald-500/20 bg-emerald-500/[0.08] text-emerald-600 dark:text-emerald-400">
+                  <Award className="h-4 w-4" aria-hidden="true" />
+                </span>
               </div>
 
-              <div className="absolute top-4 right-4">
-                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-yellow-100 to-orange-100 dark:from-yellow-900/30 dark:to-orange-900/30">
-                  <Award
-                    className="h-6 w-6 text-yellow-600 dark:text-yellow-400"
-                    aria-hidden="true"
-                  />
-                </div>
+              <p className="mb-4 text-sm font-medium text-zinc-600 dark:text-zinc-300">
+                {cert.issuer}
+              </p>
+            </div>
+
+            <div className="space-y-1 border-t border-zinc-200/70 pt-3 font-mono text-[11px] dark:border-white/[0.07]">
+              <div className="flex items-center gap-1.5 text-zinc-500 dark:text-zinc-400">
+                <Calendar className="h-3 w-3 shrink-0" aria-hidden="true" />
+                <span>{cert.issueDate}</span>
               </div>
-            </motion.div>
-          ))}
-        </div>
+              {cert.expiryDate && (
+                <div className="flex items-center gap-1.5 text-zinc-400 dark:text-zinc-500">
+                  <Calendar className="h-3 w-3 shrink-0" aria-hidden="true" />
+                  <span>{cert.expiryDate}</span>
+                </div>
+              )}
+            </div>
+          </motion.div>
+        ))}
       </div>
     </section>
   );

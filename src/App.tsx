@@ -37,11 +37,25 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-white antialiased dark:bg-gray-950">
-      <Navbar />
+    <div className="relative min-h-screen overflow-x-clip bg-[#fafafa] text-zinc-950 antialiased dark:bg-[#09090b] dark:text-zinc-50">
+      {/* Subtle architectural dot-grid & top ambient glow */}
+      <div
+        aria-hidden="true"
+        className="bg-agentic-grid pointer-events-none fixed inset-0 [mask-image:radial-gradient(ellipse_75%_55%_at_50%_0%,#000_55%,transparent_100%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 top-0 h-[420px] bg-[radial-gradient(ellipse_60%_50%_at_50%_-15%,rgba(16,185,129,0.09),transparent_70%)] dark:bg-[radial-gradient(ellipse_60%_50%_at_50%_-15%,rgba(16,185,129,0.12),transparent_70%)]"
+      />
 
-      <main className="mx-auto max-w-4xl px-4 py-8 pt-28 sm:px-6 md:pt-35">
-        <Hero onOpenResume={() => navigate('/resume')} />
+      <Navbar
+        onNavigateResume={() =>
+          window.open('/resume', '_blank', 'noopener,noreferrer')
+        }
+      />
+
+      <main className="relative z-10 mx-auto max-w-4xl px-4 py-8 pt-26 sm:px-6 md:pt-32">
+        <Hero />
         <About />
         <WorkExperience />
         <Projects />
@@ -51,7 +65,9 @@ export default function App() {
         <Publications />
       </main>
 
-      <ContactFooter />
+      <div className="relative z-10">
+        <ContactFooter />
+      </div>
       <ShareWidget />
       <Toaster richColors position="bottom-right" />
     </div>

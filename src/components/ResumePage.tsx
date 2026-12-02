@@ -3,7 +3,7 @@ import {
   ArrowLeft,
   Award,
   Briefcase,
-  FileDown,
+  Download,
   FolderGit2,
   GraduationCap,
   Printer,
@@ -66,20 +66,19 @@ export function ResumePage({ onNavigateHome }: ResumePageProps) {
         <div className="flex flex-wrap items-center gap-2">
           <a
             href={portfolioData.staticResumeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-3.5 py-2 text-sm font-medium text-gray-700 shadow-xs transition-colors hover:bg-gray-50"
+            download="Kshitij_Singh_Resume.pdf"
+            className="inline-flex items-center gap-2 rounded-lg bg-zinc-950 px-4 py-2 text-sm font-medium text-white shadow-xs transition-colors hover:bg-zinc-800"
           >
-            <FileDown className="h-4 w-4" aria-hidden="true" />
-            Static PDF
+            <Download className="h-4 w-4" aria-hidden="true" />
+            Download
           </a>
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-gray-900 px-4 py-2 text-sm font-medium text-white shadow-xs transition-colors hover:bg-gray-800"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-gray-300 bg-white px-3.5 py-2 text-sm font-medium text-gray-800 shadow-xs transition-colors hover:bg-gray-50"
           >
             <Printer className="h-4 w-4" aria-hidden="true" />
-            Save / Print PDF
+            Print
           </button>
         </div>
       </div>

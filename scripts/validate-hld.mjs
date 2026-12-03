@@ -1,4 +1,4 @@
-import { execSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -6,6 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 const tmpOut = path.join(rootDir, '.tmp-hld-validate');
+const ssrEntryFile = path.join(rootDir, 'dist-ssr', 'entry-server.js');
 
 const ALLOWED_MODULES = new Set([
   'fundamentals',
@@ -108,14 +109,31 @@ function collectProseText(lesson) {
 }
 
 async function main() {
-  // Compile lessons index via vite SSR to a temp dir so Node can import TS cleanly
-  await fs.rm(tmpOut, { recursive: true, force: true });
-  execSync(
-    `npx vite build --ssr src/hld/lessons/index.ts --outDir ${path.relative(rootDir, tmpOut)} --logLevel error`,
-    { cwd: rootDir, stdio: 'inherit' }
-  );
+  const fromSsr = process.argv.includes('--from-ssr');
+  let mod;
 
-  const mod = await import(pathToFileURL(path.join(tmpOut, 'index.js')).href);
+  if (fromSsr) {
+    mod = await import(pathToFileURL(ssrEntryFile).href);
+  } else {
+    await fs.rm(tmpOut, { recursive: true, force: true });
+    const viteBin = path.join(rootDir, 'node_modules', 'vite', 'bin', 'vite.js');
+    execFileSync(
+      process.execPath,
+      [
+        viteBin,
+        'build',
+        '--ssr',
+        'src/hld/lessons/index.ts',
+        '--outDir',
+        path.relative(rootDir, tmpOut),
+        '--logLevel',
+        'error',
+      ],
+      { cwd: rootDir, stdio: 'inherit' }
+    );
+    mod = await import(pathToFileURL(path.join(tmpOut, 'index.js')).href);
+  }
+
   const lessons = mod.hldLessons;
 
   const errors = [];

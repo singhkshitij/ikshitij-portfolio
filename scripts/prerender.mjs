@@ -234,7 +234,9 @@ ${hldRoutes
 `;
 
 await fs.writeFile(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf-8');
-await fs.writeFile(path.join(rootDir, 'public', 'sitemap.xml'), sitemapXml, 'utf-8');
+if (!process.env.CI) {
+  await fs.writeFile(path.join(rootDir, 'public', 'sitemap.xml'), sitemapXml, 'utf-8');
+}
 
 // 5. Remove temporary SSR build artifacts
 await fs.rm(ssrDir, { recursive: true, force: true });

@@ -8,7 +8,7 @@
     "research:hld": "node scripts/keyword-research.mjs",
     "infographics:hld": "node scripts/generate-infographics.mjs",
     "validate:hld": "node scripts/validate-hld.mjs",
-    "build": "npm run validate:hld && tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/validate-hld.mjs --from-ssr && node scripts/prerender.mjs",
     "preview": "vite preview",
     "deploy": "npm run build && npx wrangler deploy",
     "deploy:pages": "npm run build && npx wrangler pages deploy dist --project-name kshitij-portfolio"

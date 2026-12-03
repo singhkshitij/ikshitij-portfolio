@@ -2,6 +2,7 @@ import { renderToString } from 'react-dom/server';
 import { MotionConfig } from 'framer-motion';
 import App from './App';
 import { hldLessons } from './hld/lessons';
+export { hldLessons };
 import {
   buildHldHubSeo,
   buildHldLessonSeo,

@@ -361,6 +361,38 @@ export function HldLessonPage({ lesson, onNavigate }: HldLessonPageProps) {
               </ol>
             </details>
 
+            {/* Architecture Flow Infographic (WebP / PNG — Google Images & quick visual reference) */}
+            {lesson.infographic && (
+              <section id="flow-infographic" className="space-y-3">
+                <div className="flex items-baseline justify-between gap-4">
+                  <h2 className="text-2xl font-bold tracking-tight text-zinc-950 dark:text-white">
+                    Architecture Flow Summary
+                  </h2>
+                  <a
+                    href={lesson.infographic.src}
+                    download={`${lesson.slug}-infographic.${lesson.infographic.src.endsWith('.png') ? 'png' : 'webp'}`}
+                    className="shrink-0 text-sm text-zinc-500 hover:text-zinc-950 hover:underline dark:text-zinc-400 dark:hover:text-white"
+                  >
+                    Save image
+                  </a>
+                </div>
+                <figure className="overflow-hidden rounded-xl border border-zinc-200/90 bg-white dark:border-zinc-800">
+                  <img
+                    src={lesson.infographic.src}
+                    alt={lesson.infographic.alt}
+                    width={lesson.infographic.width}
+                    height={lesson.infographic.height}
+                    loading="lazy"
+                    decoding="async"
+                    className="block h-auto w-full"
+                  />
+                  <figcaption className="border-t border-zinc-200/80 bg-zinc-50/70 px-4 py-3 text-sm leading-relaxed text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-400">
+                    {lesson.infographic.caption}
+                  </figcaption>
+                </figure>
+              </section>
+            )}
+
             {/* Deep Dive Sections */}
             {lesson.deepDive.map((sec) => (
               <section key={sec.id} id={sec.id} className="space-y-4">

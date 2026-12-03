@@ -429,6 +429,26 @@ async function main() {
       );
     }
 
+    // 8. Required Flow-Diagram Infographic Check (WebP or PNG in public/assets/hld/)
+    if (!lesson.infographic?.src) {
+      errors.push(`${prefix} is missing required infographic object (src, alt, caption, width, height).`);
+    } else {
+      if (!/\.(webp|png)$/i.test(lesson.infographic.src)) {
+        errors.push(`${prefix} infographic.src "${lesson.infographic.src}" must be a .webp or .png file.`);
+      }
+      if ((lesson.infographic.alt?.length ?? 0) < 25) {
+        errors.push(`${prefix} infographic.alt must be descriptive (>= 25 chars).`);
+      }
+      const imgDiskPath = path.join(rootDir, 'public', lesson.infographic.src.replace(/^\/+/, ''));
+      try {
+        await fs.access(imgDiskPath);
+      } catch {
+        errors.push(
+          `${prefix} infographic file not found at ${path.relative(rootDir, imgDiskPath)}. Generate it with: npm run infographics:hld -- --slug ${lesson.slug}`
+        );
+      }
+    }
+
     console.log(
       `✓ Checked ${lesson.slug}: ${totalWords} words | ${lesson.steps.length} steps | ${entitySummary} | ${lesson.diagram.nodes.length} nodes`
     );

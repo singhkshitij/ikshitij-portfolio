@@ -38,6 +38,8 @@ function buildSeoHtmlPage(baseTemplate, renderedHtml, seo) {
   const safeDesc = escapeAttr(seo.description);
   const safeKeywords = escapeAttr(seo.keywords);
   const safeCanonical = escapeAttr(seo.canonical);
+  const safeImage = escapeAttr(seo.ogImage);
+  const safeImageType = escapeAttr(seo.ogImageType || 'image/webp');
   const safeImageAlt = escapeAttr(seo.ogImageAlt);
   const jsonLdStr = JSON.stringify(seo.jsonLd, null, 2).replace(/<\//g, '<\\/');
 
@@ -81,6 +83,18 @@ function buildSeoHtmlPage(baseTemplate, renderedHtml, seo) {
       `<meta property="og:description" content="${safeDesc}" />`
     )
     .replace(
+      /<meta property="og:image" content="[^"]*" \/>/,
+      `<meta property="og:image" content="${safeImage}" />`
+    )
+    .replace(
+      /<meta property="og:image:secure_url" content="[^"]*" \/>/,
+      `<meta property="og:image:secure_url" content="${safeImage}" />`
+    )
+    .replace(
+      /<meta property="og:image:type" content="[^"]*" \/>/,
+      `<meta property="og:image:type" content="${safeImageType}" />`
+    )
+    .replace(
       /<meta property="og:image:alt" content="[^"]*" \/>/,
       `<meta property="og:image:alt" content="${safeImageAlt}" />`
     )
@@ -95,6 +109,10 @@ function buildSeoHtmlPage(baseTemplate, renderedHtml, seo) {
     .replace(
       /<meta\s+name="twitter:description"\s+content="[\s\S]*?"\s*\/>/,
       `<meta name="twitter:description" content="${safeDesc}" />`
+    )
+    .replace(
+      /<meta name="twitter:image" content="[^"]*" \/>/,
+      `<meta name="twitter:image" content="${safeImage}" />`
     )
     .replace(
       /<meta name="twitter:image:alt" content="[^"]*" \/>/,
@@ -178,14 +196,21 @@ const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
     <priority>0.9</priority>
   </url>
 ${hldRoutes
-  .map(
-    (r) => `  <url>
+  .map((r) => {
+    const imgBlock = r.seo.ogImage
+      ? `\n    <image:image>
+      <image:loc>${escapeHtml(r.seo.ogImage)}</image:loc>
+      <image:title>${escapeHtml(r.seo.ogImageTitle || r.seo.title)}</image:title>
+      <image:caption>${escapeHtml(r.seo.ogImageCaption || r.seo.ogImageAlt)}</image:caption>
+    </image:image>`
+      : '';
+    return `  <url>
     <loc>${r.seo.canonical}</loc>
     <lastmod>${r.lastmod}</lastmod>
     <changefreq>${r.changefreq}</changefreq>
-    <priority>${r.priority}</priority>
-  </url>`
-  )
+    <priority>${r.priority}</priority>${imgBlock}
+  </url>`;
+  })
   .join('\n')}
   <url>
     <loc>https://ikshitij.com/assets/kshitij_resume.pdf</loc>

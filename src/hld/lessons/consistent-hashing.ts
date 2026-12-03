@@ -26,6 +26,13 @@ export const consistentHashingLesson: HldLesson = {
     updatedAt: '2026-12-03',
     readingTimeMinutes: 7,
   },
+  infographic: {
+    src: '/assets/hld/consistent-hashing-infographic.webp',
+    alt: 'Consistent hashing architecture infographic comparing Modulo Hashing (75% keys remapped when node S1 fails) against a Consistent Hash Ring with virtual nodes where only 1/N (25%) of keys move clockwise to S2',
+    caption: 'Modulo hashing vs. Consistent Hash Ring with virtual nodes when server S1 goes offline.',
+    width: 1376,
+    height: 768,
+  },
   reel: {
     hook: 'Why One Dead Redis Node Crashes Your Entire DB',
     tag: 'HLD VISUAL · 06',

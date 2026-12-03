@@ -30,10 +30,10 @@ YOU MUST OBEY EVERY RULE BELOW WITH ZERO EXCEPTIONS:
 7. HUMAN VOICE & ANTI-AI RULES (AUTO-VALIDATED):
    - MAX 3 em-dashes (`—`) across the entire lesson's prose. Use periods, commas, or colons instead.
    - NEVER write: "in today's", "delve into", "game-changer", "revolutionize", "it is important to note", "crucial to understand", "tapestry", "ever-evolving landscape", "unlock the power of", "in conclusion,", "moreover,", "furthermore,", "notably,", "serves as a", "seamlessly".
-8. VERIFICATION LOOP: After writing the file and registering it in `src/hld/lessons/index.ts`, run:
-   `npm run validate:hld && npm run build`
+9. INFOGRAPHIC & VERIFICATION LOOP: Populate `lesson.infographic` pointing to `/assets/hld/<slug>-infographic.webp` (with descriptive SEO `alt >= 25 chars`), then run:
+   `npm run infographics:hld -- --slug <slug> && npm run validate:hld && npm run build`
    If ANY error appears, fix every error and re-run until exit code is 0.
-9. GIT SAFETY: Never commit to `main`. Create or use a feature branch (`content/hld-<slug>`).
+10. GIT SAFETY: Never commit to `main`. Create or use a feature branch (`content/hld-<slug>`).
 ```
 
 ---

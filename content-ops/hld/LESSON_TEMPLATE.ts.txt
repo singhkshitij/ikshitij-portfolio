@@ -39,7 +39,17 @@ export const REPLACE_CAMEL_CASE_LESSON: HldLesson = {
     // RULE: YYYY-MM-DD
     publishedAt: '2026-12-03',
     updatedAt: '2026-12-03',
-    readingTimeMinutes: 9,
+    readingTimeMinutes: 7,
+  },
+
+  // RULE: Required WebP or PNG flow infographic saved in public/assets/hld/<slug>-infographic.webp
+  // Run `npm run infographics:hld -- --slug <slug>` to auto-generate if you don't create a custom WebP/PNG.
+  infographic: {
+    src: '/assets/hld/replace-with-slug-infographic.webp',
+    alt: 'Architecture flow diagram infographic showing <key components and flow> (min 25 chars)',
+    caption: 'Concise 1-sentence visual summary of the architecture flow.',
+    width: 1600,
+    height: 900,
   },
 
   reel: {

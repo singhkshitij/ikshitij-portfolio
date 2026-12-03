@@ -10,7 +10,10 @@ export interface RouteSeoMetadata {
   canonical: string;
   ogType: 'website' | 'article';
   ogImage: string;
+  ogImageType: string;
   ogImageAlt: string;
+  ogImageTitle?: string;
+  ogImageCaption?: string;
   publishedTime?: string;
   modifiedTime?: string;
   jsonLd: Record<string, unknown>;
@@ -64,8 +67,11 @@ export function buildHldHubSeo(lessons: HldLesson[]): RouteSeoMetadata {
       'High-Level Design, HLD, System Design Animated Lessons, Visual System Design, Distributed Systems, Consistent Hashing, Rate Limiter, Web Request Lifecycle, System Design Interview, Kshitij Singh',
     canonical,
     ogType: 'website',
-    ogImage: `${SITE_ORIGIN}/assets/kshitij.png`,
+    ogImage: `${SITE_ORIGIN}/assets/hld/what-happens-when-you-type-a-url-infographic.webp`,
+    ogImageType: 'image/webp',
     ogImageAlt: 'Visual High-Level Design (HLD) Animated Lessons by Kshitij Singh',
+    ogImageTitle: 'Visual High-Level Design (HLD) Animated Lessons',
+    ogImageCaption: 'Interactive High-Level Design lessons and architecture flow diagrams by Kshitij Singh',
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -142,6 +148,10 @@ export function buildHldHubSeo(lessons: HldLesson[]): RouteSeoMetadata {
 export function buildHldLessonSeo(lesson: HldLesson): RouteSeoMetadata {
   const canonical = `${SITE_ORIGIN}/hld/${lesson.slug}`;
   const mod = getModuleById(lesson.moduleId);
+  const infographicUrl = `${SITE_ORIGIN}${lesson.infographic.src}`;
+  const infographicMime = lesson.infographic.src.endsWith('.png')
+    ? 'image/png'
+    : 'image/webp';
 
   return {
     title: lesson.seo.metaTitle,
@@ -149,8 +159,11 @@ export function buildHldLessonSeo(lesson: HldLesson): RouteSeoMetadata {
     keywords: [lesson.seo.primaryKeyword, ...lesson.seo.secondaryKeywords, 'HLD', 'System Design', 'Kshitij Singh'].join(', '),
     canonical,
     ogType: 'article',
-    ogImage: `${SITE_ORIGIN}/assets/kshitij.png`,
-    ogImageAlt: `${lesson.title} — Interactive HLD Diagram by Kshitij Singh`,
+    ogImage: infographicUrl,
+    ogImageType: infographicMime,
+    ogImageAlt: lesson.infographic.alt,
+    ogImageTitle: `${lesson.title} — Architecture Flow Infographic`,
+    ogImageCaption: lesson.infographic.caption,
     publishedTime: lesson.seo.publishedAt,
     modifiedTime: lesson.seo.updatedAt,
     jsonLd: {
@@ -178,8 +191,10 @@ export function buildHldLessonSeo(lesson: HldLesson): RouteSeoMetadata {
           publisher: AUTHOR_REF,
           image: {
             '@type': 'ImageObject',
-            url: `${SITE_ORIGIN}/assets/kshitij.png`,
-            caption: lesson.diagram.ariaTitle,
+            url: infographicUrl,
+            width: lesson.infographic.width,
+            height: lesson.infographic.height,
+            caption: lesson.infographic.caption,
           },
           isPartOf: {
             '@id': `${SITE_ORIGIN}/hld/#course`,

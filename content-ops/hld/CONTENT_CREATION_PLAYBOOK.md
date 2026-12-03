@@ -37,14 +37,18 @@ Follow these steps in strict order for every new lesson. **`npm run validate:hld
    - Cover **≥80% (target 100%)** of `brief.mandatoryEntities` naturally across diagram nodes, steps, deep dive, comparison table, and FAQs.
    - Answer every `brief.fanOutQuestions` item cleanly in Deep Dive or FAQs.
    - Follow ALL rules in Sections 3–8 below (zero placeholders, human concise tone, pre-computed coordinates).
-4. **Register the lesson** in [`src/hld/lessons/index.ts`](../../src/hld/lessons/index.ts):
-   - Import the exported `HldLesson` object and add it to `hldLessons`.
+4. **Register the lesson & generate its WebP/PNG flow infographic:**
+   - Import the exported `HldLesson` object in [`src/hld/lessons/index.ts`](../../src/hld/lessons/index.ts) and add it to `hldLessons`.
+   - Generate the attached WebP (or PNG) architecture flow infographic (saved to `public/assets/hld/<slug>-infographic.webp`, or create a custom ByteByteGo-style WebP/PNG there):
+     ```bash
+     npm run infographics:hld -- --slug <slug>
+     ```
    - Update its status in `CURRICULUM_ROADMAP.md` to `published`.
 5. **Run the automated verification gate:**
    ```bash
    npm run validate:hld && npm run build
    ```
-   - Validator automatically verifies: keyword brief exists, primary keyword placement, **≥80% LSI entity coverage**, zero SVG node overlaps, human cadence (`<= 3` em-dashes, zero AI clichés), and density.
+   - Validator automatically verifies: keyword brief exists, primary keyword placement, **≥80% LSI entity coverage**, **WebP/PNG infographic exists with SEO alt text**, zero SVG node overlaps, human cadence (`<= 3` em-dashes, zero AI clichés), and density.
    - Confirm `dist/hld/<slug>/index.html` and `dist/sitemap.xml` built cleanly.
    - **Never commit directly to `main`** unless the repository owner explicitly instructs you to. Work on a feature branch (e.g., `content/hld-<slug>`).
 

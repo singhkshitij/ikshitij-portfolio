@@ -26,6 +26,13 @@ export const designARateLimiterLesson: HldLesson = {
     updatedAt: '2026-12-03',
     readingTimeMinutes: 7,
   },
+  infographic: {
+    src: '/assets/hld/design-a-rate-limiter-infographic.webp',
+    alt: 'Distributed rate limiter architecture flow infographic showing legitimate users (2K RPS) and bot spike (40K RPS) hitting an API Gateway backed by a Redis Token Bucket Lua script (0.6ms), passing allowed 200 OK traffic to Order Service and PostgreSQL while blocking bots with HTTP 429 and Retry-After',
+    caption: 'Distributed API Gateway rate limiter using atomic Redis Token Bucket Lua scripts to block 40K RPS bot floods with HTTP 429.',
+    width: 1376,
+    height: 768,
+  },
   reel: {
     hook: 'How One Bot Script Takes Down a 100K RPM API',
     tag: 'HLD VISUAL · 13',

@@ -257,6 +257,17 @@ export interface LessonSeo {
   readingTimeMinutes: number;
 }
 
+export interface InfographicAsset {
+  /** Public path to WebP or PNG flow infographic (e.g. /assets/hld/<slug>-infographic.webp) */
+  src: string;
+  /** Descriptive SEO alt text naming key flow components (min 25 chars) */
+  alt: string;
+  /** Concise figure caption displayed beneath the infographic */
+  caption: string;
+  width: number;
+  height: number;
+}
+
 export interface HldLesson {
   slug: string;
   lessonNumber: number;
@@ -266,6 +277,7 @@ export interface HldLesson {
   difficulty: DifficultyLevel;
   summary: string;
   seo: LessonSeo;
+  infographic: InfographicAsset;
   reel: ReelConfig;
   diagram: {
     ariaTitle: string;

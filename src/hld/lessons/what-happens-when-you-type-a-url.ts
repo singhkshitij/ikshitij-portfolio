@@ -26,6 +26,13 @@ export const whatHappensWhenYouTypeAUrlLesson: HldLesson = {
     updatedAt: '2026-12-03',
     readingTimeMinutes: 6,
   },
+  infographic: {
+    src: '/assets/hld/what-happens-when-you-type-a-url-infographic.webp',
+    alt: 'Flow diagram infographic of what happens when you type a URL: Browser to DNS Resolver (22ms), CDN Edge with TCP and TLS 1.3 (26ms), L7 Load Balancer over HTTP/2, App Servers, Redis Cache (1ms hit), and PostgreSQL DB (18ms miss)',
+    caption: 'End-to-end web request flow from browser URL to Redis cache hit or PostgreSQL read, with typical latency at each hop.',
+    width: 1376,
+    height: 768,
+  },
   reel: {
     hook: 'What Happens in 85ms When You Type a URL?',
     tag: 'HLD VISUAL · 01',

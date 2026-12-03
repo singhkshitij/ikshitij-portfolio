@@ -220,11 +220,40 @@ export function ContactFooter() {
             </div>
 
             {/* Column 3 */}
-            <div className="space-y-3">
-              <h3 className="font-mono text-xs font-medium tracking-wider text-zinc-400 uppercase dark:text-zinc-500">
-                Copyright
-              </h3>
-              <div className="space-y-1.5 text-sm text-zinc-500 dark:text-zinc-400">
+            <div className="space-y-4">
+              <div className="space-y-2.5">
+                <h3 className="font-mono text-xs font-medium tracking-wider text-zinc-400 uppercase dark:text-zinc-500">
+                  Resources
+                </h3>
+                <ul className="space-y-1.5 text-sm">
+                  <li>
+                    <a
+                      href="/hld/"
+                      className="group inline-flex items-center gap-1.5 text-zinc-600 transition-colors hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white"
+                    >
+                      <span>Visual HLD Lessons</span>
+                      <ArrowUpRight
+                        className="h-3.5 w-3.5 opacity-40 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-90"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href={portfolioData.resumeUrl}
+                      className="group inline-flex items-center gap-1.5 text-zinc-600 transition-colors hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white"
+                    >
+                      <span>Resume</span>
+                      <ArrowUpRight
+                        className="h-3.5 w-3.5 opacity-40 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-90"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="space-y-1.5 border-t border-zinc-200/70 pt-3 text-sm text-zinc-500 dark:border-white/[0.07] dark:text-zinc-400">
                 <p>
                   © {new Date().getFullYear()} {portfolioData.name}. All rights
                   reserved.

@@ -7,7 +7,7 @@
 - [Interactive & Printable Resume](https://ikshitij.com/resume): Structured web resume synced with portfolio data.
 - [Resume PDF](https://ikshitij.com/assets/kshitij_resume.pdf): Downloadable PDF resume.
 - [Full LLM Context](https://ikshitij.com/llms-full.txt): Detailed Markdown knowledge base with Q&A, career metrics, projects, and talks.
-- [Visual HLD Animated Lessons](https://ikshitij.com/hld/): Interactive ByteByteGo-style animated High-Level Design lessons covering Web Request Lifecycle, Consistent Hashing, and Distributed Rate Limiters with capacity math and trade-offs.
+- [Visual HLD Animated Lessons](https://ikshitij.com/hld/): Interactive animated High-Level Design lessons covering What Happens When You Type a URL, Consistent Hashing (Hash Ring, Virtual Nodes, Rendezvous Hashing), and Design a Distributed Rate Limiter.
 - [Learn with Kshitij](https://ikshitij.com/learn/): 300+ HLD & LLD system design notes covering distributed systems, networking, and agentic AI.
 
 ## Identity & Contact

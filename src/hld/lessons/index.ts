@@ -1,16 +1,16 @@
 import type { HldLesson, HldModuleId } from '../types';
-import { howARequestTravelsLesson } from './how-a-request-travels';
+import { whatHappensWhenYouTypeAUrlLesson } from './what-happens-when-you-type-a-url';
 import { consistentHashingLesson } from './consistent-hashing';
-import { rateLimiterArchitectureLesson } from './rate-limiter-architecture';
+import { designARateLimiterLesson } from './design-a-rate-limiter';
 
 /**
  * Central registry of all published HLD animated lessons.
  * Ordered by lessonNumber for predictable syllabus, next/prev navigation, and sitemap generation.
  */
 export const hldLessons: HldLesson[] = [
-  howARequestTravelsLesson,
+  whatHappensWhenYouTypeAUrlLesson,
   consistentHashingLesson,
-  rateLimiterArchitectureLesson,
+  designARateLimiterLesson,
 ].sort((a, b) => a.lessonNumber - b.lessonNumber);
 
 export function getLessonBySlug(slug: string): HldLesson | undefined {

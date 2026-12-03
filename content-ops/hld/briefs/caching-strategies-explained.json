@@ -1,0 +1,139 @@
+{
+  "slug": "caching-strategies-explained",
+  "targetUrl": "https://ikshitij.com/hld/caching-strategies-explained",
+  "searchIntent": "tradeoff-comparison",
+  "primaryKeyword": "caching strategies",
+  "secondaryKeywords": [
+    "caching strategies system design",
+    "cache-aside vs write-through vs write-back",
+    "thundering herd cache stampede",
+    "cache penetration vs cache avalanche",
+    "redis eviction policies lru vs lfu"
+  ],
+  "youtubeTitle": "Caching Strategies Explained: Cache-Aside, Write-Through & Thundering Herds",
+  "youtubeKeywords": [
+    "caching strategies system design",
+    "cache aside vs write through",
+    "cache stampede thundering herd fix",
+    "cache penetration bloom filter",
+    "redis caching patterns interview"
+  ],
+  "videoHookIdeas": [
+    "How 1 Expired Redis Key Crashes Production",
+    "Cache-Aside vs Write-Through vs Write-Back in 40s"
+  ],
+  "mandatoryEntities": [
+    {
+      "term": "cache-aside",
+      "aliases": [
+        "lazy loading"
+      ]
+    },
+    {
+      "term": "read-through",
+      "aliases": [
+        "read through"
+      ]
+    },
+    {
+      "term": "write-through",
+      "aliases": [
+        "write through"
+      ]
+    },
+    {
+      "term": "write-back",
+      "aliases": [
+        "write-behind",
+        "write behind"
+      ]
+    },
+    {
+      "term": "write-around",
+      "aliases": [
+        "write around"
+      ]
+    },
+    {
+      "term": "thundering herd",
+      "aliases": [
+        "cache stampede",
+        "single-flight"
+      ]
+    },
+    {
+      "term": "cache penetration",
+      "aliases": [
+        "bloom filter",
+        "null caching"
+      ]
+    },
+    {
+      "term": "cache avalanche",
+      "aliases": [
+        "ttl jitter",
+        "mass expiration"
+      ]
+    },
+    {
+      "term": "LRU",
+      "aliases": [
+        "lfu",
+        "eviction policy"
+      ]
+    },
+    {
+      "term": "cache invalidation",
+      "aliases": [
+        "stale data",
+        "ttl"
+      ]
+    }
+  ],
+  "fanOutQuestions": [
+    "When should you use Cache-Aside vs Write-Through vs Write-Back?",
+    "How do you prevent a cache stampede (thundering herd) when a hot key expires?",
+    "What is the difference between cache penetration, cache breakdown, and cache avalanche?",
+    "How do LRU and LFU eviction policies behave in Redis?",
+    "How do you avoid race conditions during cache invalidation?"
+  ],
+  "googleSuggestions": [
+    "caching strategies",
+    "caching strategies and how to choose the right one",
+    "caching strategies in web applications",
+    "caching strategies system design",
+    "caching strategies write through",
+    "caching strategies in spring boot",
+    "caching strategies in redis",
+    "caching strategies in .net core",
+    "caching strategies in backend development",
+    "caching strategies in java",
+    "different caching strategies",
+    "different caching techniques",
+    "caching strategies hello interview",
+    "caching examples",
+    "cache vs stash",
+    "caching strategies explained",
+    "caching strategies meaning",
+    "caching explained"
+  ],
+  "youtubeSuggestions": [
+    "caching strategies",
+    "caching strategies in backend development",
+    "caching strategies in node js",
+    "rest api caching strategies",
+    "different caching strategies",
+    "database caching strategies",
+    "redis caching strategies",
+    "bytebytego caching strategies",
+    "caching redis",
+    "caching in backend",
+    "caching strategies system design",
+    "caching in system design",
+    "caching in rest api",
+    "caching in api"
+  ],
+  "monthlyVolumes": {},
+  "volumeSource": "autocomplete-demand-signal",
+  "researchedAt": "2026-12-03"
+}

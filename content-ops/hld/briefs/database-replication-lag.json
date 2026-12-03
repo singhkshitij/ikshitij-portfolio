@@ -1,0 +1,125 @@
+{
+  "slug": "database-replication-lag",
+  "targetUrl": "https://ikshitij.com/hld/database-replication-lag",
+  "searchIntent": "visual-concept",
+  "primaryKeyword": "database replication lag",
+  "secondaryKeywords": [
+    "database replication system design",
+    "leader follower replication sync vs async",
+    "read your writes consistency",
+    "monotonic reads replication lag",
+    "primary replica failover split brain"
+  ],
+  "youtubeTitle": "Database Replication Lag Explained: Read-Your-Writes & Monotonic Reads",
+  "youtubeKeywords": [
+    "database replication system design",
+    "replication lag read your writes",
+    "synchronous vs asynchronous replication",
+    "monotonic reads explained",
+    "master slave database replication"
+  ],
+  "videoHookIdeas": [
+    "Why Users Can't See Posts They Just Saved",
+    "How Replication Lag Breaks Production Apps"
+  ],
+  "mandatoryEntities": [
+    {
+      "term": "leader-follower",
+      "aliases": [
+        "primary-replica",
+        "master-slave"
+      ]
+    },
+    {
+      "term": "WAL",
+      "aliases": [
+        "write-ahead log",
+        "binlog",
+        "replication log"
+      ]
+    },
+    {
+      "term": "synchronous replication",
+      "aliases": [
+        "semi-synchronous",
+        "sync"
+      ]
+    },
+    {
+      "term": "asynchronous replication",
+      "aliases": [
+        "async replication",
+        "eventual consistency"
+      ]
+    },
+    {
+      "term": "replication lag",
+      "aliases": [
+        "stale reads",
+        "replica lag"
+      ]
+    },
+    {
+      "term": "read-your-writes",
+      "aliases": [
+        "read-after-write"
+      ]
+    },
+    {
+      "term": "monotonic reads",
+      "aliases": [
+        "moving backward in time"
+      ]
+    },
+    {
+      "term": "failover",
+      "aliases": [
+        "leader election",
+        "promotion"
+      ]
+    },
+    {
+      "term": "split brain",
+      "aliases": [
+        "fencing",
+        "stonith"
+      ]
+    },
+    {
+      "term": "read replicas",
+      "aliases": [
+        "read scaling",
+        "sticky primary"
+      ]
+    }
+  ],
+  "fanOutQuestions": [
+    "What is the trade-off between synchronous and asynchronous database replication?",
+    "What causes read-your-writes anomalies and how do you fix them?",
+    "What are monotonic reads and how do you prevent time-traveling reads across replicas?",
+    "What happens to uncommitted writes if the primary crashes during async replication?",
+    "How do you prevent split-brain during automated failover?"
+  ],
+  "googleSuggestions": [
+    "database replication lag",
+    "db replication lag",
+    "database replication latency",
+    "database replication delay",
+    "data domain replication lag",
+    "aurora global database replication lag",
+    "what is database replication",
+    "database replication techniques"
+  ],
+  "youtubeSuggestions": [
+    "database replication",
+    "database replication postgres",
+    "database replication mysql",
+    "data replication explained",
+    "database replication sql server",
+    "datastream postgresql replication to bigquery",
+    "data replication in dbms"
+  ],
+  "monthlyVolumes": {},
+  "volumeSource": "autocomplete-demand-signal",
+  "researchedAt": "2026-12-03"
+}

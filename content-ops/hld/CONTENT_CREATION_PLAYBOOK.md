@@ -16,24 +16,36 @@ This playbook is an **exhaustive, zero-ambiguity operating manual** designed so 
 
 ---
 
-## 2. Exact 5-Step Lesson Creation SOP
+## 2. Exact 6-Step Lesson Creation SOP (Step 0 Is Mandatory)
 
-Follow these steps in strict order for every new lesson:
+Follow these steps in strict order for every new lesson. **`npm run validate:hld` will fail if Step 0 is skipped.**
 
-1. **Pick the next `planned` lesson** from [`CURRICULUM_ROADMAP.md`](./CURRICULUM_ROADMAP.md). Note its exact `slug`, `lessonNumber`, `moduleId`, `primaryKeyword`, and `reel.hook`.
+0. **Run Keyword & Entity Research Brief (MANDATORY PREREQUISITE):**
+   - Check if `content-ops/hld/briefs/<slug>.json` already exists.
+   - If not, harvest live Google + YouTube suggestions (and optional Keyword Planner CSV / DataForSEO volume):
+     ```bash
+     npm run research:hld -- --slug <slug> --seed "<primary search query>"
+     ```
+   - Finalize the brief in `content-ops/hld/briefs/<slug>.json`:
+     - Lock in the highest-volume `primaryKeyword` and exact `slug`.
+     - List **8–12 `mandatoryEntities`** (LSI / co-occurring protocols, algorithms, failure modes, and real tools expected by Google, YouTube transcripts, and LLM Query Fan-Out).
+     - List **5+ `fanOutQuestions`** (real People Also Ask + LLM sub-questions).
+1. **Verify roadmap alignment** in [`CURRICULUM_ROADMAP.md`](./CURRICULUM_ROADMAP.md) (`slug`, `lessonNumber`, `moduleId`, `primaryKeyword`).
 2. **Copy [`LESSON_TEMPLATE.ts.txt`](./LESSON_TEMPLATE.ts.txt)** to `src/hld/lessons/<slug>.ts`.
-3. **Fill every required field** following ALL rules in Sections 3–8 below. Never leave `TODO`, placeholder text, or empty arrays.
+3. **Write the lesson directly against the brief:**
+   - Include `brief.primaryKeyword` naturally in `title`/`seo.metaTitle` and `seo.metaDescription`.
+   - Cover **≥80% (target 100%)** of `brief.mandatoryEntities` naturally across diagram nodes, steps, deep dive, comparison table, and FAQs.
+   - Answer every `brief.fanOutQuestions` item cleanly in Deep Dive or FAQs.
+   - Follow ALL rules in Sections 3–8 below (zero placeholders, human concise tone, pre-computed coordinates).
 4. **Register the lesson** in [`src/hld/lessons/index.ts`](../../src/hld/lessons/index.ts):
-   - Import the exported `HldLesson` object.
-   - Add it to the `hldLessons` array.
-   - *(Optional cleanup)* Remove its duplicate stub from `plannedLessons` in [`src/hld/modules.ts`](../../src/hld/modules.ts) (the UI auto-deduplicates by slug, but keeping `modules.ts` tidy is good practice).
+   - Import the exported `HldLesson` object and add it to `hldLessons`.
+   - Update its status in `CURRICULUM_ROADMAP.md` to `published`.
 5. **Run the automated verification gate:**
    ```bash
    npm run validate:hld && npm run build
    ```
-   - If `validate:hld` reports ANY error (`✗`), fix EVERY error and re-run until you see:
-     `ALL N HLD LESSONS PASSED STRICT SEO, GEOMETRY & REEL VALIDATION.`
-   - Confirm `dist/hld/<slug>/index.html` and `dist/sitemap.xml` were generated without TypeScript or Vite errors.
+   - Validator automatically verifies: keyword brief exists, primary keyword placement, **≥80% LSI entity coverage**, zero SVG node overlaps, human cadence (`<= 3` em-dashes, zero AI clichés), and density.
+   - Confirm `dist/hld/<slug>/index.html` and `dist/sitemap.xml` built cleanly.
    - **Never commit directly to `main`** unless the repository owner explicitly instructs you to. Work on a feature branch (e.g., `content/hld-<slug>`).
 
 ---

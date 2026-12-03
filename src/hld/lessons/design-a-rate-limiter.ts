@@ -1,25 +1,26 @@
 import type { HldLesson } from '../types';
 
-export const rateLimiterArchitectureLesson: HldLesson = {
-  slug: 'rate-limiter-architecture',
+export const designARateLimiterLesson: HldLesson = {
+  slug: 'design-a-rate-limiter',
   lessonNumber: 13,
   moduleId: 'reliability',
-  title: 'How a Distributed Rate Limiter Works at 100K+ RPM',
+  title: 'Design a Distributed Rate Limiter (100K+ RPM)',
   subtitle:
     'Block traffic tsunamis, bots, and noisy neighbors using API Gateways, atomic Redis Lua Token Buckets, and HTTP 429 headers.',
   difficulty: 'Intermediate',
   summary:
-    'Walk through a production distributed rate limiter handling 100K+ RPM. See how Token Bucket refill works inside one atomic Redis Lua script, how gateways drop floods with HTTP 429, and how to handle Redis outages safely.',
+    'Learn how to design a rate limiter for 100K+ RPM systems. Compare Token Bucket, Leaky Bucket, Fixed Window, and Sliding Window, prevent race conditions with Redis Lua scripts, and handle clock skew and Redis failures.',
   seo: {
-    metaTitle: 'Distributed Rate Limiter System Design: HLD | Kshitij',
+    metaTitle: 'Design a Rate Limiter: Animated System Design | Kshitij',
     metaDescription:
-      'Visual animated guide to Distributed Rate Limiters at 100K+ RPM. Compare Token Bucket vs Sliding Window, atomic Redis Lua scripts, and fail-open resilience.',
-    primaryKeyword: 'distributed rate limiter system design',
+      'Step-by-step visual guide to design a rate limiter at 100K+ RPM. Compare Token Bucket vs Sliding Window, atomic Redis Lua scripts, clock skew, and fail-open.',
+    primaryKeyword: 'design a rate limiter',
     secondaryKeywords: [
+      'design a distributed rate limiter',
+      'rate limiter system design interview',
       'token bucket vs leaky bucket',
-      'redis lua rate limiter',
-      'api gateway rate limiting architecture',
-      'HTTP 429 retry-after system design',
+      'fixed window vs sliding window counter',
+      'redis lua script rate limiter',
     ],
     publishedAt: '2026-12-03',
     updatedAt: '2026-12-03',
@@ -184,7 +185,7 @@ export const rateLimiterArchitectureLesson: HldLesson = {
       reelCaption: 'A 40K RPS scraper flood hits your API and starves real users.',
       reelDurationSec: 5,
       explanation:
-        'A scraper surge hits 40,000 RPS alongside 2,000 RPS of real buyers. With no limiter at the gateway, every call flows straight into Order Service and Postgres. Connection pools hit 100%, p99 passes 8 seconds, and paying users see 503 errors.',
+        'A scraper surge hits 40,000 RPS alongside 2,000 RPS of real buyers. With no limiter at the API Gateway, every call flows straight into Order Service and Postgres. Connection pools hit 100%, p99 passes 8 seconds, and paying users see 503 errors.',
       takeaway: 'Without edge throttling, a scraper and a paying checkout compete for the same DB connections.',
       nodeStates: {
         users: 'warning',
@@ -221,7 +222,7 @@ export const rateLimiterArchitectureLesson: HldLesson = {
       reelCaption: 'Gateway runs a 0.6ms atomic Redis Lua script to check tokens.',
       reelDurationSec: 5,
       explanation:
-        'Quota rules (burst = 20 tokens, refill = 10/sec per user_id) stay in local gateway RAM for zero-latency reads. On each request, the gateway runs one Redis Lua script (EVALSHA) that refills elapsed tokens and subtracts 1 atomically.',
+        'Quota rules (burst = 20 tokens, refill = 10/sec per user_id) stay in local gateway RAM for zero-latency reads. On each request, the gateway runs one atomic Redis Lua script (EVALSHA) that refills elapsed tokens and subtracts 1 without race conditions.',
       takeaway: 'Never split Redis GET and DECR into two calls. Concurrent pods will read stale counts and leak past the limit.',
       nodeStates: {
         users: 'active',
@@ -364,17 +365,20 @@ export const rateLimiterArchitectureLesson: HldLesson = {
       id: 'atomic-lua-script',
       heading: 'Why Atomic Redis Lua Scripts Are Required Across Pods',
       paragraphs: [
-        'With 20 stateless gateway pods handling 100K+ RPM, separate GET and SET calls race constantly. Two pods read tokens = 1 at the same microsecond, both allow the call, and both write tokens = 0. Under heavy bursts, naive read-modify-write lets 3–10x extra traffic slip through.',
-        'Redis runs Lua scripts single-threaded and atomically. Packing refill math, quota check, token decrement, and TTL expiry into one EVALSHA call removes the race condition in a single network hop.',
+        'With 20 stateless gateway pods handling 100K+ RPM, separate GET and SET calls race constantly. Two pods read tokens = 1 at the same microsecond, both allow the call, and both write tokens = 0. Under heavy bursts, this race condition lets 3–10x extra traffic slip through.',
+        'Redis runs Lua scripts single-threaded and atomically. Packing refill math, quota check, token decrement, and TTL expiry into one EVALSHA call eliminates the race condition in a single network hop. Use Redis server TIME inside Lua (instead of client wall clocks) so clock skew between gateway pods never corrupts refill math.',
       ],
       codeSnippet: {
         language: 'lua',
         title: 'Atomic Token Bucket script for Redis (EVALSHA)',
-        code: `-- KEYS[1] = "rl:user:4821", ARGV = {capacity, refill_per_sec, now_ms, requested}
-local capacity   = tonumber(ARGV[1])
-local rate       = tonumber(ARGV[2])
-local now_ms     = tonumber(ARGV[3])
-local requested  = tonumber(ARGV[4])
+        code: `-- KEYS[1] = "rl:user:4821", ARGV = {capacity, refill_per_sec, requested}
+local capacity  = tonumber(ARGV[1])
+local rate      = tonumber(ARGV[2])
+local requested = tonumber(ARGV[3])
+
+-- Use Redis server TIME to avoid clock skew across gateway pods
+local t = redis.call("TIME")
+local now_ms = (tonumber(t[1]) * 1000) + math.floor(tonumber(t[2]) / 1000)
 
 local data = redis.call("HMGET", KEYS[1], "tokens", "ts")
 local tokens = tonumber(data[1]) or capacity
@@ -421,7 +425,7 @@ return { allowed, math.floor(tokens) }`,
     },
     {
       id: 'multi-region-and-extreme-scale',
-      heading: 'Multi-Region and 500K+ RPS Scaling Tricks',
+      heading: 'Multi-Region, Clock Skew & 500K+ RPS Scaling Tricks',
       paragraphs: [
         'Never make a Mumbai gateway wait on a US-East Redis cluster (180ms RTT kills your latency SLA). Keep a Redis cluster per region with GeoDNS sticky routing, or sync coarse global counters asynchronously every 1–2 seconds.',
         'Past 500K RPS, even local Redis calls can bottleneck on a hot key. Batch-lease 50 tokens at a time from Redis into local gateway RAM so 49 out of 50 checks happen locally in nanoseconds.',
@@ -527,8 +531,8 @@ return { allowed, math.floor(tokens) }`,
     ],
     commonMistakes: [
       'Doing separate GET + INCR in app code instead of an atomic Redis Lua script.',
+      'Passing gateway pod wall-clock timestamps instead of Redis TIME, causing clock skew bugs.',
       'Forgetting a Fail-Open vs Fail-Closed policy when Redis degrades.',
-      'Rate-limiting authenticated mobile users by IP instead of user_id.',
     ],
   },
   quiz: [
@@ -570,7 +574,12 @@ return { allowed, math.floor(tokens) }`,
     {
       question: 'Why use a Redis Lua script instead of separate GET and SET calls?',
       answer:
-        'Separate GET and SET calls from multiple gateway pods race each other, letting concurrent requests bypass the quota. One Redis Lua script (EVALSHA) runs atomically in a single round trip.',
+        'Separate GET and SET calls from multiple gateway pods create race conditions where concurrent requests bypass the quota. One Redis Lua script (EVALSHA) runs atomically in a single round trip.',
+    },
+    {
+      question: 'How do you handle clock skew in a distributed rate limiter?',
+      answer:
+        'Never trust individual gateway pod clocks for refill timestamps. Read Redis server TIME inside the Lua script so all pods share one monotonic time source per shard.',
     },
     {
       question: 'What is the difference between Token Bucket and Leaky Bucket?',
@@ -582,11 +591,6 @@ return { allowed, math.floor(tokens) }`,
       answer:
         'Fail-open with a coarse local in-memory cap on revenue paths like browsing and checkout so buyers are not blocked. Fail-closed on security or paid paths like OTP SMS, password reset, and costly AI endpoints.',
     },
-    {
-      question: 'Why is IP-only rate limiting risky for mobile apps?',
-      answer:
-        'Mobile carriers use Carrier-Grade NAT (CGNAT) and offices share NAT gateways, putting thousands of real users behind one IPv4 address. Always limit logged-in traffic by user_id or API key.',
-    },
   ],
-  relatedSlugs: ['how-a-request-travels', 'consistent-hashing'],
+  relatedSlugs: ['what-happens-when-you-type-a-url', 'consistent-hashing'],
 };

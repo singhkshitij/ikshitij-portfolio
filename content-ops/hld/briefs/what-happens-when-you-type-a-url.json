@@ -1,0 +1,142 @@
+{
+  "slug": "what-happens-when-you-type-a-url",
+  "targetUrl": "https://ikshitij.com/hld/what-happens-when-you-type-a-url",
+  "searchIntent": "visual-concept",
+  "primaryKeyword": "what happens when you type a url",
+  "secondaryKeywords": [
+    "what happens when you type a url in your browser",
+    "what happens when you type a url and press enter",
+    "web request lifecycle system design",
+    "DNS TCP TLS HTTP request flow",
+    "how the internet works system design"
+  ],
+  "youtubeTitle": "What Happens When You Type a URL? (Animated System Design)",
+  "youtubeKeywords": [
+    "what happens when you type a url in browser",
+    "what happens when you type a url system design",
+    "dns tcp tls handshake explained",
+    "http request lifecycle animation",
+    "browser to server request flow"
+  ],
+  "videoHookIdeas": [
+    "What Happens in 85ms When You Type a URL?",
+    "The #1 Backend Interview Question: What Happens When You Type a URL?"
+  ],
+  "mandatoryEntities": [
+    {
+      "term": "DNS",
+      "aliases": [
+        "dns resolution",
+        "recursive resolver",
+        "anycast"
+      ]
+    },
+    {
+      "term": "TCP handshake",
+      "aliases": [
+        "three-way handshake",
+        "syn",
+        "tcp"
+      ]
+    },
+    {
+      "term": "TLS 1.3",
+      "aliases": [
+        "tls handshake",
+        "https",
+        "tls"
+      ]
+    },
+    {
+      "term": "CDN",
+      "aliases": [
+        "edge pop",
+        "cloudflare",
+        "cloudfront"
+      ]
+    },
+    {
+      "term": "L7 Load Balancer",
+      "aliases": [
+        "load balancer",
+        "reverse proxy",
+        "envoy",
+        "nginx"
+      ]
+    },
+    {
+      "term": "HTTP/2",
+      "aliases": [
+        "http/3",
+        "quic",
+        "keep-alive"
+      ]
+    },
+    {
+      "term": "Redis",
+      "aliases": [
+        "cache-aside",
+        "cache miss",
+        "cache hit"
+      ]
+    },
+    {
+      "term": "PostgreSQL",
+      "aliases": [
+        "database",
+        "b-tree",
+        "pgbouncer"
+      ]
+    },
+    {
+      "term": "Brotli",
+      "aliases": [
+        "gzip",
+        "compression"
+      ]
+    },
+    {
+      "term": "browser rendering",
+      "aliases": [
+        "dom",
+        "paint",
+        "render"
+      ]
+    }
+  ],
+  "fanOutQuestions": [
+    "What is the exact order of steps when you type a URL and press Enter?",
+    "How do DNS, TCP three-way handshake, and TLS 1.3 work together?",
+    "Why does terminating TLS at a CDN edge speed up dynamic API requests?",
+    "How does an L7 load balancer differ from a CDN?",
+    "What is the latency difference between a cold request and a warm request?"
+  ],
+  "googleSuggestions": [
+    "what happens when you type a url in the browser",
+    "what happens when you type a url into a browser",
+    "what happens when you type a url",
+    "what happens when you type a url in the browser and press enter",
+    "what happens when you type a url and press enter",
+    "what happens when you type a url into a browser and press enter",
+    "what happens when you enter a url",
+    "what happens when you enter a url in the browser",
+    "what happens when you type a website name like google com",
+    "what happens when you type a website address into a browser",
+    "what happens when you type a url in the browser interview question",
+    "what happens when you type in a url",
+    "what does a url tell you",
+    "difference between url and hyperlink",
+    "what is the end of a url called",
+    "difference url and link"
+  ],
+  "youtubeSuggestions": [
+    "what happens when you type a url in web browser",
+    "what happens when you type a url in a browser",
+    "what happens when you type a url in browser",
+    "what happens when you type a url in the browser",
+    "what happens when you type a url and press enter"
+  ],
+  "monthlyVolumes": {},
+  "volumeSource": "autocomplete-demand-signal",
+  "researchedAt": "2026-12-03"
+}

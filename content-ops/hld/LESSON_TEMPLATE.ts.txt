@@ -251,5 +251,5 @@ export const REPLACE_CAMEL_CASE_LESSON: HldLesson = {
   ],
 
   // RULE: 2-3 slugs of ALREADY PUBLISHED lessons in src/hld/lessons/index.ts
-  relatedSlugs: ['how-a-request-travels', 'consistent-hashing'],
+  relatedSlugs: ['what-happens-when-you-type-a-url', 'consistent-hashing'],
 };

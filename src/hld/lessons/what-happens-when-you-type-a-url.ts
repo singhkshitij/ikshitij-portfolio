@@ -1,40 +1,41 @@
 import type { HldLesson } from '../types';
 
-export const howARequestTravelsLesson: HldLesson = {
-  slug: 'how-a-request-travels',
+export const whatHappensWhenYouTypeAUrlLesson: HldLesson = {
+  slug: 'what-happens-when-you-type-a-url',
   lessonNumber: 1,
   moduleId: 'fundamentals',
-  title: 'How a Web Request Travels Across the Internet',
+  title: 'What Happens When You Type a URL in Your Browser?',
   subtitle:
-    'Follow one HTTPS request from browser tap to database row across DNS, TLS, CDN, load balancer, Redis, and PostgreSQL.',
+    'Follow one HTTPS request from Enter key to painted pixel across DNS, TCP, TLS 1.3, CDN, load balancer, Redis, and PostgreSQL.',
   difficulty: 'Beginner',
   summary:
-    'Trace every network and backend hop in a web request: DNS lookup, TLS 1.3 handshake, CDN edge termination, L7 load balancing, Redis cache hit vs miss, and PostgreSQL index scans, with realistic latency numbers at each step.',
+    'Trace what happens when you type a URL and press Enter: DNS lookup, TCP three-way handshake, TLS 1.3 at the CDN edge, L7 load balancing, Redis cache hit vs miss, PostgreSQL reads, and browser rendering with real latency numbers.',
   seo: {
-    metaTitle: 'How a Web Request Travels: Visual HLD Lesson | Kshitij',
+    metaTitle: 'What Happens When You Type a URL? Visual HLD | Kshitij',
     metaDescription:
-      'Step-by-step animated guide to how an HTTPS web request travels through DNS, TLS, CDN, L7 load balancer, Redis, and PostgreSQL with real latency math.',
-    primaryKeyword: 'how a web request travels',
+      'Step-by-step animated guide to what happens when you type a URL in your browser: DNS, TCP handshake, TLS 1.3, CDN, L7 load balancer, Redis, and Postgres.',
+    primaryKeyword: 'what happens when you type a url',
     secondaryKeywords: [
+      'what happens when you type a url in your browser',
+      'what happens when you type a url and press enter',
+      'DNS TCP TLS HTTP request flow',
       'web request lifecycle system design',
-      'DNS TLS CDN load balancer flow',
-      'HTTP request architecture diagram',
-      'system design latency breakdown',
+      'how the internet works system design',
     ],
     publishedAt: '2026-12-03',
     updatedAt: '2026-12-03',
     readingTimeMinutes: 6,
   },
   reel: {
-    hook: 'What Happens in 85ms When You Tap Buy?',
+    hook: 'What Happens in 85ms When You Type a URL?',
     tag: 'HLD VISUAL · 01',
-    cta: 'Full interactive diagram at ikshitij.com/hld',
+    cta: 'Interactive request diagram at ikshitij.com/hld',
     accent: 'emerald',
   },
   diagram: {
-    ariaTitle: 'Animated architecture diagram of a web request lifecycle',
+    ariaTitle: 'Animated system design diagram of what happens when you type a URL',
     ariaDescription:
-      'Pictorial system design diagram tracing a client request through DNS resolver, CDN edge, Layer-7 load balancer, application servers, Redis cache, and PostgreSQL database.',
+      'Pictorial system design diagram tracing a browser URL request through DNS resolver, CDN edge, Layer-7 load balancer, application servers, Redis cache, and PostgreSQL database.',
     zones: [
       {
         id: 'edge-zone',
@@ -76,8 +77,8 @@ export const howARequestTravelsLesson: HldLesson = {
         pos: { x: 105, y: 245 },
         reelPos: { x: 270, y: 66 },
         inspector: {
-          role: 'Resolves DNS, opens a TCP/TLS connection, sends the HTTP request, and parses the response.',
-          examples: ['Chrome', 'iOS / Android', 'curl'],
+          role: 'Parses the URL, resolves DNS, runs the TCP/TLS handshake, fetches payloads, and renders the DOM.',
+          examples: ['Chrome', 'Safari', 'iOS / Android'],
           bottleneck: 'Cold mobile connections burn 100–300ms on DNS, TCP, and TLS before the API even runs.',
           scalingTip: 'Use HTTP/3 (QUIC), keep-alive connections, and Brotli compression.',
         },
@@ -104,7 +105,7 @@ export const howARequestTravelsLesson: HldLesson = {
         pos: { x: 330, y: 345 },
         reelPos: { x: 400, y: 186 },
         inspector: {
-          role: 'Terminates TLS 10–15ms from the user, serves cached assets, and absorbs DDoS spikes.',
+          role: 'Terminates TCP and TLS 10–15ms from the user, serves cached assets, and absorbs DDoS spikes.',
           examples: ['Cloudflare', 'Fastly', 'CloudFront'],
           bottleneck: 'Cache misses travel across the WAN to your origin region, inflating tail latency.',
           scalingTip: 'Turn on origin shielding and stale-while-revalidate for public catalog pages.',
@@ -118,7 +119,7 @@ export const howARequestTravelsLesson: HldLesson = {
         pos: { x: 578, y: 155 },
         reelPos: { x: 140, y: 336 },
         inspector: {
-          role: 'Inspects HTTP paths and headers, checks pod health, and spreads traffic across app servers.',
+          role: 'Acts as a reverse proxy inspecting HTTP paths and headers, running health checks, and routing to app pods.',
           examples: ['Envoy', 'NGINX', 'AWS ALB', 'HAProxy'],
           bottleneck: 'Naive round-robin keeps sending requests to a hung server unless health checks and timeouts are tight.',
           scalingTip: 'Run multi-AZ with least-outstanding-requests routing and graceful connection draining.',
@@ -180,12 +181,12 @@ export const howARequestTravelsLesson: HldLesson = {
     {
       id: 'step-dns',
       stepNumber: 1,
-      title: '1. DNS resolves the hostname to the nearest edge IP',
+      title: '1. DNS resolution finds the nearest edge IP address',
       reelCaption: 'First, your browser asks DNS where api.shop.com lives.',
       reelDurationSec: 4.5,
       explanation:
-        'Your browser checks its local cache and OS resolver first. On a miss, it asks a recursive resolver (like 1.1.1.1). Anycast GeoDNS answers with the IP of the closest healthy Edge PoP, not a distant origin server.',
-      takeaway: 'Cached DNS takes under 1ms. A cold lookup burns 20–60ms before TCP even starts.',
+        'After parsing the URL, the browser checks its DNS cache and OS resolver. On a miss, a recursive resolver (like 1.1.1.1) queries root, TLD, and authoritative servers. Anycast GeoDNS returns the closest healthy Edge PoP IP.',
+      takeaway: 'Cached DNS takes under 1ms. A cold recursive lookup burns 20–60ms before TCP even starts.',
       nodeStates: {
         client: 'active',
         dns: 'active',
@@ -213,11 +214,11 @@ export const howARequestTravelsLesson: HldLesson = {
     {
       id: 'step-tls-cdn',
       stepNumber: 2,
-      title: '2. TCP + TLS 1.3 terminate close to the user at the CDN Edge',
-      reelCaption: 'TLS terminates at a nearby CDN Edge, saving 100ms+.',
+      title: '2. TCP three-way handshake and TLS 1.3 terminate at the CDN Edge',
+      reelCaption: 'TCP and TLS 1.3 finish at a nearby CDN Edge, saving 100ms+.',
       reelDurationSec: 4.5,
       explanation:
-        'The client connects to a CDN Edge PoP 10–15ms away instead of crossing continents to your cloud VPC. TLS 1.3 finishes encryption in 1 round trip (0-RTT for resumed sessions). Static files and edge-cached responses stop right here.',
+        'The browser completes a TCP three-way handshake (SYN, SYN-ACK, ACK) and TLS 1.3 negotiation with a CDN Edge PoP 10–15ms away instead of crossing oceans. TLS 1.3 takes 1 RTT (0-RTT on resumed sessions). Static files and cached pages finish right here.',
       takeaway: 'Edge TLS turns a 180ms cross-continent handshake into a 25ms local one.',
       nodeStates: {
         client: 'active',
@@ -236,21 +237,21 @@ export const howARequestTravelsLesson: HldLesson = {
         { id: 'p-tls-syn', edgeId: 'client-cdn', label: 'TLS 1.3 + GET', tone: 'emerald', durationSec: 1.7 },
       ],
       metrics: [
-        { label: 'Elapsed Time', value: '48 ms', delta: '+26ms TLS', trend: 'good' },
+        { label: 'Elapsed Time', value: '48 ms', delta: '+26ms TCP+TLS', trend: 'good' },
         { label: 'Edge Distance', value: '12 ms RTT', delta: 'vs 140ms Origin', trend: 'good' },
         { label: 'Static Offload', value: '82%', delta: 'Served at Edge', trend: 'good' },
-        { label: 'TLS Overhead', value: '1 RTT', delta: 'TLS 1.3', trend: 'good' },
+        { label: 'Handshake', value: '2 RTT total', delta: 'TCP + TLS 1.3', trend: 'good' },
       ],
     },
     {
       id: 'step-lb-routing',
       stepNumber: 3,
-      title: '3. Dynamic API calls travel to the L7 Load Balancer and app pool',
+      title: '3. Dynamic API calls route through the L7 Load Balancer to app pods',
       reelCaption: 'Dynamic API calls bypass edge cache into the L7 Load Balancer.',
       reelDurationSec: 4.5,
       explanation:
-        'Live inventory and user pricing cannot sit in public edge cache. The CDN forwards GET /api/v1/product/sku-42 over a pre-warmed persistent connection to your origin L7 Load Balancer, which routes it to the least-busy healthy app pod.',
-      takeaway: 'Keep-alive pools between CDN and origin avoid repeating TCP/TLS handshakes on every API call.',
+        'Live inventory and user pricing cannot sit in public edge cache. The CDN forwards GET /api/v1/product/sku-42 over a warm HTTP/2 connection pool to your origin L7 Load Balancer (reverse proxy), which sends it to the least-busy healthy app pod.',
+      takeaway: 'Keep-alive pools between CDN and origin avoid repeating TCP and TLS handshakes on every API call.',
       nodeStates: {
         client: 'healthy',
         dns: 'healthy',
@@ -279,7 +280,7 @@ export const howARequestTravelsLesson: HldLesson = {
     {
       id: 'step-cache-miss',
       stepNumber: 4,
-      title: '4. Cold cache miss falls back to PostgreSQL on SSD',
+      title: '4. Cold Redis cache miss falls back to PostgreSQL on SSD',
       reelCaption: 'First request misses Redis and queries PostgreSQL on disk.',
       reelDurationSec: 5,
       explanation:
@@ -348,12 +349,12 @@ export const howARequestTravelsLesson: HldLesson = {
     {
       id: 'step-response',
       stepNumber: 6,
-      title: '6. Compressed JSON streams back over the open HTTP/2 connection',
-      reelCaption: 'Brotli-compressed JSON returns 200 OK in under 45ms.',
+      title: '6. Brotli response returns and browser rendering paints the page',
+      reelCaption: 'Brotli-compressed response returns 200 OK and the browser paints DOM.',
       reelDurationSec: 5,
       explanation:
-        'The app serializes the payload, sets Cache-Control and ETag headers, and streams it back through the load balancer and CDN. Brotli shrinks a 48KB JSON response down to ~8KB, finishing a warm request in under 45ms.',
-      takeaway: 'Fast systems rarely come from one trick. You shave 10–30ms off every hop in the path.',
+        'The app returns HTML/JSON with Cache-Control and ETag headers through the load balancer and CDN. Brotli shrinks a 48KB payload to ~8KB over HTTP/2. The browser parses HTML into the DOM, applies CSS, and paints pixels in under 45ms network time.',
+      takeaway: 'Fast pages come from shaving 10–30ms off every hop: network, backend, payload size, and DOM paint.',
       nodeStates: {
         client: 'healthy',
         dns: 'healthy',
@@ -364,7 +365,7 @@ export const howARequestTravelsLesson: HldLesson = {
         db: 'idle',
       },
       nodeBadges: {
-        client: { text: '200 OK · 42ms', tone: 'emerald' },
+        client: { text: '200 OK · PAINT', tone: 'emerald' },
         cdn: { text: 'BROTLI 8KB', tone: 'blue' },
       },
       activeEdges: ['lb-app', 'cdn-lb', 'client-cdn'],
@@ -386,14 +387,14 @@ export const howARequestTravelsLesson: HldLesson = {
       id: 'where-latency-goes',
       heading: 'Where Latency Actually Goes',
       paragraphs: [
-        'Most engineers jump straight to SQL tuning when an API feels slow. That misses the bigger picture. Cutting a query from 12ms to 6ms barely shows up if a user on 4G spends 280ms on cold DNS, TCP, and TLS handshakes to a distant region.',
+        'Most engineers jump straight to SQL tuning when a site feels slow. That misses the bigger picture. Cutting a query from 12ms to 6ms barely shows up if a user on 4G spends 280ms on cold DNS, TCP three-way handshake, and TLS handshakes to a distant region.',
         'Break every request into three buckets: WAN handshakes (DNS + TCP + TLS), compute routing (LB + serialization + app logic), and data access (RAM cache vs disk I/O). Fix the largest bucket first.',
       ],
       bulletPoints: [
         {
           title: 'Cold connections hurt mobile users most',
           detail:
-            'Without edge TLS or HTTP/3, DNS (30ms) + TCP (1 RTT) + TLS 1.3 (1 RTT) + HTTP (1 RTT) easily consumes 250–400ms before your backend executes a single line.',
+            'Without edge TLS or HTTP/3 (QUIC), DNS (30ms) + TCP (1 RTT) + TLS 1.3 (1 RTT) + HTTP (1 RTT) easily burns 250–400ms before your backend runs line one.',
         },
         {
           title: 'Fan-out amplifies tail latency',
@@ -529,7 +530,7 @@ Vary: Accept-Encoding`,
   },
   cheatSheet: {
     whenToUse: [
-      'Start every web-scale system design by tracing DNS -> CDN -> L7 LB -> App -> Cache -> DB.',
+      'Start every web-scale system design by tracing DNS -> TCP/TLS -> CDN -> L7 LB -> App -> Cache -> DB.',
       'Terminate TLS at the CDN edge and keep persistent HTTP/2 pools to origin.',
       'Use PgBouncer and single-flight caching whenever read traffic outstrips writes.',
     ],
@@ -539,14 +540,14 @@ Vary: Accept-Encoding`,
     ],
     keyNumbers: [
       { label: 'DNS cached / cold', value: '<1 ms / 25–60 ms' },
-      { label: 'TLS 1.3 handshake', value: '1 RTT (0-RTT resumed)' },
+      { label: 'TCP + TLS 1.3', value: '2 RTT (1 RTT HTTP/3)' },
       { label: 'In-DC Redis read', value: '0.5–1.5 ms' },
       { label: 'Indexed SSD SQL read', value: '5–20 ms' },
       { label: 'Cross-continent RTT', value: '120–180 ms' },
       { label: 'Brotli JSON savings', value: '75–85% smaller' },
     ],
     commonMistakes: [
-      'Ignoring DNS, TCP, and TLS round trips when estimating mobile latency.',
+      'Skipping the TCP three-way handshake and TLS round trips when estimating mobile latency.',
       'Leaving out connection pooling between stateless pods and PostgreSQL.',
       'Forgetting what happens to the DB when Redis flushes or a hot key expires.',
     ],
@@ -558,7 +559,7 @@ Vary: Accept-Encoding`,
         'Users in Mumbai see 380ms latency hitting a US-East API, even though your backend finishes in 15ms. What single change removes the biggest chunk of cold-request latency?',
       options: [
         'Tune PostgreSQL queries from 12ms down to 4ms',
-        'Add a Mumbai CDN Edge PoP to terminate TLS locally over warm origin connections',
+        'Add a Mumbai CDN Edge PoP to terminate TCP and TLS locally over warm origin connections',
         'Scale US-East app pods from 8 to 24',
         'Base64-encode the JSON response',
       ],
@@ -583,9 +584,14 @@ Vary: Accept-Encoding`,
   ],
   faqs: [
     {
-      question: 'What is the exact order of hops in an HTTPS web request?',
+      question: 'What happens when you type a URL and press Enter?',
       answer:
-        'First DNS resolves the domain to an IP. Next the client opens TCP (or QUIC) and completes a TLS handshake. Then the HTTP request hits the CDN Edge or L7 Load Balancer, routes to a stateless app server, checks Redis or PostgreSQL, and returns a compressed response.',
+        'The browser parses the URL, resolves the domain IP via DNS, completes a TCP three-way handshake and TLS 1.3 handshake, sends an HTTPS request to the CDN or L7 load balancer, gets a compressed response from app/Redis/Postgres, and renders the DOM.',
+    },
+    {
+      question: 'How do DNS, TCP three-way handshake, and TLS 1.3 work together?',
+      answer:
+        'DNS turns the hostname into an IP address over UDP. Next, TCP establishes a reliable socket using SYN, SYN-ACK, and ACK (1 RTT). TLS 1.3 then verifies certificates and derives session keys in 1 RTT before encrypted HTTP bytes flow.',
     },
     {
       question: 'Why does a CDN speed up dynamic APIs even on a cache miss?',
@@ -602,11 +608,6 @@ Vary: Accept-Encoding`,
       answer:
         'A cold request pays full DNS, TCP, and TLS handshakes (often 100–300ms) plus a possible DB cache miss. A warm request reuses an open HTTP/2 or HTTP/3 connection and hits Redis RAM, often finishing in 20–50ms.',
     },
-    {
-      question: 'Why keep application servers stateless?',
-      answer:
-        'Storing session state in Redis or Postgres instead of local server RAM lets the load balancer send any request to any healthy pod, and lets autoscaling add or kill servers without dropping logged-in users.',
-    },
   ],
-  relatedSlugs: ['consistent-hashing', 'rate-limiter-architecture'],
+  relatedSlugs: ['consistent-hashing', 'design-a-rate-limiter'],
 };

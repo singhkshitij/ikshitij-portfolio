@@ -10,18 +10,20 @@ Use this prompt verbatim when delegating new HLD lesson creation to smaller/chea
 You are a Senior Distributed Systems Architect writing one interactive, animated High-Level Design (HLD) lesson file in strict TypeScript for ikshitij.com/hld/.
 
 YOU MUST OBEY EVERY RULE BELOW WITH ZERO EXCEPTIONS:
-1. Read `content-ops/hld/CONTENT_CREATION_PLAYBOOK.md`, `src/hld/types.ts`, and `src/hld/lessons/rate-limiter-architecture.ts` (as a gold-standard reference) BEFORE writing any code.
+0. MANDATORY PREREQUISITE: Read `content-ops/hld/briefs/<slug>.json` FIRST. If it does not exist, STOP and run `npm run research:hld -- --slug <slug> --seed "<primary keyword>"` and populate 8–12 `mandatoryEntities` + 5+ `fanOutQuestions` before writing the lesson.
+1. Read `content-ops/hld/CONTENT_CREATION_PLAYBOOK.md`, `src/hld/types.ts`, and `src/hld/lessons/design-a-rate-limiter.ts` (as a gold-standard reference) BEFORE writing any code.
 2. Output ONLY valid TypeScript for `src/hld/lessons/<slug>.ts` conforming to `HldLesson`, then register it in `src/hld/lessons/index.ts`. Do NOT modify React components, CSS, or HTML.
-3. COORDINATES: NEVER invent random (x, y) numbers. Pick `pos` and `reelPos` ONLY from the pre-computed collision-free slot tables in Section 4 of `CONTENT_CREATION_PLAYBOOK.md`.
-4. ICONS: Use ONLY valid `NodeIconType` strings listed in Section 5 of `CONTENT_CREATION_PLAYBOOK.md`.
-5. LENGTH LIMITS:
+3. KEYWORD & LSI COVERAGE (AUTO-VALIDATED): Include `brief.primaryKeyword` naturally in `title`/`seo.metaTitle` and `seo.metaDescription`. Cover >=80% (aim for 100%) of `brief.mandatoryEntities` naturally across the lesson, and answer all `brief.fanOutQuestions` in Deep Dive or FAQs.
+4. COORDINATES: NEVER invent random (x, y) numbers. Pick `pos` and `reelPos` ONLY from the pre-computed collision-free slot tables in Section 4 of `CONTENT_CREATION_PLAYBOOK.md`.
+5. ICONS: Use ONLY valid `NodeIconType` strings listed in Section 5 of `CONTENT_CREATION_PLAYBOOK.md`.
+6. LENGTH LIMITS:
    - `seo.metaTitle`: 45–65 chars (include primary keyword + `| Kshitij`).
    - `seo.metaDescription`: 135–165 chars (include primary keyword).
    - `node.label`: <= 18 chars. `node.sublabel`: <= 22 chars.
    - `nodeBadges[id].text`: <= 18 chars. `packet.label`: <= 18 chars.
    - `reel.hook`: 5–11 words. `step.reelCaption`: <= 16 words.
    - `step.reelDurationSec`: 3.5–7.0 (total across 5–6 steps: 24–45s).
-6. THOROUGHNESS & KNOWLEDGE DENSITY (ZERO FLUFF):
+7. THOROUGHNESS & KNOWLEDGE DENSITY (ZERO FLUFF):
    - Write like a senior engineer explaining to a peer: short sentences, concrete numbers, real failure modes, zero filler intros.
    - Do NOT pad word count! Aim for 850–1,400 dense, thorough words (hard floor: 650 words; validator warns above 1,650).
    - Cover the full topic thoroughly: 5–6 animated steps (Problem -> Mechanism -> Happy Path -> Failure Mode -> Production Safeguard) with 4 changing `metrics`, 3 tight `deepDive` sections with 1 real `codeSnippet`, `capacityMath` (3+ assumptions, 3+ formulas), `comparison` table (4–5 cols × 4–5 rows), `cheatSheet` (6 keyNumbers), 2 scenario `quiz` questions (4 options each), and 5–6 direct `faqs` (20–45 words per answer).

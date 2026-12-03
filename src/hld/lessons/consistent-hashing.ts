@@ -6,20 +6,21 @@ export const consistentHashingLesson: HldLesson = {
   moduleId: 'scaling',
   title: 'Consistent Hashing Explained Visually',
   subtitle:
-    'Why hash(key) % N collapses when a cache node dies, and how hash rings with virtual nodes bound key movement to 1/N.',
+    'Why modulo hashing collapses when a cache node dies, and how hash rings with virtual nodes bound rebalancing to 1/N.',
   difficulty: 'Intermediate',
   summary:
-    'See how consistent hashing fixes modulo cache wipeouts. Trace clockwise ring lookups, watch what moves when a Redis shard crashes, and learn how virtual nodes balance load across heterogeneous servers.',
+    'See how consistent hashing fixes modulo cache wipeouts. Trace clockwise hash ring lookups, watch rebalancing when a Redis shard crashes, and compare virtual nodes, Rendezvous Hashing, and Redis hash slots.',
   seo: {
     metaTitle: 'Consistent Hashing Explained Visually: HLD Lesson | Kshitij',
     metaDescription:
-      'Animated visual guide to Consistent Hashing, Hash Rings, and Virtual Nodes. See why hash(key) % N fails and how Redis, DynamoDB, and Cassandra scale.',
-    primaryKeyword: 'consistent hashing explained',
+      'Animated visual guide to Consistent Hashing, Hash Rings, Virtual Nodes, and Rendezvous Hashing. See why modulo hashing fails and how Redis and DynamoDB scale.',
+    primaryKeyword: 'consistent hashing',
     secondaryKeywords: [
+      'consistent hashing system design',
       'consistent hashing virtual nodes',
       'hash ring system design',
-      'modulo hashing cache invalidation',
-      'distributed caching consistent hashing',
+      'consistent hashing vs rendezvous hashing',
+      'consistent hashing hot key celebrity problem',
     ],
     publishedAt: '2026-12-03',
     updatedAt: '2026-12-03',
@@ -92,7 +93,7 @@ export const consistentHashingLesson: HldLesson = {
         inspector: {
           role: 'Stateless backend services reading sessions, SKUs, or feature flags by key.',
           examples: ['Catalog Service', 'Session Service', 'Pricing API'],
-          bottleneck: 'One viral key can still saturate a single shard regardless of hash balance.',
+          bottleneck: 'One viral key (celebrity problem) still saturates a single shard regardless of hash balance.',
           scalingTip: 'Combine consistent hashing with a tiny L1 in-process LRU cache for hot keys.',
         },
       },
@@ -135,7 +136,7 @@ export const consistentHashingLesson: HldLesson = {
           role: 'Queried whenever a key moves to a cold cache shard and misses.',
           examples: ['PostgreSQL', 'MySQL', 'DynamoDB'],
           bottleneck: 'A 75% modulo remap floods the DB with misses all at once and knocks it offline.',
-          scalingTip: 'Consistent hashing caps remapping to K/N keys so DB load stays manageable.',
+          scalingTip: 'Consistent hashing caps rebalancing to K/N keys so DB load stays manageable.',
         },
       },
     ],
@@ -154,8 +155,8 @@ export const consistentHashingLesson: HldLesson = {
       reelCaption: 'With hash(key) % 4, losing 1 server remaps ~75% of all keys.',
       reelDurationSec: 5,
       explanation:
-        'Say you split 10M keys across 4 cache nodes with hash(key) % 4. Server S1 dies, so N drops from 4 to 3. Almost every key now hashes to a different remainder (~75% move). Millions of lookups miss at once and crush your Primary DB.',
-      takeaway: 'Modulo ties every key’s location directly to N. Change N by one and the whole map scrambles.',
+        'Say you split 10M keys across 4 cache nodes with modulo hashing: hash(key) % 4. Server S1 dies, so N drops from 4 to 3. Almost every key now computes a different remainder (~75% move). Millions of lookups miss at once and crush your Primary DB.',
+      takeaway: 'Modulo hashing ties every key’s location directly to N. Change N by one and the whole map scrambles.',
       nodeStates: {
         clients: 'active',
         router: 'warning',
@@ -201,11 +202,11 @@ export const consistentHashingLesson: HldLesson = {
     {
       id: 'ch-hash-ring',
       stepNumber: 2,
-      title: '2. Place both servers and keys on the same circular hash space',
+      title: '2. Place both servers and keys on a circular hash ring',
       reelCaption: 'Consistent hashing places servers and keys on a 0 to 2³² circle.',
       reelDurationSec: 5,
       explanation:
-        'Consistent hashing bends the 32-bit hash space (0 to 2³² - 1) into a circle. You hash each server’s ID onto the ring (S0 at 30°, S1 at 120°, S2 at 210°, S3 at 300°), then hash every data key onto the same circle with the same hash function.',
+        'Consistent hashing bends the 32-bit hash space (0 to 2³² - 1) into a circular hash ring. You hash each server’s ID onto the ring (S0 at 30°, S1 at 120°, S2 at 210°, S3 at 300°), then hash every data key onto the same circle with the same hash function.',
       takeaway: 'Because server positions do not depend on N, adding or removing one node does not move unrelated servers.',
       nodeStates: {
         clients: 'active',
@@ -252,7 +253,7 @@ export const consistentHashingLesson: HldLesson = {
       reelDurationSec: 4.5,
       explanation:
         'Key K1 hashes to 75°. Walking clockwise hits S1 at 120°, so S1 owns K1. Key K2 at 255° walks clockwise to S3 at 300°. In code, servers sit in a sorted array so finding the first point >= hash(key) is a fast O(log N) binary search.',
-      takeaway: 'Every key belongs to the first server encountered clockwise around the ring.',
+      takeaway: 'Every key belongs to the first server encountered clockwise around the hash ring.',
       nodeStates: {
         clients: 'healthy',
         router: 'active',
@@ -298,11 +299,11 @@ export const consistentHashingLesson: HldLesson = {
     {
       id: 'ch-node-failure',
       stepNumber: 4,
-      title: '4. Server S1 crashes, and only 1/N (25%) of keys move',
+      title: '4. Server S1 crashes, and rebalancing moves only 1/N (25%) of keys',
       reelCaption: 'When S1 dies, only S1’s keys shift to S2. 75% stay cached.',
       reelDurationSec: 5,
       explanation:
-        'When S1 at 120° goes down, K1 (at 75°) walks past the dead spot and lands on S2 at 210°. Keys on S0, S2, and S3 never move. Only K/N (25%) of keys remap instead of 75%, keeping the Primary DB stable.',
+        'When S1 at 120° goes down, K1 (at 75°) walks past the dead spot and lands on S2 at 210°. Keys on S0, S2, and S3 never move. Rebalancing affects only K/N (25%) of keys instead of 75%, keeping the Primary DB stable.',
       takeaway: 'Adding or losing a node moves roughly K/N keys on average, the theoretical minimum.',
       nodeStates: {
         clients: 'healthy',
@@ -353,7 +354,7 @@ export const consistentHashingLesson: HldLesson = {
       reelCaption: 'Virtual nodes place 100+ points per server for even load.',
       reelDurationSec: 5.5,
       explanation:
-        'A raw ring has two bugs: 4 random points create lopsided arcs, and when S1 dies, 100% of its load hits one neighbor (S2). Virtual nodes fix both. Each physical box gets 100–200 hashed points around the ring (A#1, A#2...), keeping variance under 5% and spreading failure load across all survivors.',
+        'A raw ring has two bugs: 4 random points create lopsided arcs, and when S1 dies, 100% of its load hits one neighbor (S2). Virtual nodes fix both. Each physical box gets 100–200 hashed points around the ring (A#1, A#2...), keeping standard deviation under 5% and spreading failure load across all survivors.',
       takeaway: 'Virtual nodes also handle mixed hardware: give a 64GB box 200 vNodes and a 32GB box 100.',
       nodeStates: {
         clients: 'healthy',
@@ -403,7 +404,7 @@ export const consistentHashingLesson: HldLesson = {
       id: 'how-it-works-in-code',
       heading: 'How a Consistent Hash Ring Looks in Real Code',
       paragraphs: [
-        'Under the hood, a consistent hash ring is tiny: one sorted slice of uint32 hashes plus a map from each hash point back to a physical server name. Registering a server means hashing "redis-01#0" through "redis-01#149" with a fast, uniform hash like MurmurHash3, xxHash, or CRC32.',
+        'Under the hood, a consistent hash ring is tiny: one sorted slice of uint32 hashes plus a map from each hash point back to a physical server name. Registering a server means hashing "redis-01#0" through "redis-01#149" with a fast, non-cryptographic hash like MurmurHash3, xxHash, or CRC32 (avoid slow SHA-1 or SHA-256).',
         'At request time, compute the key hash and binary-search the sorted slice. If the key hash is larger than the last entry, wrap around to index 0. The whole lookup runs in ~50 nanoseconds inside CPU cache.',
       ],
       codeSnippet: {
@@ -423,13 +424,13 @@ export const consistentHashingLesson: HldLesson = {
     },
     {
       id: 'real-world-variations',
-      heading: 'How Production Systems Adapt the Ring',
+      heading: 'How Production Systems Adapt Consistent Hashing',
       paragraphs: [
-        'Most real infrastructure uses consistent hashing with a few practical tweaks:',
+        'Most real infrastructure uses consistent hashing or a close cousin with practical tweaks:',
       ],
       bulletPoints: [
         {
-          title: 'DynamoDB & Cassandra (Clockwise Replication)',
+          title: 'DynamoDB & Apache Cassandra (Clockwise Replication)',
           detail:
             'Each key is stored on the first R distinct physical servers clockwise, skipping repeated virtual nodes on the same machine or availability zone.',
         },
@@ -439,17 +440,22 @@ export const consistentHashingLesson: HldLesson = {
             'Redis maps keys via CRC16(key) % 16384 into fixed slots and assigns slot ranges to shards. Scaling migrates specific slots without rehashing untouched keys.',
         },
         {
-          title: 'Envoy & NGINX (Ring Hash / Maglev)',
+          title: 'Envoy & NGINX (Sticky Sessions via Ring Hash / Maglev)',
           detail:
-            'Edge proxies use consistent hashing to keep a user pinned to the same stateful pod (WebSockets or local L1 cache) with minimal churn during deploys.',
+            'Edge proxies use consistent hashing for sticky sessions to stateful backends (WebSocket gateways or servers with warm local caches) with minimal churn during deploys.',
+        },
+        {
+          title: 'Rendezvous Hashing (Highest Random Weight)',
+          detail:
+            'Scores every node using hash(key, node_id) and picks the highest score. Needs zero ring memory and handles weights cleanly, at O(N) lookup cost per request.',
         },
       ],
     },
     {
       id: 'hot-key-limit',
-      heading: 'What Consistent Hashing Cannot Fix: Hot Keys',
+      heading: 'What Consistent Hashing Cannot Fix: The Celebrity / Hot-Key Problem',
       paragraphs: [
-        'Virtual nodes balance the number of keys per shard, not requests per key. If one flash-sale SKU gets 50,000 RPS, all 50,000 calls hash to the exact same point on the ring and melt one node.',
+        'Virtual nodes balance the number of keys per shard, not requests per key. In the classic celebrity problem (or a flash-sale SKU getting 50,000 RPS), every request for that hot key hashes to the exact same point on the ring and melts one shard.',
         'Handle hot keys separately: put a 2–5 second in-process L1 LRU cache on your app servers, or salt hot read keys (sku#0..sku#9) across multiple shards.',
       ],
     },
@@ -490,9 +496,9 @@ export const consistentHashingLesson: HldLesson = {
       '100–200 virtual nodes per server is the practical sweet spot: tight balance, <50KB table size, and sub-microsecond lookups.',
   },
   comparison: {
-    heading: 'Modulo vs. Consistent Ring vs. Hash Slots vs. Jump Hash',
+    heading: 'Modulo vs. Hash Ring vs. Rendezvous Hashing vs. Jump Hash',
     summary:
-      'Pick the partitioning scheme based on whether nodes join/leave arbitrarily or scale sequentially.',
+      'Pick the partitioning scheme based on cluster size, arbitrary node removal needs, and router memory.',
     columns: [
       'Strategy',
       'Keys Moved on Resize',
@@ -516,6 +522,13 @@ export const consistentHashingLesson: HldLesson = {
         'Memcached, Cassandra, Envoy routing',
       ],
       [
+        'Rendezvous Hashing (HRW)',
+        '~K / N (exact)',
+        'O(N)',
+        'Zero',
+        'Small-to-medium clusters (<100 nodes) needing zero ring state',
+      ],
+      [
         'Hash Slots (Redis)',
         'Only migrated slots',
         'O(1) table lookup',
@@ -535,11 +548,11 @@ export const consistentHashingLesson: HldLesson = {
     whenToUse: [
       'Distributed caches (Redis/Memcached) where scaling must not trigger DB miss storms.',
       'Partitioned NoSQL stores (Cassandra, DynamoDB) with clockwise replication.',
-      'Sticky L7 routing for WebSocket gateways or servers with warm local caches.',
+      'Sticky sessions in Envoy/NGINX for WebSocket gateways or servers with warm local caches.',
     ],
     whenToAvoid: [
       'Plain stateless HTTP pods where least-connections balancing is simpler and spreads load better.',
-      'Trying to fix a single viral hot key (use L1 local cache or key salting instead).',
+      'Trying to fix a single viral hot key or celebrity account (use L1 local cache or key salting instead).',
     ],
     keyNumbers: [
       { label: 'vNodes / server', value: '100 – 200' },
@@ -551,7 +564,7 @@ export const consistentHashingLesson: HldLesson = {
     ],
     commonMistakes: [
       'Stopping at the basic ring and forgetting Virtual Nodes (uneven arcs + neighbor overload).',
-      'Saying consistent hashing prevents hot-key traffic spikes.',
+      'Saying consistent hashing solves the celebrity hot-key problem.',
       'Using slow cryptographic hashes like SHA-256 instead of xxHash, MurmurHash3, or CRC32.',
     ],
   },
@@ -587,19 +600,19 @@ export const consistentHashingLesson: HldLesson = {
   ],
   faqs: [
     {
-      question: 'Why is consistent hashing better than hash(key) % N?',
+      question: 'Why is consistent hashing better than modulo hashing (hash % N)?',
       answer:
-        'With modulo hashing, losing or adding one server changes N and remaps up to (N-1)/N of all keys, flooding your database with cache misses. Consistent hashing limits movement to roughly K/N keys.',
+        'With modulo hashing, losing or adding one server changes N and remaps up to (N-1)/N of all keys, flooding your database with cache misses. Consistent hashing limits rebalancing to roughly K/N keys.',
     },
     {
       question: 'What do virtual nodes do and how many should I pick?',
       answer:
-        'Virtual nodes place each physical server at multiple points around the ring (like S1#0 to S1#149). This keeps key distribution even and spreads failover traffic across every survivor. 100 to 200 per server works well in production.',
+        'Virtual nodes place each physical server at multiple points around the hash ring (like S1#0 to S1#149). This keeps key distribution even and spreads failover traffic across every survivor. 100 to 200 per server works well in production.',
     },
     {
-      question: 'How do you weight servers with different RAM sizes?',
+      question: 'How does consistent hashing compare to Rendezvous Hashing?',
       answer:
-        'Assign virtual nodes in proportion to capacity. Give a 64 GB node 200 virtual nodes and a 32 GB node 100 virtual nodes so the bigger machine naturally owns twice as much of the ring.',
+        'Consistent hashing needs an O(N × V) ring table in memory and does O(log(N × V)) lookups. Rendezvous Hashing (Highest Random Weight) needs zero ring memory and computes hash(key, node) across all N nodes in O(N) time, making it great for smaller clusters.',
     },
     {
       question: 'Does Redis Cluster use consistent hashing?',
@@ -607,10 +620,10 @@ export const consistentHashingLesson: HldLesson = {
         'Redis Cluster uses 16,384 fixed hash slots via CRC16(key) % 16384 and assigns slot ranges to master shards. Scaling migrates individual slots online without recalculating keys on untouched shards.',
     },
     {
-      question: 'Does consistent hashing stop hot partitions from viral keys?',
+      question: 'Does consistent hashing solve the celebrity or hot-key problem?',
       answer:
         'No. Every request for the same viral key hashes to the same shard regardless of virtual nodes. Handle hot keys with short-TTL local L1 caches on app servers or salted read copies.',
     },
   ],
-  relatedSlugs: ['how-a-request-travels', 'rate-limiter-architecture'],
+  relatedSlugs: ['what-happens-when-you-type-a-url', 'design-a-rate-limiter'],
 };

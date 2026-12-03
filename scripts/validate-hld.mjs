@@ -322,8 +322,115 @@ async function main() {
       );
     }
 
+    // 7. Mandatory Keyword & LSI Entity Research Brief Prerequisite (Step 0)
+    const briefPath = path.join(rootDir, 'content-ops', 'hld', 'briefs', `${lesson.slug}.json`);
+    let entitySummary = 'NO BRIEF';
+    try {
+      const briefRaw = await fs.readFile(briefPath, 'utf-8');
+      const brief = JSON.parse(briefRaw);
+
+      if (!brief.primaryKeyword) {
+        errors.push(`${prefix} keyword brief is missing primaryKeyword.`);
+      } else {
+        const pk = brief.primaryKeyword.toLowerCase();
+        const titleHaystack = `${lesson.title} ${lesson.seo.metaTitle}`.toLowerCase();
+        if (!titleHaystack.includes(pk)) {
+          errors.push(
+            `${prefix} title/metaTitle must include brief primaryKeyword "${brief.primaryKeyword}".`
+          );
+        }
+        if (!lesson.seo.metaDescription.toLowerCase().includes(pk)) {
+          errors.push(
+            `${prefix} seo.metaDescription must include brief primaryKeyword "${brief.primaryKeyword}".`
+          );
+        }
+      }
+
+      const entities = Array.isArray(brief.mandatoryEntities) ? brief.mandatoryEntities : [];
+      if (entities.length < 8) {
+        errors.push(`${prefix} keyword brief must list at least 8 mandatoryEntities (found ${entities.length}).`);
+      }
+      if (!Array.isArray(brief.fanOutQuestions) || brief.fanOutQuestions.length < 4) {
+        errors.push(`${prefix} keyword brief must list at least 4 fanOutQuestions.`);
+      }
+
+      const fullSearchable = [
+        lesson.title,
+        lesson.subtitle,
+        lesson.summary,
+        lesson.seo.metaTitle,
+        lesson.seo.metaDescription,
+        ...lesson.seo.secondaryKeywords,
+        ...lesson.diagram.nodes.flatMap((n) => [
+          n.label,
+          n.sublabel ?? '',
+          n.inspector.role,
+          ...n.inspector.examples,
+          n.inspector.bottleneck,
+          n.inspector.scalingTip,
+        ]),
+        ...lesson.steps.flatMap((s) => [s.title, s.explanation, s.takeaway]),
+        ...lesson.deepDive.flatMap((d) => [
+          d.heading,
+          ...d.paragraphs,
+          ...(d.bulletPoints ?? []).flatMap((b) => [b.title, b.detail]),
+          d.codeSnippet?.title ?? '',
+          d.codeSnippet?.code ?? '',
+        ]),
+        lesson.capacityMath.heading,
+        lesson.capacityMath.scenario,
+        ...lesson.capacityMath.assumptions,
+        lesson.capacityMath.conclusion,
+        lesson.comparison.heading,
+        lesson.comparison.summary,
+        ...lesson.comparison.rows.flat(),
+        ...lesson.cheatSheet.whenToUse,
+        ...lesson.cheatSheet.whenToAvoid,
+        ...lesson.cheatSheet.commonMistakes,
+        ...lesson.quiz.flatMap((q) => [q.prompt, ...q.options, q.explanation]),
+        ...lesson.faqs.flatMap((f) => [f.question, f.answer]),
+      ]
+        .join(' ')
+        .toLowerCase();
+
+      const missingEntities = [];
+      let matchedCount = 0;
+
+      for (const item of entities) {
+        const term = typeof item === 'string' ? item : item.term;
+        const aliases = typeof item === 'string' ? [] : item.aliases ?? [];
+        if (String(term).startsWith('TODO:')) {
+          errors.push(`${prefix} keyword brief still contains unedited TODO entity: "${term}".`);
+          continue;
+        }
+        const candidates = [term, ...aliases].map((s) => String(s).toLowerCase());
+        const found = candidates.some((c) => c && fullSearchable.includes(c));
+        if (found) {
+          matchedCount++;
+        } else {
+          missingEntities.push(term);
+        }
+      }
+
+      const ratio = entities.length ? matchedCount / entities.length : 0;
+      entitySummary = `${matchedCount}/${entities.length} LSI entities`;
+      if (ratio < 0.8) {
+        errors.push(
+          `${prefix} LSI entity coverage is ${matchedCount}/${entities.length} (${Math.round(ratio * 100)}%, min 80%). Missing: ${missingEntities.join(', ')}`
+        );
+      } else if (missingEntities.length > 0) {
+        warnings.push(
+          `${prefix} optional LSI entities not yet mentioned: ${missingEntities.join(', ')}`
+        );
+      }
+    } catch {
+      errors.push(
+        `${prefix} MISSING REQUIRED KEYWORD BRIEF at content-ops/hld/briefs/${lesson.slug}.json. Run: npm run research:hld -- --slug ${lesson.slug} --seed "<primary keyword>"`
+      );
+    }
+
     console.log(
-      `✓ Checked ${lesson.slug}: ${totalWords} words | ${lesson.steps.length} steps | ~${Math.round(totalReelSec)}s Reel | ${lesson.diagram.nodes.length} nodes`
+      `✓ Checked ${lesson.slug}: ${totalWords} words | ${lesson.steps.length} steps | ${entitySummary} | ${lesson.diagram.nodes.length} nodes`
     );
   }
 

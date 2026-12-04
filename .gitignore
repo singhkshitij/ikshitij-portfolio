@@ -4,3 +4,6 @@ dist-ssr
 .wrangler
 .DS_Store
 *.local
+.tmp-hld-validate
+.tmp-hld-infographics
+

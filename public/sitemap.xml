@@ -21,6 +21,50 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://ikshitij.com/hld/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://ikshitij.com/assets/hld/what-happens-when-you-type-a-url-infographic.webp</image:loc>
+      <image:title>Visual High-Level Design (HLD) Animated Lessons</image:title>
+      <image:caption>Interactive High-Level Design lessons and architecture flow diagrams by Kshitij Singh</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ikshitij.com/hld/what-happens-when-you-type-a-url</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://ikshitij.com/assets/hld/what-happens-when-you-type-a-url-infographic.webp</image:loc>
+      <image:title>What Happens When You Type a URL in Your Browser? — Architecture Flow Infographic</image:title>
+      <image:caption>End-to-end web request flow from browser URL to Redis cache hit or PostgreSQL read, with typical latency at each hop.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ikshitij.com/hld/consistent-hashing</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://ikshitij.com/assets/hld/consistent-hashing-infographic.webp</image:loc>
+      <image:title>Consistent Hashing Explained Visually — Architecture Flow Infographic</image:title>
+      <image:caption>Modulo hashing vs. Consistent Hash Ring with virtual nodes when server S1 goes offline.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ikshitij.com/hld/design-a-rate-limiter</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://ikshitij.com/assets/hld/design-a-rate-limiter-infographic.webp</image:loc>
+      <image:title>Design a Distributed Rate Limiter (100K+ RPM) — Architecture Flow Infographic</image:title>
+      <image:caption>Distributed API Gateway rate limiter using atomic Redis Token Bucket Lua scripts to block 40K RPS bot floods with HTTP 429.</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://ikshitij.com/assets/kshitij_resume.pdf</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>

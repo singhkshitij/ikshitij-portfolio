@@ -1,0 +1,131 @@
+{
+  "slug": "l4-vs-l7-load-balancing",
+  "targetUrl": "https://ikshitij.com/hld/l4-vs-l7-load-balancing",
+  "searchIntent": "tradeoff-comparison",
+  "primaryKeyword": "l4 vs l7 load balancer",
+  "secondaryKeywords": [
+    "layer 4 vs layer 7 load balancer system design",
+    "load balancing algorithms least connections round robin",
+    "load balancer vs reverse proxy",
+    "tls termination load balancer",
+    "how to scale a load balancer active-active"
+  ],
+  "youtubeTitle": "L4 vs L7 Load Balancer Explained Visually (System Design)",
+  "youtubeKeywords": [
+    "l4 vs l7 load balancer explained",
+    "layer 4 vs layer 7 load balancer",
+    "load balancing algorithms system design",
+    "round robin vs least connections",
+    "envoy nginx haproxy load balancer"
+  ],
+  "videoHookIdeas": [
+    "L4 vs L7 Load Balancers Explained in 40 Seconds",
+    "Why You Put an L4 Load Balancer in Front of L7"
+  ],
+  "mandatoryEntities": [
+    {
+      "term": "Layer 4",
+      "aliases": [
+        "l4",
+        "tcp/udp",
+        "transport layer"
+      ]
+    },
+    {
+      "term": "Layer 7",
+      "aliases": [
+        "l7",
+        "http path",
+        "application layer"
+      ]
+    },
+    {
+      "term": "NAT",
+      "aliases": [
+        "direct server return",
+        "dsr",
+        "packet forwarding"
+      ]
+    },
+    {
+      "term": "TLS termination",
+      "aliases": [
+        "ssl offloading",
+        "tls"
+      ]
+    },
+    {
+      "term": "Round Robin",
+      "aliases": [
+        "weighted round robin"
+      ]
+    },
+    {
+      "term": "Least Connections",
+      "aliases": [
+        "least outstanding requests",
+        "least response time"
+      ]
+    },
+    {
+      "term": "health checks",
+      "aliases": [
+        "active health check",
+        "passive health check",
+        "/healthz"
+      ]
+    },
+    {
+      "term": "sticky sessions",
+      "aliases": [
+        "session affinity",
+        "ip hash"
+      ]
+    },
+    {
+      "term": "Anycast",
+      "aliases": [
+        "bgp",
+        "ecmp",
+        "active-active"
+      ]
+    },
+    {
+      "term": "Envoy",
+      "aliases": [
+        "nginx",
+        "haproxy",
+        "aws nlb",
+        "aws alb"
+      ]
+    }
+  ],
+  "fanOutQuestions": [
+    "What is the exact difference between a Layer 4 and Layer 7 load balancer?",
+    "When should you pick Round Robin vs Least Connections vs Consistent Hashing?",
+    "How do load balancers detect and drain unhealthy backend servers?",
+    "How do you prevent a load balancer from becoming a single point of failure?",
+    "How is a load balancer different from a reverse proxy?"
+  ],
+  "googleSuggestions": [
+    "l4 vs l7 load balancer",
+    "l4 vs l7 load balancer for websockets",
+    "l4 vs l7 load balancer example",
+    "l4 vs l7 load balancer aws",
+    "l4 or l7 load balancer",
+    "azure l4 vs l7 load balancer",
+    "l3 vs l4 vs l7 load balancer",
+    "when to use l4 vs l7 load balancer"
+  ],
+  "youtubeSuggestions": [
+    "l4 vs l7 load balancer",
+    "load balancer l4 vs l7",
+    "l4 load balancer",
+    "load balancer system design",
+    "layer 4 vs layer 7 load balancer",
+    "l4 l7 로드밸런서"
+  ],
+  "monthlyVolumes": {},
+  "volumeSource": "autocomplete-demand-signal",
+  "researchedAt": "2026-12-03"
+}

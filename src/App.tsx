@@ -12,9 +12,26 @@ import { Publications } from './components/Publications';
 import { ContactFooter } from './components/ContactFooter';
 import { ShareWidget } from './components/ShareWidget';
 import { ResumePage } from './components/ResumePage';
+import { HldHubPage } from './hld/components/HldHubPage';
+import { HldLessonPage } from './hld/components/HldLessonPage';
+import { getLessonBySlug } from './hld/lessons';
+
+function normalizePath(pathname: string): string {
+  const clean = pathname.split('?')[0].split('#')[0].replace(/\/+$/, '');
+  return clean || '/';
+}
 
 function isResumePath(pathname: string): boolean {
-  return pathname.replace(/\/+$/, '') === '/resume';
+  return normalizePath(pathname) === '/resume';
+}
+
+function parseHldPath(pathname: string): { isHld: boolean; slug?: string } {
+  const clean = normalizePath(pathname);
+  if (clean === '/hld') return { isHld: true };
+  if (clean.startsWith('/hld/')) {
+    return { isHld: true, slug: clean.slice('/hld/'.length) };
+  }
+  return { isHld: false };
 }
 
 interface AppProps {
@@ -33,6 +50,7 @@ export default function App({ initialPath }: AppProps = {}) {
   }, []);
 
   const navigate = (to: string) => {
+    if (typeof window === 'undefined') return;
     if (window.location.pathname === to) return;
     window.history.pushState({}, '', to);
     setRoute(to);
@@ -40,6 +58,17 @@ export default function App({ initialPath }: AppProps = {}) {
 
   if (isResumePath(route)) {
     return <ResumePage onNavigateHome={() => navigate('/')} />;
+  }
+
+  const hldRoute = parseHldPath(route);
+  if (hldRoute.isHld) {
+    if (hldRoute.slug) {
+      const lesson = getLessonBySlug(hldRoute.slug);
+      if (lesson) {
+        return <HldLessonPage lesson={lesson} onNavigate={navigate} />;
+      }
+    }
+    return <HldHubPage onNavigate={navigate} />;
   }
 
   return (

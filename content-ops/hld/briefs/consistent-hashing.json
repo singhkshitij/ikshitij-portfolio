@@ -1,0 +1,155 @@
+{
+  "slug": "consistent-hashing",
+  "targetUrl": "https://ikshitij.com/hld/consistent-hashing",
+  "searchIntent": "visual-concept",
+  "primaryKeyword": "consistent hashing",
+  "secondaryKeywords": [
+    "consistent hashing system design",
+    "consistent hashing explained",
+    "consistent hashing virtual nodes",
+    "hash ring system design",
+    "consistent hashing vs modulo hashing",
+    "consistent hashing vs rendezvous hashing"
+  ],
+  "youtubeTitle": "Consistent Hashing Explained Visually (Hash Ring & Virtual Nodes)",
+  "youtubeKeywords": [
+    "consistent hashing system design interview",
+    "consistent hashing animation",
+    "virtual nodes consistent hashing",
+    "hash ring explained",
+    "consistent hashing hotspot celebrity problem"
+  ],
+  "videoHookIdeas": [
+    "Why One Dead Redis Node Crashes Your Entire DB",
+    "Consistent Hashing & Virtual Nodes in 35 Seconds"
+  ],
+  "mandatoryEntities": [
+    {
+      "term": "hash ring",
+      "aliases": [
+        "circular hash space",
+        "ring topology"
+      ]
+    },
+    {
+      "term": "modulo hashing",
+      "aliases": [
+        "hash(key) % n",
+        "hash % n"
+      ]
+    },
+    {
+      "term": "virtual nodes",
+      "aliases": [
+        "vnodes",
+        "virtual replicas"
+      ]
+    },
+    {
+      "term": "rebalancing",
+      "aliases": [
+        "remapped",
+        "key movement",
+        "k/n"
+      ]
+    },
+    {
+      "term": "rendezvous hashing",
+      "aliases": [
+        "highest random weight",
+        "hrw"
+      ]
+    },
+    {
+      "term": "jump consistent hash",
+      "aliases": [
+        "jump hash"
+      ]
+    },
+    {
+      "term": "hot keys",
+      "aliases": [
+        "celebrity problem",
+        "hotspot",
+        "hot partitions"
+      ]
+    },
+    {
+      "term": "MurmurHash",
+      "aliases": [
+        "xxhash",
+        "crc32",
+        "sha-1"
+      ]
+    },
+    {
+      "term": "DynamoDB",
+      "aliases": [
+        "cassandra",
+        "redis cluster",
+        "hash slots"
+      ]
+    },
+    {
+      "term": "sticky sessions",
+      "aliases": [
+        "envoy",
+        "stateful"
+      ]
+    }
+  ],
+  "fanOutQuestions": [
+    "Why does modulo hashing fail when a cache server is added or removed?",
+    "How does consistent hashing locate the server for a key on the hash ring?",
+    "What are virtual nodes and how many should you use per server?",
+    "How does consistent hashing compare to Rendezvous Hashing and Redis Hash Slots?",
+    "Does consistent hashing solve the hot key or celebrity problem?"
+  ],
+  "googleSuggestions": [
+    "consistent hashing",
+    "consistent hashing algorithm",
+    "consistent hashing ring",
+    "consistent hashing virtual nodes",
+    "consistent hashing system design",
+    "consistent hashing vs sharding",
+    "consistent hashing hello interview",
+    "consistent hashing implementation",
+    "consistent hashing for sharding",
+    "consistent hashing explained",
+    "consistent hashing system design medium",
+    "system design interview consistent hashing",
+    "what is consistent hashing",
+    "consistent hashing example",
+    "consistent hashing interview questions",
+    "consistent hashing vs hashing",
+    "consistent hashing vs normal hashing",
+    "consistent hashing vs round robin",
+    "consistent hashing vs modulo",
+    "consistent hashing vs load balancer",
+    "consistent hashing and random trees",
+    "consistent hashing and virtual nodes",
+    "consistent hashing and sharding",
+    "consistent hashing and random trees pdf",
+    "consistent hashing meaning"
+  ],
+  "youtubeSuggestions": [
+    "consistent hashing",
+    "consistent hashing system design",
+    "consistent hashing explained",
+    "consistent hashing hello interview",
+    "consistent hashing virtual nodes",
+    "consistent hashing bytebytego",
+    "consistent hashing implementation",
+    "consistent hashing gaurav sen",
+    "consistent hashing in hindi",
+    "consistent hashing load balancing",
+    "consistent hashing system design interview",
+    "consistent hashing system design hindi",
+    "consistent hashing system design tamil",
+    "consistent hashing algorithm",
+    "consistent hashing code"
+  ],
+  "monthlyVolumes": {},
+  "volumeSource": "autocomplete-demand-signal",
+  "researchedAt": "2026-12-03"
+}

@@ -1,0 +1,150 @@
+{
+  "slug": "kafka-architecture-partitions",
+  "targetUrl": "https://ikshitij.com/hld/kafka-architecture-partitions",
+  "searchIntent": "visual-concept",
+  "primaryKeyword": "apache kafka architecture",
+  "secondaryKeywords": [
+    "kafka architecture system design",
+    "kafka partitions and consumer groups",
+    "why is kafka so fast zero copy",
+    "kafka in-sync replicas ISR acks",
+    "kafka vs rabbitmq system design"
+  ],
+  "youtubeTitle": "Apache Kafka Architecture Explained: Partitions, Consumer Groups & Zero-Copy",
+  "youtubeKeywords": [
+    "apache kafka architecture explained",
+    "kafka partitions consumer groups",
+    "why is kafka so fast zero copy",
+    "kafka system design interview",
+    "kafka isr acks replication"
+  ],
+  "videoHookIdeas": [
+    "How Kafka Moves 1M Messages/Sec Using Plain Disk",
+    "Kafka Partitions & Consumer Groups Explained in 40s"
+  ],
+  "mandatoryEntities": [
+    {
+      "term": "broker",
+      "aliases": [
+        "kafka cluster",
+        "brokers"
+      ]
+    },
+    {
+      "term": "topic",
+      "aliases": [
+        "topics"
+      ]
+    },
+    {
+      "term": "partition",
+      "aliases": [
+        "partitions",
+        "partition key",
+        "ordering"
+      ]
+    },
+    {
+      "term": "offset",
+      "aliases": [
+        "commit offset",
+        "append-only log"
+      ]
+    },
+    {
+      "term": "consumer group",
+      "aliases": [
+        "rebalancing",
+        "parallelism"
+      ]
+    },
+    {
+      "term": "zero-copy",
+      "aliases": [
+        "sendfile",
+        "page cache",
+        "sequential disk i/o"
+      ]
+    },
+    {
+      "term": "ISR",
+      "aliases": [
+        "in-sync replicas",
+        "replication factor"
+      ]
+    },
+    {
+      "term": "acks",
+      "aliases": [
+        "acks=all",
+        "acks=1",
+        "durability"
+      ]
+    },
+    {
+      "term": "KRaft",
+      "aliases": [
+        "zookeeper",
+        "controller quorum"
+      ]
+    },
+    {
+      "term": "backpressure",
+      "aliases": [
+        "consumer lag",
+        "dead-letter queue"
+      ]
+    }
+  ],
+  "fanOutQuestions": [
+    "Why is Apache Kafka so fast even though it writes every message to disk?",
+    "How do Kafka partitions and consumer groups control ordering and parallelism?",
+    "What happens if a consumer group has more consumers than partitions?",
+    "How do acks=all and In-Sync Replicas (ISR) prevent data loss?",
+    "When should you choose Kafka vs RabbitMQ or SQS?"
+  ],
+  "googleSuggestions": [
+    "apache kafka architecture",
+    "apache kafka architecture & fundamentals explained",
+    "apache kafka architecture diagram",
+    "apache kafka architecture explained",
+    "apache kafka architecture in big data",
+    "apache kafka architecture overview",
+    "apache spark architecture",
+    "apache spark architecture diagram",
+    "apache storm architecture",
+    "apache spark architecture in big data",
+    "apache spark architecture and components",
+    "apache spark architecture and rdds",
+    "apache spark architecture and how it works",
+    "explain apache kafka architecture and components in detail",
+    "apache flink vs spark vs kafka",
+    "apache spark architecture explained",
+    "apache spark architecture explained in detail",
+    "apache storm architecture diagram",
+    "apache kafka block diagram",
+    "apache spark block diagram"
+  ],
+  "youtubeSuggestions": [
+    "apache kafka architecture",
+    "apache kafka architecture in hindi",
+    "apache spark architecture",
+    "apache spark architecture explained in detail",
+    "apache spark architecture in telugu",
+    "apache spark architecture in tamil",
+    "apache spark architecture in hindi",
+    "apache storm architecture",
+    "apache spark architecture in big data analytics",
+    "apache kafka system design",
+    "interview questions on apache kafka",
+    "apache kafka interview",
+    "apache spark architecture and how it works",
+    "apache kafka data engineering",
+    "apache kafka advanced tutorial",
+    "apache kafka example",
+    "apache kafka 101 confluent"
+  ],
+  "monthlyVolumes": {},
+  "volumeSource": "autocomplete-demand-signal",
+  "researchedAt": "2026-12-03"
+}

@@ -1,0 +1,147 @@
+{
+  "slug": "design-a-rate-limiter",
+  "targetUrl": "https://ikshitij.com/hld/design-a-rate-limiter",
+  "searchIntent": "interview-design",
+  "primaryKeyword": "design a rate limiter",
+  "secondaryKeywords": [
+    "design a distributed rate limiter",
+    "rate limiter system design interview",
+    "token bucket vs leaky bucket",
+    "fixed window vs sliding window counter",
+    "redis lua script rate limiter",
+    "HTTP 429 retry-after rate limiting"
+  ],
+  "youtubeTitle": "Design a Distributed Rate Limiter (Token Bucket + Redis Lua)",
+  "youtubeKeywords": [
+    "design a rate limiter system design",
+    "distributed rate limiter interview",
+    "token bucket vs sliding window",
+    "redis lua rate limiter",
+    "api gateway rate limiting"
+  ],
+  "videoHookIdeas": [
+    "How One Bot Script Takes Down a 100K RPM API",
+    "Design a Distributed Rate Limiter in 40 Seconds"
+  ],
+  "mandatoryEntities": [
+    {
+      "term": "token bucket",
+      "aliases": [
+        "refill rate",
+        "burst capacity"
+      ]
+    },
+    {
+      "term": "leaky bucket",
+      "aliases": [
+        "fifo queue"
+      ]
+    },
+    {
+      "term": "fixed window",
+      "aliases": [
+        "fixed window counter",
+        "boundary burst"
+      ]
+    },
+    {
+      "term": "sliding window log",
+      "aliases": [
+        "sorted set",
+        "timestamps"
+      ]
+    },
+    {
+      "term": "sliding window counter",
+      "aliases": [
+        "weighted average"
+      ]
+    },
+    {
+      "term": "Redis Lua",
+      "aliases": [
+        "evalsha",
+        "atomic lua"
+      ]
+    },
+    {
+      "term": "HTTP 429",
+      "aliases": [
+        "429 too many requests",
+        "retry-after",
+        "x-ratelimit"
+      ]
+    },
+    {
+      "term": "race condition",
+      "aliases": [
+        "toctou",
+        "concurrent"
+      ]
+    },
+    {
+      "term": "fail-open",
+      "aliases": [
+        "fail-closed",
+        "local fallback"
+      ]
+    },
+    {
+      "term": "clock skew",
+      "aliases": [
+        "synchronization",
+        "multi-region"
+      ]
+    },
+    {
+      "term": "API Gateway",
+      "aliases": [
+        "envoy",
+        "kong",
+        "nginx"
+      ]
+    }
+  ],
+  "fanOutQuestions": [
+    "Where should a distributed rate limiter live in the architecture?",
+    "How do Token Bucket, Leaky Bucket, Fixed Window, and Sliding Window compare?",
+    "Why are atomic Redis Lua scripts required to prevent race conditions?",
+    "How do you handle clock skew and multi-region rate limiting?",
+    "Should a rate limiter fail-open or fail-closed if Redis goes down?"
+  ],
+  "googleSuggestions": [
+    "design a rate limiter",
+    "design a rate limiter system design",
+    "design a rate limiter for a public api",
+    "design a rate limiter hello interview",
+    "design a rate limiter in java",
+    "design a rate limiter in python",
+    "design a rate limiter for an api",
+    "design a rate limiter bytebytego",
+    "design a rate limiter interview question",
+    "design a rate limiter hld",
+    "design a rate limiter system design interview",
+    "design a rate limiter system design question",
+    "design an api rate limiter system design",
+    "design rate limiter",
+    "system design rate limiter",
+    "rate limiter design pattern",
+    "design rate limiter interview",
+    "system design interview rate limiter",
+    "rate limiter interview question"
+  ],
+  "youtubeSuggestions": [
+    "design a rate limiter",
+    "design a rate limiter system design interview",
+    "design a rate limiter lld",
+    "design a rate limiter bytebytego",
+    "design a rate limiter mock interview",
+    "design rate limiter java",
+    "design a distributed rate limiter",
+    "design a rate limiter system design",
+    "design rate limiter system design lld"
+  ],
+  "monthlyVolumes": {},
+  "volumeSource": "autocomplete-demand-signal",
+  "researchedAt": "2026-12-03"
+}

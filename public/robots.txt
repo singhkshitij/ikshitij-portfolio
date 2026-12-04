@@ -1,6 +1,7 @@
 # Standard Search & AI Answer Engine Crawlers — Full Access
 User-agent: *
 Allow: /
+Disallow: /content-ops/
 
 # Major Search Crawlers
 User-agent: Googlebot

@@ -1,0 +1,153 @@
+{
+  "slug": "circuit-breaker-and-bulkhead",
+  "targetUrl": "https://ikshitij.com/hld/circuit-breaker-and-bulkhead",
+  "searchIntent": "visual-concept",
+  "primaryKeyword": "circuit breaker pattern",
+  "secondaryKeywords": [
+    "circuit breaker pattern system design",
+    "exponential backoff with jitter",
+    "retry storm cascading failure",
+    "bulkhead pattern microservices",
+    "closed open half-open circuit breaker"
+  ],
+  "youtubeTitle": "Circuit Breaker, Bulkhead & Exponential Backoff with Jitter Explained",
+  "youtubeKeywords": [
+    "circuit breaker pattern system design",
+    "exponential backoff and jitter explained",
+    "bulkhead pattern microservices",
+    "retry storm cascading failures",
+    "resilience patterns distributed systems"
+  ],
+  "videoHookIdeas": [
+    "How Retry Storms Turn 1 Slow Service Into a Full Outage",
+    "Circuit Breaker + Bulkhead + Jitter in 40 Seconds"
+  ],
+  "mandatoryEntities": [
+    {
+      "term": "Closed state",
+      "aliases": [
+        "closed"
+      ]
+    },
+    {
+      "term": "Open state",
+      "aliases": [
+        "fail fast",
+        "short-circuit"
+      ]
+    },
+    {
+      "term": "Half-Open state",
+      "aliases": [
+        "half-open",
+        "probe request"
+      ]
+    },
+    {
+      "term": "retry storm",
+      "aliases": [
+        "metastable failure",
+        "retry amplification"
+      ]
+    },
+    {
+      "term": "exponential backoff",
+      "aliases": [
+        "backoff"
+      ]
+    },
+    {
+      "term": "jitter",
+      "aliases": [
+        "full jitter",
+        "random delay"
+      ]
+    },
+    {
+      "term": "bulkhead",
+      "aliases": [
+        "thread pool isolation",
+        "semaphore isolation"
+      ]
+    },
+    {
+      "term": "cascading failure",
+      "aliases": [
+        "domino effect",
+        "thread exhaustion"
+      ]
+    },
+    {
+      "term": "timeout",
+      "aliases": [
+        "deadline propagation",
+        "context timeout"
+      ]
+    },
+    {
+      "term": "fallback",
+      "aliases": [
+        "graceful degradation",
+        "cached response"
+      ]
+    }
+  ],
+  "fanOutQuestions": [
+    "How do Closed, Open, and Half-Open states work in a circuit breaker?",
+    "Why can naive retries cause a retry storm and make an outage worse?",
+    "Why do you always add random jitter to exponential backoff?",
+    "How is the Bulkhead pattern different from a Circuit Breaker?",
+    "Which failures should be retried vs failed fast?"
+  ],
+  "googleSuggestions": [
+    "circuit breaker pattern",
+    "circuit breaker pattern microservices",
+    "circuit breaker pattern java",
+    "circuit breaker pattern spring boot",
+    "circuit breaker pattern c#",
+    "circuit breaker pattern software",
+    "circuit breaker pattern example",
+    "circuit breaker pattern in microservices using resilience4j",
+    "circuit breaker pattern implementation",
+    "circuit breaker pattern vs retry pattern",
+    "circuit breaker pattern system design",
+    "what is circuit breaker design pattern",
+    "what is circuit breaker pattern",
+    "circuit breaker pattern interview questions",
+    "circuit breaker design pattern interview questions",
+    "circuit breaker pattern hello interview",
+    "circuit breaker pattern in microservices interview questions",
+    "circuit breaker pattern vs exponential backoff",
+    "circuit breaker vs bulkhead pattern",
+    "circuit breaker vs saga pattern",
+    "circuit breaker pattern explained",
+    "circuit breaker pattern example java",
+    "circuit breaker pattern meaning",
+    "circuit breaker pattern c# example",
+    "circuit breaker design pattern example"
+  ],
+  "youtubeSuggestions": [
+    "circuit breaker pattern",
+    "circuit breaker pattern microservices spring boot",
+    "circuit breaker pattern in microservices",
+    "circuit breaker pattern java",
+    "circuit breaker pattern c#",
+    "circuit breaker pattern شرح",
+    "circuit breaker pattern in hindi",
+    "circuit breaker pattern nodejs",
+    "circuit breaker design pattern",
+    "circuit breaker pattern microservices",
+    "circuit breaker system design",
+    "circuit breaker pattern explained",
+    "circuit breaker with resilience4j",
+    "circuit breaker using resilience4j",
+    "circuit breaking",
+    "circuit breaker software pattern",
+    "circuit breaker code decode",
+    "circuit breaker gcse physics",
+    "circuit breaker schematic diagram"
+  ],
+  "monthlyVolumes": {},
+  "volumeSource": "autocomplete-demand-signal",
+  "researchedAt": "2026-12-03"
+}

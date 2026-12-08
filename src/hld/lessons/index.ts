@@ -1,6 +1,7 @@
 import type { HldLesson, HldModuleId } from '../types';
 import { whatHappensWhenYouTypeAUrlLesson } from './what-happens-when-you-type-a-url';
 import { consistentHashingLesson } from './consistent-hashing';
+import { cachingStrategiesExplainedLesson } from './caching-strategies-explained';
 import { designARateLimiterLesson } from './design-a-rate-limiter';
 
 /**
@@ -10,6 +11,7 @@ import { designARateLimiterLesson } from './design-a-rate-limiter';
 export const hldLessons: HldLesson[] = [
   whatHappensWhenYouTypeAUrlLesson,
   consistentHashingLesson,
+  cachingStrategiesExplainedLesson,
   designARateLimiterLesson,
 ].sort((a, b) => a.lessonNumber - b.lessonNumber);
 

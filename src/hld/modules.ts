@@ -98,14 +98,6 @@ export const plannedLessons: PlannedLessonStub[] = [
     teaser: 'NAT packet forwarding vs TLS termination, least-connections routing, and zero-downtime drains.',
   },
   {
-    slug: 'caching-strategies-explained',
-    lessonNumber: 7,
-    moduleId: 'scaling',
-    title: 'Cache-Aside, Write-Through & Thundering Herds',
-    difficulty: 'Intermediate',
-    teaser: 'Cache invalidation bugs, single-flight coalescing, probabilistic early expiry, and hot-key mitigation.',
-  },
-  {
     slug: 'api-gateway-bff-pattern',
     lessonNumber: 8,
     moduleId: 'scaling',

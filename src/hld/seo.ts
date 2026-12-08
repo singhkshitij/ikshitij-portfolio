@@ -64,7 +64,7 @@ export function buildHldHubSeo(lessons: HldLesson[]): RouteSeoMetadata {
     title,
     description,
     keywords:
-      'High-Level Design, HLD, System Design Animated Lessons, Visual System Design, Distributed Systems, Consistent Hashing, Rate Limiter, Web Request Lifecycle, System Design Interview, Kshitij Singh',
+      'High-Level Design, HLD, System Design Animated Lessons, Visual System Design, Distributed Systems, Consistent Hashing, Caching Strategies, Rate Limiter, Web Request Lifecycle, System Design Interview, Kshitij Singh',
     canonical,
     ogType: 'website',
     ogImage: `${SITE_ORIGIN}/assets/hld/what-happens-when-you-type-a-url-infographic.webp`,
@@ -88,7 +88,8 @@ export function buildHldHubSeo(lessons: HldLesson[]): RouteSeoMetadata {
           educationalLevel: 'Intermediate to Senior Software Engineers',
           teaches: [
             'High-Level System Design (HLD)',
-            'Distributed Caching and Consistent Hashing',
+            'Distributed Caching, Cache-Aside, Write-Through, and Thundering Herd Mitigation',
+            'Consistent Hashing and Partitioning',
             'Distributed Rate Limiting and Reliability',
             'Web Request Lifecycle, DNS, TLS, CDN, and Load Balancing',
           ],

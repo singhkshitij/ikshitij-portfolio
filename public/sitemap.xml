@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://ikshitij.com/hld/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
@@ -51,6 +51,17 @@
       <image:loc>https://ikshitij.com/assets/hld/consistent-hashing-infographic.webp</image:loc>
       <image:title>Consistent Hashing Explained Visually — Architecture Flow Infographic</image:title>
       <image:caption>Modulo hashing vs. Consistent Hash Ring with virtual nodes when server S1 goes offline.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ikshitij.com/hld/caching-strategies-explained</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://ikshitij.com/assets/hld/caching-strategies-explained-infographic.png</image:loc>
+      <image:title>Cache-Aside, Write-Through &amp; Thundering Herds — Architecture Flow Infographic</image:title>
+      <image:caption>Read and write caching patterns compared side by side with single-flight, Bloom filter, and TTL jitter safeguards.</image:caption>
     </image:image>
   </url>
   <url>

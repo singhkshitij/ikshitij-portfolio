@@ -140,7 +140,7 @@ export function CommandPalette({
         label: 'Visual HLD Animated Lessons',
         hint: '/hld/',
         icon: BookOpen,
-        keywords: 'hld system design animated lessons consistent hashing rate limiter visual',
+        keywords: 'hld system design animated lessons consistent hashing caching strategies thundering herd rate limiter visual',
         action: () => {
           onClose();
           window.location.href = '/hld/';

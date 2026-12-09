@@ -43,6 +43,17 @@
     </image:image>
   </url>
   <url>
+    <loc>https://ikshitij.com/hld/l4-vs-l7-load-balancing</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://ikshitij.com/assets/hld/l4-vs-l7-load-balancing-infographic.png</image:loc>
+      <image:title>L4 vs L7 Load Balancing &amp; Health Checks — Architecture Flow Infographic</image:title>
+      <image:caption>Layer 4 packet forwarding vs. Layer 7 HTTP reverse proxying, active /healthz draining, and Anycast ECMP scaling.</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://ikshitij.com/hld/consistent-hashing</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>

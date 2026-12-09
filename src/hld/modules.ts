@@ -90,14 +90,6 @@ export const plannedLessons: PlannedLessonStub[] = [
   },
   // Module 2: Traffic & Scaling
   {
-    slug: 'l4-vs-l7-load-balancing',
-    lessonNumber: 5,
-    moduleId: 'scaling',
-    title: 'L4 vs L7 Load Balancing & Health Checks',
-    difficulty: 'Intermediate',
-    teaser: 'NAT packet forwarding vs TLS termination, least-connections routing, and zero-downtime drains.',
-  },
-  {
     slug: 'api-gateway-bff-pattern',
     lessonNumber: 8,
     moduleId: 'scaling',

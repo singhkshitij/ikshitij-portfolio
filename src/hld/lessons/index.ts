@@ -3,6 +3,7 @@ import { whatHappensWhenYouTypeAUrlLesson } from './what-happens-when-you-type-a
 import { l4VsL7LoadBalancingLesson } from './l4-vs-l7-load-balancing';
 import { consistentHashingLesson } from './consistent-hashing';
 import { cachingStrategiesExplainedLesson } from './caching-strategies-explained';
+import { databaseReplicationLagLesson } from './database-replication-lag';
 import { designARateLimiterLesson } from './design-a-rate-limiter';
 
 /**
@@ -14,6 +15,7 @@ export const hldLessons: HldLesson[] = [
   l4VsL7LoadBalancingLesson,
   consistentHashingLesson,
   cachingStrategiesExplainedLesson,
+  databaseReplicationLagLesson,
   designARateLimiterLesson,
 ].sort((a, b) => a.lessonNumber - b.lessonNumber);
 

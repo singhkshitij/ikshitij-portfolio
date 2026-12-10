@@ -64,7 +64,7 @@ export function buildHldHubSeo(lessons: HldLesson[]): RouteSeoMetadata {
     title,
     description,
     keywords:
-      'High-Level Design, HLD, System Design Animated Lessons, Visual System Design, Distributed Systems, L4 vs L7 Load Balancing, Consistent Hashing, Caching Strategies, Rate Limiter, Web Request Lifecycle, System Design Interview, Kshitij Singh',
+      'High-Level Design, HLD, System Design Animated Lessons, Visual System Design, Distributed Systems, L4 vs L7 Load Balancing, Consistent Hashing, Caching Strategies, Database Replication Lag, Read-Your-Writes, Rate Limiter, Web Request Lifecycle, System Design Interview, Kshitij Singh',
     canonical,
     ogType: 'website',
     ogImage: `${SITE_ORIGIN}/assets/hld/what-happens-when-you-type-a-url-infographic.webp`,
@@ -90,6 +90,7 @@ export function buildHldHubSeo(lessons: HldLesson[]): RouteSeoMetadata {
             'High-Level System Design (HLD)',
             'L4 vs L7 Load Balancing, Health Checks, and Anycast ECMP',
             'Distributed Caching, Cache-Aside, Write-Through, and Thundering Herd Mitigation',
+            'Database Replication Lag, Primary-Replica WAL, Read-Your-Writes, and Split-Brain Failover',
             'Consistent Hashing and Partitioning',
             'Distributed Rate Limiting and Reliability',
             'Web Request Lifecycle, DNS, TLS, CDN, and Load Balancing',

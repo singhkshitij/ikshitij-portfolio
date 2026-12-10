@@ -99,14 +99,6 @@ export const plannedLessons: PlannedLessonStub[] = [
   },
   // Module 3: Data & Storage
   {
-    slug: 'database-replication-lag',
-    lessonNumber: 9,
-    moduleId: 'storage',
-    title: 'Primary-Replica Replication & Read-Your-Writes',
-    difficulty: 'Intermediate',
-    teaser: 'WAL streaming, synchronous vs async replicas, stale read anomalies, and sticky routing fixes.',
-  },
-  {
     slug: 'database-sharding-architectures',
     lessonNumber: 10,
     moduleId: 'storage',

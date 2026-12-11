@@ -124,14 +124,6 @@ export const plannedLessons: PlannedLessonStub[] = [
   },
   // Module 4: Reliability
   {
-    slug: 'circuit-breaker-and-bulkhead',
-    lessonNumber: 14,
-    moduleId: 'reliability',
-    title: 'Circuit Breakers, Retries & Jitter Backoff',
-    difficulty: 'Intermediate',
-    teaser: 'Stopping cascading failures and retry storms with Closed, Open, and Half-Open state machines.',
-  },
-  {
     slug: 'idempotency-keys-payments',
     lessonNumber: 15,
     moduleId: 'reliability',

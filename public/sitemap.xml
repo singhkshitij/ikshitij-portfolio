@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://ikshitij.com/hld/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
@@ -95,6 +95,17 @@
       <image:loc>https://ikshitij.com/assets/hld/design-a-rate-limiter-infographic.webp</image:loc>
       <image:title>Design a Distributed Rate Limiter (100K+ RPM) — Architecture Flow Infographic</image:title>
       <image:caption>Distributed API Gateway rate limiter using atomic Redis Token Bucket Lua scripts to block 40K RPS bot floods with HTTP 429.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ikshitij.com/hld/circuit-breaker-and-bulkhead</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://ikshitij.com/assets/hld/circuit-breaker-and-bulkhead-infographic.png</image:loc>
+      <image:title>Circuit Breakers, Retries &amp; Jitter Backoff — Architecture Flow Infographic</image:title>
+      <image:caption>Circuit breaker state machine, bulkhead thread-pool isolation, and full-jitter exponential backoff stopping retry storms.</image:caption>
     </image:image>
   </url>
   <url>

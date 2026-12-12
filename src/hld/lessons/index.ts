@@ -6,6 +6,7 @@ import { cachingStrategiesExplainedLesson } from './caching-strategies-explained
 import { databaseReplicationLagLesson } from './database-replication-lag';
 import { designARateLimiterLesson } from './design-a-rate-limiter';
 import { circuitBreakerAndBulkheadLesson } from './circuit-breaker-and-bulkhead';
+import { kafkaArchitecturePartitionsLesson } from './kafka-architecture-partitions';
 
 /**
  * Central registry of all published HLD animated lessons.
@@ -19,6 +20,7 @@ export const hldLessons: HldLesson[] = [
   databaseReplicationLagLesson,
   designARateLimiterLesson,
   circuitBreakerAndBulkheadLesson,
+  kafkaArchitecturePartitionsLesson,
 ].sort((a, b) => a.lessonNumber - b.lessonNumber);
 
 export function getLessonBySlug(slug: string): HldLesson | undefined {

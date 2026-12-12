@@ -141,14 +141,6 @@ export const plannedLessons: PlannedLessonStub[] = [
   },
   // Module 5: Messaging & Async
   {
-    slug: 'kafka-architecture-partitions',
-    lessonNumber: 17,
-    moduleId: 'messaging',
-    title: 'How Apache Kafka Handles Millions of Events/Sec',
-    difficulty: 'Intermediate',
-    teaser: 'Append-only commit logs, zero-copy sendfile, partition leaders, and consumer group rebalancing.',
-  },
-  {
     slug: 'transactional-outbox-cdc',
     lessonNumber: 18,
     moduleId: 'messaging',

@@ -1,0 +1,143 @@
+{
+  "slug": "design-url-shortener",
+  "targetUrl": "https://ikshitij.com/hld/design-url-shortener",
+  "searchIntent": "interview-design",
+  "primaryKeyword": "url shortener system design",
+  "secondaryKeywords": [
+    "design a url shortener like bitly",
+    "tinyurl system design interview",
+    "base62 encoding url shortener",
+    "301 vs 302 redirect url shortener",
+    "key generation service kgs url shortener"
+  ],
+  "youtubeTitle": "URL Shortener System Design (TinyURL / Bitly): Base62, KGS, 301 vs 302 & Caching",
+  "youtubeKeywords": [
+    "url shortener system design",
+    "url shortener system design interview",
+    "design a url shortener tinyurl bitly",
+    "base62 url shortener system design",
+    "301 vs 302 redirect system design"
+  ],
+  "videoHookIdeas": [
+    "Design TinyURL for 100M Links in 45 Seconds",
+    "Why Random Short Codes Collide at 100M Links/Day"
+  ],
+  "mandatoryEntities": [
+    {
+      "term": "Base62",
+      "aliases": [
+        "base 62",
+        "62^7",
+        "3.52 trillion"
+      ]
+    },
+    {
+      "term": "Key Generation Service",
+      "aliases": [
+        "KGS",
+        "pre-generated keys",
+        "token range"
+      ]
+    },
+    {
+      "term": "Snowflake ID",
+      "aliases": [
+        "distributed counter",
+        "monotonic id"
+      ]
+    },
+    {
+      "term": "hash collision",
+      "aliases": [
+        "md5",
+        "sha-256",
+        "birthday paradox"
+      ]
+    },
+    {
+      "term": "301 redirect",
+      "aliases": [
+        "http 301",
+        "permanent redirect"
+      ]
+    },
+    {
+      "term": "302 redirect",
+      "aliases": [
+        "http 302",
+        "temporary redirect"
+      ]
+    },
+    {
+      "term": "Redis cache",
+      "aliases": [
+        "cache-aside",
+        "hot links",
+        "80/20"
+      ]
+    },
+    {
+      "term": "database sharding",
+      "aliases": [
+        "consistent hashing",
+        "short_code",
+        "sharded db"
+      ]
+    },
+    {
+      "term": "click analytics",
+      "aliases": [
+        "kafka",
+        "async click",
+        "event stream"
+      ]
+    },
+    {
+      "term": "custom alias",
+      "aliases": [
+        "ttl expiration",
+        "rate limiting",
+        "410 gone"
+      ]
+    }
+  ],
+  "fanOutQuestions": [
+    "How many characters should a Base62 short URL have for 100M daily links?",
+    "Should you use Base62 counter encoding, MD5 hashing, or a Key Generation Service (KGS)?",
+    "When should a URL shortener return HTTP 301 vs HTTP 302 redirects?",
+    "How do you scale reads to 100K+ RPS and track click analytics without slowing redirects?",
+    "How do you handle custom aliases, expired links, and database sharding?"
+  ],
+  "googleSuggestions": [
+    "url shortener system design",
+    "url shortener system design interview",
+    "url shortener system design question",
+    "url shortener system design diagram",
+    "url shortener system design hello interview",
+    "url shortener system design github",
+    "url shortener system design youtube",
+    "url shortener system design hld",
+    "url shortener system design school",
+    "url shortener system design architecture",
+    "url shortener system design interview question",
+    "url shortener explained",
+    "purpose of url shortener",
+    "url shortener how to make",
+    "which url shortener is best"
+  ],
+  "youtubeSuggestions": [
+    "url shortener system design",
+    "url shortener system design interview",
+    "url shortener system design hello interview",
+    "url shortener system design lld",
+    "url shortener system design bytebytego",
+    "url shortener system design gaurav sen",
+    "url shortener system design java",
+    "url shortener system design telugu",
+    "url shortener system design hindi",
+    "url shortening service system design"
+  ],
+  "monthlyVolumes": {},
+  "volumeSource": "autocomplete-demand-signal",
+  "researchedAt": "2026-12-13"
+}

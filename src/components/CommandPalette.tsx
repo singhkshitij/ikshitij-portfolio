@@ -140,7 +140,7 @@ export function CommandPalette({
         label: 'Visual HLD Animated Lessons',
         hint: '/hld/',
         icon: BookOpen,
-        keywords: 'hld system design animated lessons l4 l7 load balancer health checks consistent hashing caching strategies thundering herd database replication lag wal read your writes monotonic reads failover split brain rate limiter circuit breaker retry storm exponential backoff jitter bulkhead isolation apache kafka architecture partitions zero copy sendfile consumer groups isr kraft visual',
+        keywords: 'hld system design animated lessons l4 l7 load balancer health checks consistent hashing caching strategies thundering herd database replication lag wal read your writes monotonic reads failover split brain rate limiter circuit breaker retry storm exponential backoff jitter bulkhead isolation apache kafka architecture partitions zero copy sendfile consumer groups isr kraft url shortener tinyurl bitly base62 kgs 301 302 redirect visual',
         action: () => {
           onClose();
           window.location.href = '/hld/';

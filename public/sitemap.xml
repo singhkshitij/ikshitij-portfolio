@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://ikshitij.com/hld/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
@@ -117,6 +117,17 @@
       <image:loc>https://ikshitij.com/assets/hld/kafka-architecture-partitions-infographic.png</image:loc>
       <image:title>How Apache Kafka Handles Millions of Events/Sec — Architecture Flow Infographic</image:title>
       <image:caption>Keyed topic partitioning, OS page cache zero-copy sendfile(), 1:1 consumer group parallelism with DLQ, and ISR replication under KRaft.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ikshitij.com/hld/design-url-shortener</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://ikshitij.com/assets/hld/design-url-shortener-infographic.png</image:loc>
+      <image:title>Design a URL Shortener (TinyURL / Bitly) — Architecture Flow Infographic</image:title>
+      <image:caption>Write path using KGS Base62 blocks and custom alias guards alongside the 100:1 Redis read path, 301/302 redirects, and async Kafka click analytics.</image:caption>
     </image:image>
   </url>
   <url>

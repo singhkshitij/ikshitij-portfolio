@@ -158,14 +158,6 @@ export const plannedLessons: PlannedLessonStub[] = [
   },
   // Module 6: End-to-End Case Studies
   {
-    slug: 'design-url-shortener',
-    lessonNumber: 20,
-    moduleId: 'case-studies',
-    title: 'Design a URL Shortener (TinyURL / Bitly)',
-    difficulty: 'Intermediate',
-    teaser: 'Base62 ID generation, 301 vs 302 redirects, read-heavy Redis caching, and click analytics.',
-  },
-  {
     slug: 'design-realtime-chat-system',
     lessonNumber: 21,
     moduleId: 'case-studies',

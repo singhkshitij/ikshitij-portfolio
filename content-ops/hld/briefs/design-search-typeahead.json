@@ -1,0 +1,153 @@
+{
+  "slug": "design-search-typeahead",
+  "targetUrl": "https://ikshitij.com/hld/design-search-typeahead",
+  "searchIntent": "interview-design",
+  "primaryKeyword": "search typeahead system design",
+  "secondaryKeywords": [
+    "search autocomplete system design",
+    "design a search autocomplete system",
+    "trie data structure system design",
+    "typeahead prefix caching redis cdn",
+    "search suggestion trending flink spark"
+  ],
+  "youtubeTitle": "Search Typeahead System Design (Autocomplete): Prefix Trie, Sharding, Caching & Trending",
+  "youtubeKeywords": [
+    "search autocomplete system design",
+    "search typeahead system design",
+    "typeahead search system design",
+    "typeahead suggestion system design",
+    "design search autocomplete system"
+  ],
+  "videoHookIdeas": [
+    "How Search Typeahead Answers Every Keystroke Under 50ms",
+    "Why SQL LIKE Breaks Autocomplete at 300K Keystrokes/Sec"
+  ],
+  "mandatoryEntities": [
+    {
+      "term": "Trie",
+      "aliases": [
+        "prefix tree",
+        "in-memory trie",
+        "precomputed top-k"
+      ]
+    },
+    {
+      "term": "debounce",
+      "aliases": [
+        "debouncing",
+        "100 ms",
+        "cancel stale"
+      ]
+    },
+    {
+      "term": "CDN edge",
+      "aliases": [
+        "cloudfront",
+        "cache-control",
+        "prefix + locale"
+      ]
+    },
+    {
+      "term": "Redis cache",
+      "aliases": [
+        "hot prefix cache",
+        "prefix:locale",
+        "lru"
+      ]
+    },
+    {
+      "term": "prefix sharding",
+      "aliases": [
+        "prefix range",
+        "hot letters",
+        "shard map"
+      ]
+    },
+    {
+      "term": "ZooKeeper",
+      "aliases": [
+        "trie version",
+        "active version",
+        "shard map"
+      ]
+    },
+    {
+      "term": "trending delta",
+      "aliases": [
+        "redis zset",
+        "sliding window",
+        "flink"
+      ]
+    },
+    {
+      "term": "personalization",
+      "aliases": [
+        "personal history",
+        "cassandra",
+        "recent searches"
+      ]
+    },
+    {
+      "term": "Elasticsearch",
+      "aliases": [
+        "fuzzy fallback",
+        "completion suggester",
+        "typo match"
+      ]
+    },
+    {
+      "term": "blue/green",
+      "aliases": [
+        "s3 snapshot",
+        "trie builder",
+        "spark",
+        "rollback"
+      ]
+    },
+    {
+      "term": "filter service",
+      "aliases": [
+        "blocklist",
+        "offensive",
+        "pii"
+      ]
+    },
+    {
+      "term": "time decay",
+      "aliases": [
+        "exponential decay",
+        "ranking",
+        "popularity"
+      ]
+    }
+  ],
+  "fanOutQuestions": [
+    "How does a search typeahead system stay under 100ms end-to-end across 300K+ QPS?",
+    "Why store precomputed top-K suggestions at every trie node instead of traversing the subtree?",
+    "How do you shard an in-memory prefix trie without hot-letter bottlenecks?",
+    "Why separate daily offline Spark trie builds from real-time Flink trending boosts?",
+    "How do debouncing, CDN caching, blue/green S3 snapshots, and Elasticsearch fuzzy fallback work together?"
+  ],
+  "googleSuggestions": [
+    "search typeahead system design",
+    "search autocomplete system design",
+    "type ahead search system design",
+    "search autocomplete system design hello interview",
+    "google search autocomplete system design",
+    "design search autocomplete system",
+    "typeahead system design",
+    "autocomplete search engine system design",
+    "autocomplete system design frontend"
+  ],
+  "youtubeSuggestions": [
+    "search autocomplete system design",
+    "typeahead search system design",
+    "typeahead suggestion system design",
+    "system design typeahead",
+    "search engine system design interview",
+    "typeahead search"
+  ],
+  "monthlyVolumes": {},
+  "volumeSource": "autocomplete-demand-signal",
+  "researchedAt": "2026-12-14"
+}

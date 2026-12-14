@@ -142,6 +142,17 @@
     </image:image>
   </url>
   <url>
+    <loc>https://ikshitij.com/hld/design-search-typeahead</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://ikshitij.com/assets/hld/design-search-typeahead-infographic.webp</image:loc>
+      <image:title>Design Search Typeahead (Autocomplete) — Architecture Flow Infographic</image:title>
+      <image:caption>Query path (Q0–Q12), real-time Flink trending pipeline (L1–L5), daily Spark blue/green trie builds (B1–B6), and Elasticsearch fuzzy fallback (F1).</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://ikshitij.com/assets/kshitij_resume.pdf</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>

@@ -38,7 +38,7 @@
 | Seq | Status | Existing Site Overlap | Lesson # | Canonical Slug | Topic | Notion Source |
 |---:|---|---|---:|---|---|---|
 | 01 | `published` | Upgraded `design-url-shortener` in-place | 20 | `design-url-shortener` | URL Shortener | https://app.notion.com/p/URL-Shortener-4364b289f9ac8190b516fe3b385180d3 |
-| 02 | `planned` | None | 24 | `design-search-typeahead` | Search Typeahead | https://app.notion.com/p/Search-Typeahead-4364b289f9ac81bfa208c5a1d31fd2e9 |
+| 02 | `published` | None | 24 | `design-search-typeahead` | Search Typeahead | https://app.notion.com/p/Search-Typeahead-4364b289f9ac81bfa208c5a1d31fd2e9 |
 | 03 | `planned` | None | 25 | `design-instagram` | Instagram | https://app.notion.com/p/Instagram-4364b289f9ac812ba865eb71b554a92c |
 | 04 | `planned` | Replaces old planned `design-news-feed-fanout` | 26 | `design-twitter` | Twitter | https://app.notion.com/p/Twitter-4364b289f9ac8149817cc0936fe02888 |
 | 05 | `planned` | None | 27 | `design-reddit-homepage` | Reddit Homepage | https://app.notion.com/p/Reddit-Homepage-4364b289f9ac8134b9eefe9236a48273 |

@@ -9,6 +9,7 @@ import { circuitBreakerAndBulkheadLesson } from './circuit-breaker-and-bulkhead'
 import { kafkaArchitecturePartitionsLesson } from './kafka-architecture-partitions';
 import { designUrlShortenerLesson } from './design-url-shortener';
 import { designRealtimeChatSystemLesson } from './design-realtime-chat-system';
+import { designSearchTypeaheadLesson } from './design-search-typeahead';
 
 /**
  * Central registry of all published HLD animated lessons.
@@ -25,6 +26,7 @@ export const hldLessons: HldLesson[] = [
   kafkaArchitecturePartitionsLesson,
   designUrlShortenerLesson,
   designRealtimeChatSystemLesson,
+  designSearchTypeaheadLesson,
 ].sort((a, b) => a.lessonNumber - b.lessonNumber);
 
 export function getLessonBySlug(slug: string): HldLesson | undefined {

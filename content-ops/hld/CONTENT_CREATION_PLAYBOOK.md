@@ -55,7 +55,7 @@ Follow these steps in strict order for every new lesson or System Design Workflo
    ```
    - Validator automatically verifies: keyword brief exists, unique `primaryKeyword` (no duplicate topics), primary keyword placement, **≥80% LSI entity coverage**, **WebP/PNG infographic exists with SEO alt text**, zero SVG node overlaps, valid `workflowFlows`/`failureModes` references, human cadence (`<= 3` em-dashes, zero AI clichés), and density.
    - Confirm `dist/hld/<slug>/index.html` and `dist/sitemap.xml` built cleanly.
-   - **Never commit directly to `main`** unless the repository owner explicitly instructs you to. Work on a feature branch (e.g., `content/hld-<slug>`).
+   - **Always commit and push validated changes directly to `main`** (only after `npm run validate:hld && npm run build` exits with code `0`).
 
 ---
 

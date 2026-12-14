@@ -38,7 +38,7 @@ YOU MUST OBEY EVERY RULE BELOW WITH ZERO EXCEPTIONS:
 10. INFOGRAPHIC & VERIFICATION LOOP: Populate `lesson.infographic` pointing to `/assets/hld/<slug>-infographic.(webp|png)` (with descriptive SEO `alt >= 25 chars`), then run:
    `npm run infographics:hld -- --slug <slug> && npm run validate:hld && npm run build`
    If ANY error appears, fix every error and re-run until exit code is 0.
-11. GIT SAFETY: Never commit to `main`. Create or use a feature branch (`content/hld-<slug>`).
+11. GIT PUBLISHING: Always commit and push validated changes directly to `main` (only after `npm run validate:hld && npm run build` passes with zero errors).
 ```
 
 ---

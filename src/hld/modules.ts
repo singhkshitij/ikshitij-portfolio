@@ -158,14 +158,6 @@ export const plannedLessons: PlannedLessonStub[] = [
   },
   // Module 6: End-to-End Case Studies
   {
-    slug: 'design-realtime-chat-system',
-    lessonNumber: 21,
-    moduleId: 'case-studies',
-    title: 'Design a Real-Time Chat System (WhatsApp)',
-    difficulty: 'Advanced',
-    teaser: 'Stateful WebSocket gateways, presence heartbeats, offline sync cursors, and fan-out groups.',
-  },
-  {
     slug: 'design-news-feed-fanout',
     lessonNumber: 22,
     moduleId: 'case-studies',

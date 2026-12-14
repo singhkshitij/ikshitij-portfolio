@@ -1,5 +1,5 @@
 import type { HldLesson } from './types';
-import { getModuleById } from './modules';
+import { getModuleById, getSystemDesignCategoryById } from './modules';
 
 export const SITE_ORIGIN = 'https://ikshitij.com';
 
@@ -155,6 +155,11 @@ export function buildHldHubSeo(lessons: HldLesson[]): RouteSeoMetadata {
 export function buildHldLessonSeo(lesson: HldLesson): RouteSeoMetadata {
   const canonical = `${SITE_ORIGIN}/hld/${lesson.slug}`;
   const mod = getModuleById(lesson.moduleId);
+  const sdCat = getSystemDesignCategoryById(lesson.systemDesignCategory);
+  const isWorkflow = lesson.track === 'system-design-workflow';
+  const sectionLabel = isWorkflow
+    ? `System Design Workflows — ${sdCat?.title ?? 'Architecture'}`
+    : (mod?.title ?? 'High-Level Design');
   const infographicUrl = `${SITE_ORIGIN}${lesson.infographic.src}`;
   const infographicMime = lesson.infographic.src.endsWith('.png')
     ? 'image/png'
@@ -163,7 +168,14 @@ export function buildHldLessonSeo(lesson: HldLesson): RouteSeoMetadata {
   return {
     title: lesson.seo.metaTitle,
     description: lesson.seo.metaDescription,
-    keywords: [lesson.seo.primaryKeyword, ...lesson.seo.secondaryKeywords, 'HLD', 'System Design', 'Kshitij Singh'].join(', '),
+    keywords: [
+      lesson.seo.primaryKeyword,
+      ...lesson.seo.secondaryKeywords,
+      ...(isWorkflow && sdCat ? [sdCat.title, 'System Design Workflow'] : []),
+      'HLD',
+      'System Design',
+      'Kshitij Singh',
+    ].join(', '),
     canonical,
     ogType: 'article',
     ogImage: infographicUrl,
@@ -188,12 +200,14 @@ export function buildHldLessonSeo(lesson: HldLesson): RouteSeoMetadata {
           dateModified: lesson.seo.updatedAt,
           inLanguage: 'en-US',
           proficiencyLevel: lesson.difficulty,
-          learningResourceType: 'Interactive Animated Lesson',
+          learningResourceType: isWorkflow
+            ? 'Interactive System Design Workflow'
+            : 'Interactive Animated Lesson',
           educationalUse: 'System Design Interview Preparation & Architecture Reference',
           timeRequired: `PT${lesson.seo.readingTimeMinutes}M`,
           isAccessibleForFree: true,
           keywords: [lesson.seo.primaryKeyword, ...lesson.seo.secondaryKeywords].join(', '),
-          articleSection: mod?.title ?? 'High-Level Design',
+          articleSection: sectionLabel,
           author: AUTHOR_REF,
           publisher: AUTHOR_REF,
           image: {

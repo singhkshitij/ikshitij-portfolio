@@ -233,5 +233,75 @@ function renderIconPath(type: NodeIconType, color: string, accent: string) {
           <line x1="14" y1="20.5" x2="14" y2="24" stroke={color} strokeWidth="1.7" />
         </>
       );
+    case 'users':
+      return (
+        <>
+          <circle cx="10.5" cy="9.5" r="3.4" fill={accent} opacity="0.2" stroke={color} strokeWidth="1.7" />
+          <path d="M4 22 C4 17.8 6.8 15.5 10.5 15.5 C14.2 15.5 17 17.8 17 22" fill="none" stroke={color} strokeWidth="1.7" strokeLinecap="round" />
+          <circle cx="19" cy="10.5" r="2.6" fill="none" stroke={accent} strokeWidth="1.6" />
+          <path d="M17.5 16.2 C20.8 16.4 23.5 18.2 23.8 22" fill="none" stroke={accent} strokeWidth="1.6" strokeLinecap="round" />
+        </>
+      );
+    case 'coordinator':
+      return (
+        <>
+          <circle cx="14" cy="6" r="2.8" fill={accent} />
+          <circle cx="6.5" cy="20" r="2.8" fill="none" stroke={color} strokeWidth="1.7" />
+          <circle cx="21.5" cy="20" r="2.8" fill="none" stroke={color} strokeWidth="1.7" />
+          <line x1="12.5" y1="8.5" x2="8" y2="17.5" stroke={color} strokeWidth="1.5" />
+          <line x1="15.5" y1="8.5" x2="20" y2="17.5" stroke={color} strokeWidth="1.5" />
+          <line x1="9.3" y1="20" x2="18.7" y2="20" stroke={accent} strokeWidth="1.6" strokeDasharray="2.5 2" />
+        </>
+      );
+    case 'stream-processor':
+      return (
+        <>
+          <path d="M3 9 C7.5 5 11.5 13 16 9 C19 6.5 22 8 24.5 9.5" fill="none" stroke={accent} strokeWidth="2" strokeLinecap="round" />
+          <path d="M3 15.5 C7.5 11.5 11.5 19.5 16 15.5 C19 13 22 14.5 24.5 16" fill="none" stroke={color} strokeWidth="1.7" strokeLinecap="round" />
+          <path d="M3 21.5 C7.5 17.5 11.5 25 16 21.5 C19 19 22 20.5 24.5 22" fill="none" stroke={color} strokeWidth="1.4" opacity="0.6" strokeLinecap="round" />
+          <polyline points="22,6.8 25,9.5 22,12" fill="none" stroke={accent} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+        </>
+      );
+    case 'analytics-db':
+      return (
+        <>
+          <rect x="3.5" y="4" width="21" height="20" rx="2.5" fill="none" stroke={color} strokeWidth="1.7" />
+          <rect x="7" y="15" width="3" height="6" rx="0.8" fill={color} opacity="0.7" />
+          <rect x="12.5" y="11" width="3" height="10" rx="0.8" fill={accent} />
+          <rect x="18" y="7.5" width="3" height="13.5" rx="0.8" fill={accent} opacity="0.8" />
+        </>
+      );
+    case 'dashboard':
+      return (
+        <>
+          <rect x="3" y="4" width="22" height="20" rx="2.5" fill="none" stroke={color} strokeWidth="1.7" />
+          <line x1="3" y1="9" x2="25" y2="9" stroke={color} strokeWidth="1.3" />
+          <circle cx="9.5" cy="16.5" r="3.6" fill={accent} opacity="0.22" stroke={accent} strokeWidth="1.6" />
+          <path d="M9.5 12.9 V16.5 H13.1" fill="none" stroke={accent} strokeWidth="1.5" />
+          <line x1="16" y1="14" x2="22" y2="14" stroke={color} strokeWidth="1.6" strokeLinecap="round" />
+          <line x1="16" y1="18" x2="20.5" y2="18" stroke={color} strokeWidth="1.6" strokeLinecap="round" opacity="0.7" />
+        </>
+      );
+    case 'llm':
+      return (
+        <>
+          <rect x="6" y="6" width="16" height="16" rx="3.5" fill={accent} opacity="0.16" stroke={accent} strokeWidth="1.7" />
+          <path d="M14 9.2 L15.4 12.6 L18.8 14 L15.4 15.4 L14 18.8 L12.6 15.4 L9.2 14 L12.6 12.6 Z" fill={accent} />
+          <line x1="10" y1="3" x2="10" y2="6" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
+          <line x1="18" y1="3" x2="18" y2="6" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
+          <line x1="10" y1="22" x2="10" y2="25" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
+          <line x1="18" y1="22" x2="18" y2="25" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
+          <line x1="3" y1="14" x2="6" y2="14" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
+          <line x1="22" y1="14" x2="25" y2="14" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
+        </>
+      );
+    case 'search':
+      return (
+        <>
+          <circle cx="12.5" cy="12.5" r="7" fill={accent} opacity="0.14" stroke={color} strokeWidth="1.8" />
+          <line x1="17.8" y1="17.8" x2="23.5" y2="23.5" stroke={accent} strokeWidth="2.3" strokeLinecap="round" />
+          <circle cx="12.5" cy="12.5" r="2.2" fill={accent} />
+        </>
+      );
   }
 }

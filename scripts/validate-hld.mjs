@@ -17,9 +17,24 @@ const ALLOWED_MODULES = new Set([
   'case-studies',
 ]);
 
+const ALLOWED_TRACKS = new Set(['concept-lesson', 'system-design-workflow']);
+
+const ALLOWED_SYSTEM_DESIGN_CATEGORIES = new Set([
+  'read-heavy-systems',
+  'event-driven-systems',
+  'async-jobs-workers',
+  'distributed-storage',
+  'transactional-systems',
+  'batch-data-pipelines',
+  'realtime-collaborative',
+  'media-streaming',
+  'agentic-ai-systems',
+]);
+
 const ALLOWED_ICONS = new Set([
   'browser',
   'mobile',
+  'users',
   'dns',
   'cdn',
   'load-balancer',
@@ -29,13 +44,19 @@ const ALLOWED_ICONS = new Set([
   'cache',
   'database',
   'replica',
+  'coordinator',
   'queue',
   'worker',
+  'stream-processor',
+  'analytics-db',
+  'dashboard',
   'rate-limiter',
   'storage',
   'firewall',
   'monitor',
   'token-bucket',
+  'llm',
+  'search',
 ]);
 
 const FORBIDDEN_CLICHES = [
@@ -72,6 +93,11 @@ function collectLessonWordCount(lesson) {
     lesson.title,
     lesson.subtitle,
     lesson.summary,
+    ...(lesson.workflowFlows ?? []).flatMap((f) => [
+      f.label,
+      ...f.items.map((item) => item.summary),
+    ]),
+    ...(lesson.failureModes ?? []).flatMap((fm) => [fm.component, fm.mitigation]),
     ...lesson.steps.flatMap((s) => [s.title, s.explanation, s.takeaway]),
     ...lesson.deepDive.flatMap((d) => [
       d.heading,
@@ -99,6 +125,7 @@ function collectProseText(lesson) {
   return [
     lesson.subtitle,
     lesson.summary,
+    ...(lesson.failureModes ?? []).map((fm) => fm.mitigation),
     ...lesson.steps.flatMap((s) => [s.explanation, s.takeaway]),
     ...lesson.deepDive.flatMap((d) => [
       ...d.paragraphs,
@@ -140,11 +167,15 @@ async function main() {
   const warnings = [];
   const seenSlugs = new Set();
   const seenNumbers = new Set();
+  const seenPrimaryKeywords = new Map();
 
   for (const lesson of lessons) {
     const prefix = `[${lesson.slug || 'UNKNOWN'}]`;
+    const track = lesson.track ?? 'concept-lesson';
+    const isWorkflow = track === 'system-design-workflow';
+    const isWorkflowCanvas = lesson.diagram.layout === 'workflow';
 
-    // 1. Identity & Registry Checks
+    // 1. Identity, Track & Anti-Duplication Checks
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(lesson.slug)) {
       errors.push(`${prefix} slug must be lowercase kebab-case.`);
     }
@@ -160,6 +191,29 @@ async function main() {
 
     if (!ALLOWED_MODULES.has(lesson.moduleId)) {
       errors.push(`${prefix} invalid moduleId "${lesson.moduleId}".`);
+    }
+    if (!ALLOWED_TRACKS.has(track)) {
+      errors.push(`${prefix} invalid track "${track}".`);
+    }
+    if (isWorkflow) {
+      if (!lesson.systemDesignCategory || !ALLOWED_SYSTEM_DESIGN_CATEGORIES.has(lesson.systemDesignCategory)) {
+        errors.push(
+          `${prefix} system-design-workflow requires a valid systemDesignCategory (${Array.from(ALLOWED_SYSTEM_DESIGN_CATEGORIES).join(', ')}).`
+        );
+      }
+      if (!isWorkflowCanvas) {
+        errors.push(`${prefix} system-design-workflow must set diagram.layout = 'workflow'.`);
+      }
+    }
+
+    const normPk = String(lesson.seo.primaryKeyword || '').trim().toLowerCase();
+    if (normPk) {
+      if (seenPrimaryKeywords.has(normPk)) {
+        errors.push(
+          `${prefix} duplicate topic/primaryKeyword "${normPk}" already covered by "${seenPrimaryKeywords.get(normPk)}". Upgrade existing lesson instead of duplicating.`
+        );
+      }
+      seenPrimaryKeywords.set(normPk, lesson.slug);
     }
 
     // 2. SEO Metadata Checks
@@ -188,9 +242,10 @@ async function main() {
         `${prefix} total lesson word count is ${totalWords} (minimum 650 words to cover topic thoroughly without being thin).`
       );
     }
-    if (totalWords > 1650) {
+    const softWordWarn = isWorkflow ? 2200 : 1650;
+    if (totalWords > softWordWarn) {
       warnings.push(
-        `${prefix} total lesson word count is ${totalWords} (consider tightening fluff; ideal dense target is 850–1,450 words).`
+        `${prefix} total lesson word count is ${totalWords} (consider tightening fluff; ideal dense target is ${isWorkflow ? '1,100–1,950' : '850–1,450'} words).`
       );
     }
 
@@ -236,6 +291,14 @@ async function main() {
 
     // 4. Diagram Geometry & Overlap Collision Checks
     const nodeIds = new Set();
+    const minNodes = isWorkflowCanvas ? 8 : 5;
+    const maxNodes = isWorkflowCanvas ? 22 : 8;
+    if (lesson.diagram.nodes.length < minNodes || lesson.diagram.nodes.length > maxNodes) {
+      errors.push(
+        `${prefix} diagram.nodes.length is ${lesson.diagram.nodes.length} (must be ${minNodes}–${maxNodes} for ${isWorkflowCanvas ? 'workflow' : 'standard'} layout).`
+      );
+    }
+
     for (const n of lesson.diagram.nodes) {
       if (nodeIds.has(n.id)) errors.push(`${prefix} duplicate node id "${n.id}".`);
       nodeIds.add(n.id);
@@ -248,8 +311,18 @@ async function main() {
       if (n.sublabel && n.sublabel.length > 22) {
         errors.push(`${prefix} node "${n.id}" sublabel "${n.sublabel}" exceeds 22 chars.`);
       }
-      if (n.pos.x < 75 || n.pos.x > 885 || n.pos.y < 60 || n.pos.y > 445) {
-        errors.push(`${prefix} node "${n.id}" landscape pos (${n.pos.x},${n.pos.y}) outside safe bounds [75..885, 60..445].`);
+      if (isWorkflowCanvas) {
+        if (n.pos.x < 82 || n.pos.x > 1038 || n.pos.y < 46 || n.pos.y > 724) {
+          errors.push(
+            `${prefix} node "${n.id}" workflow pos (${n.pos.x},${n.pos.y}) outside safe bounds [82..1038, 46..724].`
+          );
+        }
+      } else {
+        if (n.pos.x < 75 || n.pos.x > 885 || n.pos.y < 60 || n.pos.y > 445) {
+          errors.push(
+            `${prefix} node "${n.id}" landscape pos (${n.pos.x},${n.pos.y}) outside safe bounds [75..885, 60..445].`
+          );
+        }
       }
       if (n.reelPos.x < 72 || n.reelPos.x > 468 || n.reelPos.y < 52 || n.reelPos.y > 578) {
         errors.push(`${prefix} node "${n.id}" reelPos (${n.reelPos.x},${n.reelPos.y}) outside safe bounds [72..468, 52..578].`);
@@ -258,16 +331,18 @@ async function main() {
 
     // Pairwise overlap detection (Landscape & Reel)
     const nodes = lesson.diagram.nodes;
+    const minDx = isWorkflowCanvas ? 158 : 146;
+    const minDy = isWorkflowCanvas ? 60 : 76;
     for (let i = 0; i < nodes.length; i++) {
       for (let j = i + 1; j < nodes.length; j++) {
         const a = nodes[i];
         const b = nodes[j];
-        if (Math.abs(a.pos.x - b.pos.x) < 146 && Math.abs(a.pos.y - b.pos.y) < 76) {
+        if (Math.abs(a.pos.x - b.pos.x) < minDx && Math.abs(a.pos.y - b.pos.y) < minDy) {
           errors.push(
             `${prefix} LANDSCAPE OVERLAP between "${a.id}" (${a.pos.x},${a.pos.y}) and "${b.id}" (${b.pos.x},${b.pos.y}).`
           );
         }
-        if (Math.abs(a.reelPos.x - b.reelPos.x) < 126 && Math.abs(a.reelPos.y - b.reelPos.y) < 68) {
+        if (!isWorkflowCanvas && Math.abs(a.reelPos.x - b.reelPos.x) < 126 && Math.abs(a.reelPos.y - b.reelPos.y) < 68) {
           errors.push(
             `${prefix} REEL OVERLAP between "${a.id}" (${a.reelPos.x},${a.reelPos.y}) and "${b.id}" (${b.reelPos.x},${b.reelPos.y}).`
           );
@@ -281,6 +356,37 @@ async function main() {
       edgeIds.add(e.id);
       if (!nodeIds.has(e.from)) errors.push(`${prefix} edge "${e.id}" references missing from node "${e.from}".`);
       if (!nodeIds.has(e.to)) errors.push(`${prefix} edge "${e.id}" references missing to node "${e.to}".`);
+    }
+
+    // 4b. System Design Workflow Flow Paths & Failure Handling Checks
+    if (isWorkflow) {
+      if (!Array.isArray(lesson.workflowFlows) || lesson.workflowFlows.length < 2) {
+        errors.push(`${prefix} system-design-workflow must define at least 2 workflowFlows (e.g., Write & Read paths).`);
+      } else {
+        const flowIds = new Set();
+        for (const flow of lesson.workflowFlows) {
+          if (flowIds.has(flow.id)) errors.push(`${prefix} duplicate workflowFlow id "${flow.id}".`);
+          flowIds.add(flow.id);
+          if (!Array.isArray(flow.items) || flow.items.length < 1) {
+            errors.push(`${prefix} workflowFlow "${flow.id}" must include numbered items.`);
+          }
+          for (const item of flow.items ?? []) {
+            if (item.stepNumber < 1 || item.stepNumber > lesson.steps.length) {
+              errors.push(`${prefix} workflowFlow "${flow.id}" item "${item.code}" references invalid stepNumber ${item.stepNumber}.`);
+            }
+            for (const nId of item.highlightNodes ?? []) {
+              if (!nodeIds.has(nId)) errors.push(`${prefix} workflowFlow "${flow.id}" item "${item.code}" references unknown node "${nId}".`);
+            }
+            for (const eId of item.highlightEdges ?? []) {
+              if (!edgeIds.has(eId)) errors.push(`${prefix} workflowFlow "${flow.id}" item "${item.code}" references unknown edge "${eId}".`);
+            }
+          }
+        }
+      }
+
+      if (!Array.isArray(lesson.failureModes) || lesson.failureModes.length < 4) {
+        errors.push(`${prefix} system-design-workflow must list at least 4 failureModes.`);
+      }
     }
 
     // 5. Step & Video Pipeline Pacing Checks
@@ -382,11 +488,17 @@ async function main() {
         ...lesson.diagram.nodes.flatMap((n) => [
           n.label,
           n.sublabel ?? '',
+          n.note ?? '',
           n.inspector.role,
           ...n.inspector.examples,
           n.inspector.bottleneck,
           n.inspector.scalingTip,
         ]),
+        ...(lesson.workflowFlows ?? []).flatMap((f) => [
+          f.label,
+          ...f.items.map((item) => `${item.code} ${item.summary}`),
+        ]),
+        ...(lesson.failureModes ?? []).flatMap((fm) => [fm.component, fm.mitigation]),
         ...lesson.steps.flatMap((s) => [s.title, s.explanation, s.takeaway]),
         ...lesson.deepDive.flatMap((d) => [
           d.heading,

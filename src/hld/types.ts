@@ -6,11 +6,25 @@ export type HldModuleId =
   | 'messaging'
   | 'case-studies';
 
+export type HldTrack = 'concept-lesson' | 'system-design-workflow';
+
+export type SystemDesignCategoryId =
+  | 'read-heavy-systems'
+  | 'event-driven-systems'
+  | 'async-jobs-workers'
+  | 'distributed-storage'
+  | 'transactional-systems'
+  | 'batch-data-pipelines'
+  | 'realtime-collaborative'
+  | 'media-streaming'
+  | 'agentic-ai-systems';
+
 export type DifficultyLevel = 'Beginner' | 'Intermediate' | 'Advanced';
 
 export type NodeIconType =
   | 'browser'
   | 'mobile'
+  | 'users'
   | 'dns'
   | 'cdn'
   | 'load-balancer'
@@ -20,13 +34,19 @@ export type NodeIconType =
   | 'cache'
   | 'database'
   | 'replica'
+  | 'coordinator'
   | 'queue'
   | 'worker'
+  | 'stream-processor'
+  | 'analytics-db'
+  | 'dashboard'
   | 'rate-limiter'
   | 'storage'
   | 'firewall'
   | 'monitor'
-  | 'token-bucket';
+  | 'token-bucket'
+  | 'llm'
+  | 'search';
 
 export type NodeStatus =
   | 'idle'
@@ -44,16 +64,16 @@ export type EdgeStyle = 'solid' | 'dashed' | 'dotted';
 export type PacketTone = 'emerald' | 'blue' | 'amber' | 'rose' | 'zinc';
 
 export interface Coordinates {
-  /** Horizontal position in SVG units. Landscape canvas: 0–960, Reel canvas: 0–540 */
+  /** Horizontal position in SVG units. Standard canvas: 0–960, Workflow canvas: 0–1120, Reel canvas: 0–540 */
   x: number;
-  /** Vertical position in SVG units. Landscape canvas: 0–500, Reel canvas: 0–620 */
+  /** Vertical position in SVG units. Standard canvas: 0–500, Workflow canvas: 0–760, Reel canvas: 0–620 */
   y: number;
 }
 
 export interface DiagramZone {
   id: string;
   label: string;
-  /** Landscape bounding box (canvas 960x500) */
+  /** Landscape bounding box (standard: 960x500, workflow: 1120x760) */
   x: number;
   y: number;
   width: number;
@@ -65,7 +85,7 @@ export interface DiagramZone {
     width: number;
     height: number;
   };
-  tone?: 'zinc' | 'emerald' | 'blue' | 'amber' | 'rose';
+  tone?: 'zinc' | 'emerald' | 'blue' | 'amber' | 'rose' | 'cyan';
 }
 
 export interface DiagramNode {
@@ -73,10 +93,12 @@ export interface DiagramNode {
   label: string;
   sublabel?: string;
   icon: NodeIconType;
-  /** Center position on 960x500 landscape canvas */
+  /** Center position on landscape canvas (960x500 standard or 1120x760 workflow) */
   pos: Coordinates;
   /** Center position on 540x620 vertical reel canvas */
   reelPos: Coordinates;
+  /** Optional inline architectural callout note (e.g., TTL, RF, consistency, lease size) */
+  note?: string;
   /** Detailed info shown when user clicks/inspects the node */
   inspector: {
     role: string;
@@ -96,6 +118,10 @@ export interface DiagramEdge {
   /** Optional curve offset in px (positive bends one way, negative the other) */
   curve?: number;
   reelCurve?: number;
+  /** Optional workflow flow group ID (e.g., 'write', 'read', 'analytics', 'expiry') */
+  flowId?: string;
+  /** Optional edge tone override when part of a multi-path workflow diagram */
+  tone?: PacketTone;
 }
 
 export interface PacketAnimation {
@@ -151,6 +177,8 @@ export interface DiagramStep {
   id: string;
   stepNumber: number;
   title: string;
+  /** Optional workflow flow group ID highlighted in this step (e.g., 'write', 'read', 'analytics', 'expiry') */
+  flowId?: string;
   /** Short punchy subtitle for 9:16 Reels (max 14 words) */
   reelCaption: string;
   /** Suggested Reel auto-advance duration in seconds (3.5–7) */
@@ -175,6 +203,36 @@ export interface DiagramStep {
   metrics: MetricSnapshot[];
   /** Optional ring topology overlay for consistent hashing / partitioning lessons */
   ringOverlay?: RingOverlay;
+}
+
+export interface WorkflowFlowStepItem {
+  /** Short flow hop identifier matching diagram edges (e.g., 'W1', 'R1–R2', 'A1–A4', 'E1–E2') */
+  code: string;
+  /** Concise 1-line description of what happens at this hop */
+  summary: string;
+  /** 1-indexed DiagramStep number to jump to when clicked */
+  stepNumber: number;
+  /** Optional node IDs to spotlight when hovering or clicking this numbered step */
+  highlightNodes?: string[];
+  /** Optional edge IDs to spotlight when hovering or clicking this numbered step */
+  highlightEdges?: string[];
+}
+
+export interface WorkflowFlowDefinition {
+  id: string;
+  label: string;
+  shortLabel: string;
+  tone: PacketTone;
+  lineStyle: EdgeStyle;
+  /** 1-indexed step numbers belonging to this flow */
+  stepNumbers: number[];
+  /** Numbered step breakdown (W1–W8, R1–R9, A1–A4, E1–E2) */
+  items: WorkflowFlowStepItem[];
+}
+
+export interface FailureModeItem {
+  component: string;
+  mitigation: string;
 }
 
 export interface DeepDiveSection {
@@ -272,6 +330,10 @@ export interface HldLesson {
   slug: string;
   lessonNumber: number;
   moduleId: HldModuleId;
+  /** Track grouping within /hld/ (defaults to 'concept-lesson') */
+  track?: HldTrack;
+  /** Required when track === 'system-design-workflow' */
+  systemDesignCategory?: SystemDesignCategoryId;
   title: string;
   subtitle: string;
   difficulty: DifficultyLevel;
@@ -280,12 +342,18 @@ export interface HldLesson {
   infographic: InfographicAsset;
   reel: ReelConfig;
   diagram: {
+    /** 'standard' = 960x500 (5-8 nodes), 'workflow' = 1120x760 multi-tier architecture (8-22 nodes) */
+    layout?: 'standard' | 'workflow';
     ariaTitle: string;
     ariaDescription: string;
     zones: DiagramZone[];
     nodes: DiagramNode[];
     edges: DiagramEdge[];
   };
+  /** Color-coded interactive workflow paths (Write, Read, Analytics, Expiry) for system-design-workflow lessons */
+  workflowFlows?: WorkflowFlowDefinition[];
+  /** Optional scannable failure handling & resilience matrix */
+  failureModes?: FailureModeItem[];
   steps: DiagramStep[];
   deepDive: DeepDiveSection[];
   capacityMath: CapacityEstimate;
@@ -305,8 +373,28 @@ export interface PlannedLessonStub {
   teaser: string;
 }
 
+export interface PlannedWorkflowStub {
+  slug: string;
+  lessonNumber: number;
+  categoryId: SystemDesignCategoryId;
+  title: string;
+  difficulty: DifficultyLevel;
+  teaser: string;
+  /** If an existing concept/case-study lesson covers this topic, record its slug so we upgrade in-place instead of duplicating */
+  replacesExistingSlug?: string;
+}
+
 export interface HldModule {
   id: HldModuleId;
+  order: number;
+  title: string;
+  shortTitle: string;
+  description: string;
+  accent: 'emerald' | 'blue' | 'amber' | 'rose' | 'cyan' | 'zinc';
+}
+
+export interface SystemDesignCategory {
+  id: SystemDesignCategoryId;
   order: number;
   title: string;
   shortTitle: string;

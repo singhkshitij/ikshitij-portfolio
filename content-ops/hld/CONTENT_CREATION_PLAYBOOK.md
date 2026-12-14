@@ -16,30 +16,35 @@ This playbook is an **exhaustive, zero-ambiguity operating manual** designed so 
 
 ---
 
-## 2. Exact 6-Step Lesson Creation SOP (Step 0 Is Mandatory)
+## 2. Exact 7-Step Creation SOP (Step 0 & Anti-Duplication Are Mandatory)
 
-Follow these steps in strict order for every new lesson. **`npm run validate:hld` will fail if Step 0 is skipped.**
+Follow these steps in strict order for every new lesson or System Design Workflow. **`npm run validate:hld` will fail if Step 0 or anti-duplication checks are skipped.**
 
-0. **Run Keyword & Entity Research Brief (MANDATORY PREREQUISITE):**
+0. **Check for Existing Similar Lesson + Run Keyword Brief (MANDATORY PREREQUISITE):**
+   - **Anti-Duplication Rule (Zero Similar Lessons Across Site):** Before creating a new file, inspect `src/hld/lessons/index.ts` and `CURRICULUM_ROADMAP.md`. If a similar lesson already exists on `/hld/` (for example, `design-url-shortener`, `design-a-rate-limiter`, `design-realtime-chat-system`, `kafka-architecture-partitions`), **upgrade that existing file in-place** (keeping its canonical `/hld/<slug>` URL!) rather than creating a second page on the same topic.
    - Check if `content-ops/hld/briefs/<slug>.json` already exists.
    - If not, harvest live Google + YouTube suggestions (and optional Keyword Planner CSV / DataForSEO volume):
      ```bash
      npm run research:hld -- --slug <slug> --seed "<primary search query>"
      ```
    - Finalize the brief in `content-ops/hld/briefs/<slug>.json`:
-     - Lock in the highest-volume `primaryKeyword` and exact `slug`.
+     - Lock in the highest-volume `primaryKeyword` (must be unique across all `/hld/` pages) and exact `slug`.
      - List **8–12 `mandatoryEntities`** (LSI / co-occurring protocols, algorithms, failure modes, and real tools expected by Google, YouTube transcripts, and LLM Query Fan-Out).
      - List **5+ `fanOutQuestions`** (real People Also Ask + LLM sub-questions).
-1. **Verify roadmap alignment** in [`CURRICULUM_ROADMAP.md`](./CURRICULUM_ROADMAP.md) (`slug`, `lessonNumber`, `moduleId`, `primaryKeyword`).
-2. **Copy [`LESSON_TEMPLATE.ts.txt`](./LESSON_TEMPLATE.ts.txt)** to `src/hld/lessons/<slug>.ts`.
-3. **Write the lesson directly against the brief:**
+1. **Verify roadmap alignment & track** in [`CURRICULUM_ROADMAP.md`](./CURRICULUM_ROADMAP.md):
+   - Core building blocks use `track: 'concept-lesson'` (default), `diagram.layout: 'standard'` (`960×500`, 5–8 nodes), and `LESSON_TEMPLATE.ts.txt`.
+   - End-to-end system design workflows use `track: 'system-design-workflow'`, `systemDesignCategory` (one of the 9 official categories below), `diagram.layout: 'workflow'` (`1120×760`, 8–22 nodes), and [`WORKFLOW_TEMPLATE.ts.txt`](./WORKFLOW_TEMPLATE.ts.txt).
+   - **All pages publish under `/hld/<slug>`** — never invent a second top-level route prefix.
+2. **Copy the matching template** ([`LESSON_TEMPLATE.ts.txt`](./LESSON_TEMPLATE.ts.txt) or [`WORKFLOW_TEMPLATE.ts.txt`](./WORKFLOW_TEMPLATE.ts.txt)) to `src/hld/lessons/<slug>.ts` (or open the existing file to upgrade in-place).
+3. **Write the lesson directly against the brief (and reference Notion HLD diagram when building a workflow):**
    - Include `brief.primaryKeyword` naturally in `title`/`seo.metaTitle` and `seo.metaDescription`.
-   - Cover **≥80% (target 100%)** of `brief.mandatoryEntities` naturally across diagram nodes, steps, deep dive, comparison table, and FAQs.
+   - Cover **≥80% (target 100%)** of `brief.mandatoryEntities` naturally across diagram nodes, notes, workflow flows, steps, deep dive, comparison table, and FAQs.
    - Answer every `brief.fanOutQuestions` item cleanly in Deep Dive or FAQs.
+   - For `system-design-workflow` pages, populate `workflowFlows` (color-coded numbered paths like `W1–W8`, `R1–R9`, `A1–A4`, `E1–E2`), `node.note` callouts on key components, and `failureModes` (`>= 4` concrete failure scenarios + mitigations).
    - Follow ALL rules in Sections 3–8 below (zero placeholders, human concise tone, pre-computed coordinates).
 4. **Register the lesson & generate its WebP/PNG flow infographic:**
-   - Import the exported `HldLesson` object in [`src/hld/lessons/index.ts`](../../src/hld/lessons/index.ts) and add it to `hldLessons`.
-   - Generate the attached WebP (or PNG) architecture flow infographic (saved to `public/assets/hld/<slug>-infographic.webp`, or create a custom ByteByteGo-style WebP/PNG there):
+   - Import the exported `HldLesson` object in [`src/hld/lessons/index.ts`](../../src/hld/lessons/index.ts) and add it to `hldLessons` (if new).
+   - Ensure the attached WebP/PNG architecture flow infographic exists at `public/assets/hld/<slug>-infographic.(webp|png)`:
      ```bash
      npm run infographics:hld -- --slug <slug>
      ```
@@ -48,7 +53,7 @@ Follow these steps in strict order for every new lesson. **`npm run validate:hld
    ```bash
    npm run validate:hld && npm run build
    ```
-   - Validator automatically verifies: keyword brief exists, primary keyword placement, **≥80% LSI entity coverage**, **WebP/PNG infographic exists with SEO alt text**, zero SVG node overlaps, human cadence (`<= 3` em-dashes, zero AI clichés), and density.
+   - Validator automatically verifies: keyword brief exists, unique `primaryKeyword` (no duplicate topics), primary keyword placement, **≥80% LSI entity coverage**, **WebP/PNG infographic exists with SEO alt text**, zero SVG node overlaps, valid `workflowFlows`/`failureModes` references, human cadence (`<= 3` em-dashes, zero AI clichés), and density.
    - Confirm `dist/hld/<slug>/index.html` and `dist/sitemap.xml` built cleanly.
    - **Never commit directly to `main`** unless the repository owner explicitly instructs you to. Work on a feature branch (e.g., `content/hld-<slug>`).
 
@@ -62,14 +67,16 @@ Every constraint below is **hard-checked by the automated validator**. Violating
 |---|---|---|
 | `slug` | Lowercase kebab-case `^[a-z0-9]+(-[a-z0-9]+)*$` | Must be unique across all lessons and match filename `<slug>.ts`. |
 | `lessonNumber` | Unique positive integer | Must match `CURRICULUM_ROADMAP.md`. |
-| `moduleId` | One of `'fundamentals' \| 'scaling' \| 'storage' \| 'reliability' \| 'messaging' \| 'case-studies'` | Exact string match. |
+| `moduleId` | One of `'fundamentals' \| 'scaling' \| 'storage' \| 'reliability' \| 'messaging' \| 'case-studies'` | Exact string match (workflows typically use `'case-studies'` or their primary domain module). |
+| `track` | `'concept-lesson'` (default) or `'system-design-workflow'` | Separates Core HLD Lessons from 9-category System Design Workflows inside `/hld/`. |
+| `systemDesignCategory` | Required when `track === 'system-design-workflow'`: `'read-heavy-systems' \| 'event-driven-systems' \| 'async-jobs-workers' \| 'distributed-storage' \| 'transactional-systems' \| 'batch-data-pipelines' \| 'realtime-collaborative' \| 'media-streaming' \| 'agentic-ai-systems'` | Matches the 9 System Design Workflow categories on `/hld/`. |
 | `difficulty` | One of `'Beginner' \| 'Intermediate' \| 'Advanced'` | Exact string match. |
 | `title` | 30–65 characters | Clear, concrete H1 containing the core concept. |
 | `subtitle` | 85–155 characters | Explains concrete mechanism + benefit (not vague hype). |
 | `summary` | 45–80 words | Concise executive summary rendered in DOM and `HowTo` JSON-LD. |
 | `seo.metaTitle` | **45–65 characters** | Must include primary keyword + `| Kshitij` suffix. |
 | `seo.metaDescription` | **135–165 characters** | Must include primary keyword + concrete hook (animated, math, trade-offs). |
-| `seo.primaryKeyword` | Exact target phrase | Must appear in `title` or `subtitle` AND `metaDescription`. |
+| `seo.primaryKeyword` | Unique target phrase | Must be unique site-wide and appear in `title`/`metaTitle` AND `metaDescription`. |
 | `seo.secondaryKeywords` | **4–6 distinct phrases** | Long-tail search queries (e.g., `"token bucket vs leaky bucket"`). |
 | `seo.publishedAt` / `updatedAt` | `YYYY-MM-DD` | Valid ISO calendar date. |
 | `seo.readingTimeMinutes` | Integer `7–14` | Roughly `Math.ceil(totalWords / 180)`. |
@@ -77,10 +84,14 @@ Every constraint below is **hard-checked by the automated validator**. Violating
 | `reel.tag` | Max 20 chars | Format: `HLD VISUAL · 04` (match `lessonNumber`). |
 | `reel.cta` | Max 65 chars | Always end with `ikshitij.com/hld`. |
 | `reel.accent` | `'emerald' \| 'blue' \| 'amber' \| 'rose'` | Match module mood. |
-| `diagram.nodes` | **5 to 8 nodes** | Fewer than 5 looks sparse; more than 8 crowds the 9:16 Reel screen. |
+| `diagram.layout` | `'standard'` (default) or `'workflow'` | Required `'workflow'` (`1120×760`) for `system-design-workflow` lessons. |
+| `diagram.nodes` | Standard: **5–8 nodes** · Workflow: **8–22 nodes** | Multi-tier workflows model full Clients → Edge → Application → Data → Async tiers. |
 | `diagram.nodes[].label` | **Max 18 characters** | Prevents horizontal overflow inside SVG node cards. |
 | `diagram.nodes[].sublabel` | **Max 22 characters** | Short technical spec (e.g., `In-Memory · ~1ms`, `L7 Proxy`). |
-| `diagram.edges` | **4 to 9 edges** | Every `from` and `to` MUST exist in `diagram.nodes`. |
+| `diagram.nodes[].note` | Optional concise callout | Shown as an amber Architecture Note when clicked (TTL, RF, lease size, hit ratio). |
+| `diagram.edges` | Standard: **4–9** · Workflow: **8–32** | Every `from` and `to` MUST exist in `diagram.nodes`. Set `flowId` and `tone` on workflow edges. |
+| `workflowFlows` | Required for workflows (`≥ 2` flows) | Named color-coded paths (e.g., Write `W1–W8`, Read `R1–R9`, Analytics `A1–A4`, Expiry `E1–E2`) with hover spotlight + step jump. |
+| `failureModes` | Required for workflows (`≥ 4` rows) | Component failure scenario + production mitigation matrix. |
 | `steps` | **4 to 8 steps** (sweet spot: **5 or 6**) | Sequential `stepNumber` `1..N`. |
 | `steps[].reelCaption` | **Max 16 words** (target: 8–13 words) | Short, punchy subtitle readable on a phone screen in 2 seconds. |
 | `steps[].reelDurationSec` | **3.5 to 7.0** | Total sum across all steps MUST be **22–45 seconds**. |
@@ -89,7 +100,7 @@ Every constraint below is **hard-checked by the automated validator**. Violating
 | `steps[].metrics` | **Exactly 4 metrics** (min 3, max 4) | Must dynamically change across steps to show architectural impact! |
 | `steps[].nodeBadges[id].text` | **Max 18 characters** | Crisp status pill (e.g., `CACHE MISS`, `429 BLOCKED`, `CPU 98%`). |
 | `steps[].packets[].label` | **Max 18 characters** | Crisp traveling pill (e.g., `GET /sku`, `200 OK`, `EVALSHA -1`). |
-| **Total Prose Word Count** | **≥ 650 words** (dense target **850–1,400**) | Thorough coverage with zero fluff padding (warns above 1,650 words). |
+| **Total Prose Word Count** | **≥ 650 words** (Standard target **850–1,450**, Workflow target **1,100–1,950**) | Thorough coverage with zero fluff padding (warns above 1,650 / 2,200). |
 | `deepDive` | **3 sections** (min 2) | Include at least 1 real `codeSnippet` (Go, SQL, Lua, HTTP, YAML, or Pseudocode). |
 | `capacityMath` | **≥ 3 assumptions, ≥ 3 calculations** | Concrete back-of-the-envelope numbers (QPS, RAM, bandwidth, latency). |
 | `comparison` | **4–5 columns, 4–5 rows** | Every row MUST have the exact same length as `columns`. |
@@ -104,9 +115,9 @@ Every constraint below is **hard-checked by the automated validator**. Violating
 
 Small models frequently fail when inventing raw `(x, y)` coordinates from scratch. **NEVER invent random coordinates.** Pick ONLY from the pre-verified collision-free slot tables below!
 
-### 4.1 Landscape Canvas (`viewBox="0 0 960 500"`, Card = `132×68`)
+### 4.1 Standard Landscape Canvas (`viewBox="0 0 960 500"`, Card = `144×72`)
 
-Safe Bounds: `x ∈ [75, 885]`, `y ∈ [60, 445]`. Minimum separation: `|dx| ≥ 140` OR `|dy| ≥ 80`.
+Safe Bounds: `x ∈ [75, 885]`, `y ∈ [60, 445]`. Minimum separation: `|dx| ≥ 146` OR `|dy| ≥ 76`.
 
 #### Pattern A: 4-Column Left-to-Right Flow (Best for 6–8 nodes)
 | Slot Name | `(x, y)` | Typical Role |
@@ -136,9 +147,28 @@ Safe Bounds: `x ∈ [75, 885]`, `y ∈ [60, 445]`. Minimum separation: `|dx| ≥
 
 ---
 
-### 4.2 Vertical 9:16 Reel Canvas (`viewBox="0 0 540 620"`, Card = `122×64`)
+### 4.2 System Design Workflow Canvas (`layout: 'workflow'`, `viewBox="0 0 1120 760"`, Card = `156×56`)
 
-Safe Bounds: `x ∈ [72, 468]`, `y ∈ [52, 578]`. Minimum separation: `|dx| ≥ 130` OR `|dy| ≥ 72`.
+Safe Bounds: `x ∈ [82, 1038]`, `y ∈ [46, 724]`. Minimum separation: `|dx| ≥ 158` OR `|dy| ≥ 60`.
+Mirrors the 5-tier horizontal architecture layout (`Clients → Edge → Application → Data → Async`).
+
+#### Pattern W: 5-Tier Multi-Path Architecture Grid (Best for 10–20 nodes)
+
+| Tier Zone | Zone Box `{ x, y, width, height, tone }` | Row `y` | Collision-Free `x` Slots (Pick up to 6 per row) |
+|---|---|---|---|
+| **Tier 1: CLIENTS** | `{ x: 360, y: 16, width: 400, height: 102, tone: 'zinc' }` | `y: 76` | Center `560`, or Dual `460` / `660` |
+| **Tier 2: EDGE** | `{ x: 24, y: 136, width: 1072, height: 126, tone: 'blue' }` | `y: 208` | 5-col: `130, 345, 560, 775, 990` (gap `215px`) |
+| **Tier 3: APPLICATION** | `{ x: 24, y: 280, width: 1072, height: 126, tone: 'emerald' }` | `y: 352` | 4-col: `180, 433, 686, 940` OR 5-col: `130, 345, 560, 775, 990` |
+| **Tier 4: DATA** | `{ x: 24, y: 424, width: 1072, height: 126, tone: 'amber' }` | `y: 496` | 4-col: `180, 433, 686, 940` OR 5-col: `130, 345, 560, 775, 990` |
+| **Tier 5: ASYNC & OPS** | `{ x: 24, y: 568, width: 1072, height: 168, tone: 'cyan' }` | `y: 636` (or `y: 626` + `y: 696` dual-row) | 5-col: `130, 345, 560, 775, 990` OR 6-col (`dx=174`): `120, 294, 468, 642, 816, 990` |
+
+> **Geometry Tip:** Every horizontal slot gap above is `≥ 174px` (well above the `158px` validator threshold), and every tier vertical gap is `132–144px` (well above `60px`). Zero overlaps guaranteed!
+
+---
+
+### 4.3 Vertical 9:16 Reel Canvas (`viewBox="0 0 540 620"`, Card = `128×66`)
+
+Safe Bounds: `x ∈ [72, 468]`, `y ∈ [52, 578]`. Minimum separation: `|dx| ≥ 126` OR `|dy| ≥ 68` (enforced for `standard` lessons).
 Flow runs **TOP → BOTTOM** in Reel mode so phone viewers read naturally downward!
 
 #### Reel Pattern A: 4-Row Top-to-Bottom Stack (6–8 nodes)
@@ -160,28 +190,35 @@ Flow runs **TOP → BOTTOM** in Reel mode so phone viewers read naturally downwa
 
 ## 5. Pictorial Component Icon Dictionary (`NodeIconType`)
 
-Use **ONLY** these 18 exact icon strings:
+Use **ONLY** these 25 exact icon strings:
 
 | Icon Value | Visual Pictogram | Use For |
 |---|---|---|
 | `'browser'` | Browser window with traffic lights | Web client, desktop user |
 | `'mobile'` | Smartphone frame | iOS/Android mobile shopper/user |
+| `'users'` | Multi-user silhouette group | Web / mobile / API clients tier |
 | `'dns'` | Globe + check badge | DNS resolver, GeoDNS, Route 53 |
 | `'cdn'` | Radial edge PoP nodes | Cloudflare, CloudFront, Fastly edge |
 | `'load-balancer'` | Traffic splitter arrows | L4/L7 Load Balancer, Envoy, NGINX, ALB |
 | `'api-gateway'` | Vertical gate + pass-through | Kong, API Gateway, BFF |
 | `'server'` | Stacked 2U rack servers | Stateless Web/App Server Pool |
-| `'microservice'` | 3D isometric service cube | Domain microservice (Order, Feed, Chat) |
+| `'microservice'` | 3D isometric service cube | Domain microservice (Order, Feed, Chat, KGS) |
 | `'cache'` | Lightning RAM box | Redis, Valkey, Memcached, L1 LRU |
-| `'database'` | Classic 3-ring cylinder | PostgreSQL, MySQL, MongoDB Primary |
+| `'database'` | Classic 3-ring cylinder | PostgreSQL, MySQL, Cassandra, MongoDB |
 | `'replica'` | Dual synced cylinders | Read Replica, Standby DB |
+| `'coordinator'` | 3-node consensus mesh | ZooKeeper, etcd, Consul leases |
 | `'queue'` | Partitioned message slots | Kafka, RabbitMQ, SQS, Kinesis |
-| `'worker'` | Spinning processor gear | Async Consumer, Background Worker |
+| `'worker'` | Spinning processor gear | Async Consumer, Expiry/Background Worker |
+| `'stream-processor'` | Parallel wave streams | Apache Flink, Spark Streaming, Kafka Streams |
+| `'analytics-db'` | Columnar bar chart box | ClickHouse, BigQuery, Druid, Pinot |
+| `'dashboard'` | Split chart monitor | Grafana, Kibana, Stats API UI |
 | `'rate-limiter'` | Shield with gate | Rate Limiter Middleware |
 | `'token-bucket'` | Bucket with dripping tokens | Redis Token Bucket / Leaky Bucket |
 | `'firewall'` | Shield block | WAF, Bot Traffic, DDoS Attacker |
 | `'storage'` | Layered object vault | Amazon S3, GCS, Blob Storage |
-| `'monitor'` | Heartbeat pulse screen | Rules Store, etcd, Metrics, Circuit Monitor |
+| `'monitor'` | Heartbeat pulse screen | Prometheus, Datadog, Circuit Monitor |
+| `'llm'` | Sparkle compute chip | LLM Inference, Agent Runtime, Embeddings |
+| `'search'` | Magnifying lens | Elasticsearch, OpenSearch, Trie, Vector DB |
 
 ---
 

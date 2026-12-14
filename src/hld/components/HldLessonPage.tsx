@@ -10,14 +10,30 @@ import {
   Play,
   XCircle,
 } from 'lucide-react';
-import type { DiagramNode, HldLesson } from '../types';
-import { getModuleById } from '../modules';
+import type { DiagramNode, HldLesson, PacketTone, WorkflowFlowStepItem } from '../types';
+import { getModuleById, getSystemDesignCategoryById } from '../modules';
 import { getAdjacentLessons } from '../lessons';
 import { applyClientSeo, buildHldLessonSeo } from '../seo';
 import { HldNavbar } from './HldNavbar';
 import { HldDiagramSvg } from './HldDiagramSvg';
 
 const STORAGE_KEY = 'ikshitij_hld_completed_v1';
+
+const FLOW_TONE_DOT: Record<PacketTone, string> = {
+  blue: 'bg-blue-500',
+  emerald: 'bg-emerald-500',
+  amber: 'bg-amber-500',
+  rose: 'bg-rose-500',
+  zinc: 'bg-zinc-500',
+};
+
+const FLOW_TONE_TEXT: Record<PacketTone, string> = {
+  blue: 'text-blue-600 dark:text-blue-400',
+  emerald: 'text-emerald-600 dark:text-emerald-400',
+  amber: 'text-amber-600 dark:text-amber-400',
+  rose: 'text-rose-600 dark:text-rose-400',
+  zinc: 'text-zinc-600 dark:text-zinc-400',
+};
 
 interface HldLessonPageProps {
   lesson: HldLesson;
@@ -42,10 +58,15 @@ export function HldLessonPage({ lesson, onNavigate }: HldLessonPageProps) {
   const [stepIdx, setStepIdx] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const [selectedNode, setSelectedNode] = useState<DiagramNode | null>(null);
+  const [activeFlowId, setActiveFlowId] = useState<string | null>(null);
+  const [hoveredFlowItem, setHoveredFlowItem] = useState<WorkflowFlowStepItem | null>(null);
   const [quizAnswers, setQuizAnswers] = useState<Record<string, number>>({});
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
 
+  const isWorkflow = lesson.track === 'system-design-workflow';
+  const isWorkflowCanvas = lesson.diagram.layout === 'workflow';
   const mod = getModuleById(lesson.moduleId);
+  const sdCategory = getSystemDesignCategoryById(lesson.systemDesignCategory);
   const { prev, next } = getAdjacentLessons(lesson.slug);
   const currentStep = lesson.steps[stepIdx] ?? lesson.steps[0];
 
@@ -53,6 +74,8 @@ export function HldLessonPage({ lesson, onNavigate }: HldLessonPageProps) {
     setStepIdx(0);
     setIsPlaying(true);
     setSelectedNode(null);
+    setActiveFlowId(null);
+    setHoveredFlowItem(null);
     setQuizAnswers({});
     applyClientSeo(buildHldLessonSeo(lesson));
 
@@ -84,6 +107,7 @@ export function HldLessonPage({ lesson, onNavigate }: HldLessonPageProps) {
 
   const goStep = useCallback(
     (idx: number) => {
+      setActiveFlowId(null);
       setStepIdx(Math.max(0, Math.min(lesson.steps.length - 1, idx)));
     },
     [lesson.steps.length]
@@ -112,7 +136,7 @@ export function HldLessonPage({ lesson, onNavigate }: HldLessonPageProps) {
     <div className="min-h-screen bg-[#fafafa] text-zinc-900 antialiased dark:bg-[#09090b] dark:text-zinc-100">
       <HldNavbar onNavigate={onNavigate} currentPath={`/hld/${lesson.slug}`} />
 
-      <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6 md:py-12">
+      <main className={`mx-auto px-4 py-8 sm:px-6 md:py-12 ${isWorkflowCanvas ? 'max-w-5xl' : 'max-w-4xl'}`}>
         <article>
           {/* Minimal Editorial Header */}
           <header className="mx-auto mb-8 max-w-3xl space-y-3">
@@ -127,11 +151,26 @@ export function HldLessonPage({ lesson, onNavigate }: HldLessonPageProps) {
               >
                 HLD
               </a>
-              {mod && (
+              {isWorkflow ? (
                 <>
                   <span aria-hidden="true">/</span>
-                  <span>{mod.shortTitle}</span>
+                  <span className="font-medium text-blue-600 dark:text-blue-400">
+                    System Design Workflows
+                  </span>
+                  {sdCategory && (
+                    <>
+                      <span aria-hidden="true">/</span>
+                      <span>{sdCategory.shortTitle}</span>
+                    </>
+                  )}
                 </>
+              ) : (
+                mod && (
+                  <>
+                    <span aria-hidden="true">/</span>
+                    <span>{mod.shortTitle}</span>
+                  </>
+                )
               )}
               <span aria-hidden="true">·</span>
               <span>{lesson.seo.readingTimeMinutes} min read</span>
@@ -168,13 +207,83 @@ export function HldLessonPage({ lesson, onNavigate }: HldLessonPageProps) {
             </div>
           </header>
 
-          {/* INTERACTIVE DIAGRAM (Minimal 3-control bar: Prev, Play/Pause, Next) */}
+          {/* INTERACTIVE DIAGRAM */}
           <section
             id="interactive-diagram"
             aria-label="Interactive architecture diagram"
             className="mb-12 overflow-hidden rounded-xl border border-zinc-200/90 bg-white dark:border-zinc-800 dark:bg-[#101014]"
           >
-            <figure className="relative aspect-[960/500] w-full p-2 sm:p-3">
+            {/* Interactive Flow Path Selector Bar (for Multi-Tier System Design Workflows) */}
+            {lesson.workflowFlows && lesson.workflowFlows.length > 0 && (
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200/80 bg-zinc-50/70 px-4 py-2.5 dark:border-zinc-800 dark:bg-zinc-900/50">
+                <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Highlight architecture flow">
+                  <button
+                    type="button"
+                    onClick={() => setActiveFlowId(null)}
+                    className={`cursor-pointer rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
+                      activeFlowId === null
+                        ? 'bg-zinc-950 text-white dark:bg-white dark:text-zinc-950'
+                        : 'text-zinc-600 hover:bg-zinc-200/70 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white'
+                    }`}
+                  >
+                    Step-by-Step
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setActiveFlowId(activeFlowId === 'all' ? null : 'all')}
+                    className={`cursor-pointer rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
+                      activeFlowId === 'all'
+                        ? 'bg-zinc-950 text-white dark:bg-white dark:text-zinc-950'
+                        : 'text-zinc-600 hover:bg-zinc-200/70 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white'
+                    }`}
+                  >
+                    All Flows
+                  </button>
+
+                  {lesson.workflowFlows.map((flow) => {
+                    const isSelected = activeFlowId === flow.id;
+                    return (
+                      <button
+                        key={flow.id}
+                        type="button"
+                        onClick={() => {
+                          if (isSelected) {
+                            setActiveFlowId(null);
+                          } else {
+                            setActiveFlowId(flow.id);
+                            if (flow.stepNumbers[0]) {
+                              setStepIdx(Math.max(0, flow.stepNumbers[0] - 1));
+                            }
+                          }
+                        }}
+                        className={`inline-flex cursor-pointer items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
+                          isSelected
+                            ? 'border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-950'
+                            : 'border-zinc-200/90 bg-white text-zinc-700 hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-300 dark:hover:border-zinc-700'
+                        }`}
+                      >
+                        <span
+                          aria-hidden="true"
+                          className={`inline-block h-2 w-2 rounded-full ${FLOW_TONE_DOT[flow.tone]}`}
+                        />
+                        <span>{flow.shortLabel}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <span className="text-xs text-zinc-500 dark:text-zinc-400">
+                  Click any node to inspect notes
+                </span>
+              </div>
+            )}
+
+            <figure
+              className={`relative w-full p-2 sm:p-3 ${
+                isWorkflowCanvas ? 'aspect-[1120/760]' : 'aspect-[960/500]'
+              }`}
+            >
               <HldDiagramSvg
                 lesson={lesson}
                 step={currentStep}
@@ -182,6 +291,9 @@ export function HldLessonPage({ lesson, onNavigate }: HldLessonPageProps) {
                 theme={theme}
                 isPlaying={isPlaying}
                 selectedNodeId={selectedNode?.id ?? null}
+                activeFlowId={activeFlowId}
+                spotlightNodes={hoveredFlowItem?.highlightNodes}
+                spotlightEdges={hoveredFlowItem?.highlightEdges}
                 onSelectNode={(node) =>
                   setSelectedNode((prevNode) =>
                     prevNode?.id === node.id ? null : node
@@ -277,13 +389,18 @@ export function HldLessonPage({ lesson, onNavigate }: HldLessonPageProps) {
               </div>
             </div>
 
-            {/* Node Inspector (only appears when user clicks a box in the diagram) */}
+            {/* Node Inspector (appears when user clicks any component in the diagram) */}
             {selectedNode && (
               <div className="border-t border-zinc-200/80 bg-zinc-50/80 px-5 py-4 sm:px-6 dark:border-zinc-800 dark:bg-zinc-900/50">
                 <div className="flex items-start justify-between gap-4">
                   <div>
                     <h3 className="text-base font-semibold text-zinc-950 dark:text-white">
                       {selectedNode.label}
+                      {selectedNode.sublabel && (
+                        <span className="ml-2 font-mono text-xs font-normal text-zinc-500 dark:text-zinc-400">
+                          {selectedNode.sublabel}
+                        </span>
+                      )}
                     </h3>
                     <p className="mt-1 text-[15px] leading-relaxed text-zinc-700 dark:text-zinc-300">
                       {selectedNode.inspector.role}
@@ -297,6 +414,13 @@ export function HldLessonPage({ lesson, onNavigate }: HldLessonPageProps) {
                     Close
                   </button>
                 </div>
+
+                {selectedNode.note && (
+                  <p className="mt-3 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3.5 py-2 text-sm leading-relaxed text-amber-950 dark:text-amber-200">
+                    <strong className="font-semibold">Architecture note: </strong>
+                    {selectedNode.note}
+                  </p>
+                )}
 
                 <dl className="mt-3 grid gap-4 text-sm sm:grid-cols-3">
                   <div>
@@ -318,6 +442,68 @@ export function HldLessonPage({ lesson, onNavigate }: HldLessonPageProps) {
                     </dd>
                   </div>
                 </dl>
+              </div>
+            )}
+
+            {/* Interactive Numbered Flow Breakdown (hover to spotlight on canvas, click to jump to step) */}
+            {lesson.workflowFlows && lesson.workflowFlows.length > 0 && (
+              <div className="border-t border-zinc-200/80 bg-zinc-50/40 p-5 sm:p-6 dark:border-zinc-800 dark:bg-zinc-900/30">
+                <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="text-sm font-semibold tracking-tight text-zinc-950 dark:text-white">
+                    Numbered Request Flows
+                  </h3>
+                  <span className="text-xs text-zinc-500 dark:text-zinc-400">
+                    Hover any hop to spotlight · Click to animate that step
+                  </span>
+                </div>
+
+                <div className="grid gap-5 md:grid-cols-2">
+                  {lesson.workflowFlows.map((flow) => (
+                    <div key={flow.id} className="space-y-1.5">
+                      <div className="flex items-center gap-2 text-xs font-semibold tracking-wide text-zinc-700 uppercase dark:text-zinc-300">
+                        <span
+                          aria-hidden="true"
+                          className={`inline-block h-2 w-2 rounded-full ${FLOW_TONE_DOT[flow.tone]}`}
+                        />
+                        <span>{flow.label}</span>
+                      </div>
+
+                      <ul className="space-y-1">
+                        {flow.items.map((item) => {
+                          const isCurrent =
+                            currentStep.stepNumber === item.stepNumber && activeFlowId === null;
+                          return (
+                            <li key={`${flow.id}-${item.code}`}>
+                              <button
+                                type="button"
+                                onMouseEnter={() => setHoveredFlowItem(item)}
+                                onMouseLeave={() => setHoveredFlowItem(null)}
+                                onFocus={() => setHoveredFlowItem(item)}
+                                onBlur={() => setHoveredFlowItem(null)}
+                                onClick={() => {
+                                  setHoveredFlowItem(null);
+                                  goStep(item.stepNumber - 1);
+                                }}
+                                className={`flex w-full cursor-pointer items-baseline gap-2.5 rounded-md px-2 py-1 text-left text-[13.5px] leading-snug transition-colors ${
+                                  isCurrent
+                                    ? 'bg-zinc-200/70 text-zinc-950 dark:bg-zinc-800/80 dark:text-white'
+                                    : 'text-zinc-600 hover:bg-zinc-200/50 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-800/50 dark:hover:text-white'
+                                }`}
+                              >
+                                <span
+                                  className={`w-12 shrink-0 font-mono text-xs font-bold ${FLOW_TONE_TEXT[flow.tone]}`}
+                                >
+                                  {item.code}
+                                </span>
+                                <span>{item.summary}</span>
+                              </button>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
               </div>
             )}
           </section>
@@ -604,6 +790,30 @@ export function HldLessonPage({ lesson, onNavigate }: HldLessonPageProps) {
                 })}
               </div>
             </section>
+
+            {/* Failure Handling & Resilience Matrix (for System Design Workflows) */}
+            {lesson.failureModes && lesson.failureModes.length > 0 && (
+              <section id="failure-handling" className="space-y-4">
+                <h2 className="text-2xl font-bold tracking-tight text-zinc-950 dark:text-white">
+                  Failure Handling &amp; Resilience
+                </h2>
+                <div className="divide-y divide-zinc-200/80 rounded-xl border border-zinc-200/80 bg-white dark:divide-zinc-800 dark:border-zinc-800 dark:bg-zinc-900/40">
+                  {lesson.failureModes.map((fm) => (
+                    <div
+                      key={fm.component}
+                      className="grid gap-1.5 p-4 sm:grid-cols-[190px_1fr] sm:items-baseline sm:gap-4"
+                    >
+                      <div className="text-sm font-semibold text-rose-700 dark:text-rose-400">
+                        {fm.component}
+                      </div>
+                      <div className="text-[15px] leading-relaxed text-zinc-700 dark:text-zinc-300">
+                        {fm.mitigation}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
 
             {/* Cheat Sheet */}
             <section id="cheat-sheet" className="space-y-6">

@@ -1,8 +1,9 @@
-import { useEffect, useId, useRef } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import type {
   DiagramEdge,
   DiagramNode,
   DiagramStep,
+  DiagramZone,
   HldLesson,
   NodeStatus,
   PacketTone,
@@ -19,6 +20,13 @@ interface HldDiagramSvgProps {
   speed?: number;
   selectedNodeId?: string | null;
   onSelectNode?: (node: DiagramNode) => void;
+  /** Optional workflow filter: 'all' shows all flow paths together; a flowId isolates that flow; null/undefined uses current step */
+  activeFlowId?: string | null;
+  /** Optional spotlight overrides when hovering/selecting a numbered workflow item (e.g., W1, R6) */
+  spotlightNodes?: string[];
+  spotlightEdges?: string[];
+  /** Compact thumbnail mode (e.g. Hub card previews) */
+  compact?: boolean;
   svgRefExternal?: React.RefObject<SVGSVGElement | null>;
 }
 
@@ -75,6 +83,41 @@ const TONE_HEX: Record<PacketTone, { stroke: string; fill: string; text: string 
   zinc: { stroke: '#71717a', fill: '#52525b', text: '#ffffff' },
 };
 
+function getZoneColors(
+  tone: DiagramZone['tone'],
+  isDark: boolean,
+  isWorkflow: boolean,
+  palette: Palette
+) {
+  if (!isWorkflow || !tone) {
+    return {
+      fill: palette.zoneFill,
+      stroke: palette.zoneBorder,
+      label: palette.zoneLabel,
+    };
+  }
+
+  const darkMap: Record<NonNullable<DiagramZone['tone']>, { fill: string; stroke: string; label: string }> = {
+    zinc: { fill: 'rgba(255,255,255,0.025)', stroke: 'rgba(255,255,255,0.14)', label: '#a1a1aa' },
+    blue: { fill: 'rgba(59,130,246,0.065)', stroke: 'rgba(59,130,246,0.26)', label: '#60a5fa' },
+    emerald: { fill: 'rgba(16,185,129,0.06)', stroke: 'rgba(16,185,129,0.26)', label: '#34d399' },
+    amber: { fill: 'rgba(245,158,11,0.06)', stroke: 'rgba(245,158,11,0.26)', label: '#fbbf24' },
+    cyan: { fill: 'rgba(6,182,212,0.06)', stroke: 'rgba(6,182,212,0.26)', label: '#22d3ee' },
+    rose: { fill: 'rgba(244,63,94,0.06)', stroke: 'rgba(244,63,94,0.26)', label: '#fb7185' },
+  };
+
+  const lightMap: Record<NonNullable<DiagramZone['tone']>, { fill: string; stroke: string; label: string }> = {
+    zinc: { fill: 'rgba(15,23,42,0.03)', stroke: 'rgba(15,23,42,0.16)', label: '#475569' },
+    blue: { fill: 'rgba(59,130,246,0.065)', stroke: 'rgba(59,130,246,0.32)', label: '#1d4ed8' },
+    emerald: { fill: 'rgba(16,185,129,0.065)', stroke: 'rgba(16,185,129,0.32)', label: '#047857' },
+    amber: { fill: 'rgba(245,158,11,0.075)', stroke: 'rgba(217,119,6,0.34)', label: '#b45309' },
+    cyan: { fill: 'rgba(6,182,212,0.065)', stroke: 'rgba(8,145,178,0.32)', label: '#0e7490' },
+    rose: { fill: 'rgba(244,63,94,0.06)', stroke: 'rgba(225,29,72,0.30)', label: '#be123c' },
+  };
+
+  return (isDark ? darkMap : lightMap)[tone];
+}
+
 function getStatusStyles(status: NodeStatus, palette: Palette) {
   switch (status) {
     case 'active':
@@ -110,7 +153,7 @@ function getStatusStyles(status: NodeStatus, palette: Palette) {
       return {
         border: palette.cardBorder,
         accent: palette.textSecondary,
-        opacity: 0.38,
+        opacity: 0.34,
         strokeWidth: 1.1,
       };
     case 'idle':
@@ -127,18 +170,27 @@ function getStatusStyles(status: NodeStatus, palette: Palette) {
 function buildEdgePath(
   fromPos: { x: number; y: number },
   toPos: { x: number; y: number },
-  curve = 0
+  curve = 0,
+  halfW = 72,
+  halfH = 36
 ): { d: string; dReverse: string; midX: number; midY: number } {
   const dx = toPos.x - fromPos.x;
   const dy = toPos.y - fromPos.y;
   const dist = Math.hypot(dx, dy) || 1;
-  const trim = 38;
   const ux = dx / dist;
   const uy = dy / dist;
-  const sx = fromPos.x + ux * Math.min(trim, dist * 0.35);
-  const sy = fromPos.y + uy * Math.min(trim, dist * 0.35);
-  const ex = toPos.x - ux * Math.min(trim, dist * 0.35);
-  const ey = toPos.y - uy * Math.min(trim, dist * 0.35);
+
+  // Clip ray precisely to the card rectangle boundary (+4px clearance) so arrows & packets never cross node text
+  const padW = halfW + 4;
+  const padH = halfH + 4;
+  const tx = Math.abs(ux) > 1e-4 ? padW / Math.abs(ux) : Infinity;
+  const ty = Math.abs(uy) > 1e-4 ? padH / Math.abs(uy) : Infinity;
+  const boxTrim = Math.min(tx, ty, dist * 0.44);
+
+  const sx = fromPos.x + ux * boxTrim;
+  const sy = fromPos.y + uy * boxTrim;
+  const ex = toPos.x - ux * boxTrim;
+  const ey = toPos.y - uy * boxTrim;
 
   const nx = -uy;
   const ny = ux;
@@ -187,19 +239,26 @@ export function HldDiagramSvg({
   speed = 1,
   selectedNodeId = null,
   onSelectNode,
+  activeFlowId = null,
+  spotlightNodes,
+  spotlightEdges,
+  compact = false,
   svgRefExternal,
 }: HldDiagramSvgProps) {
   const uid = useId().replace(/:/g, '');
   const internalSvgRef = useRef<SVGSVGElement | null>(null);
   const svgRef = svgRefExternal ?? internalSvgRef;
+  const [hoveredNodeId, setHoveredNodeId] = useState<string | null>(null);
 
   const isReel = mode === 'reel';
+  const isWorkflow = !isReel && lesson.diagram.layout === 'workflow';
   const isDark = theme === 'dark';
   const palette = isDark ? DARK_PALETTE : LIGHT_PALETTE;
-  const width = isReel ? 540 : 960;
-  const height = isReel ? 620 : 500;
-  const cardW = isReel ? 128 : 144;
-  const cardH = isReel ? 66 : 72;
+
+  const width = isReel ? 540 : isWorkflow ? 1120 : 960;
+  const height = isReel ? 620 : isWorkflow ? 760 : 500;
+  const cardW = isReel ? 128 : isWorkflow ? 156 : 144;
+  const cardH = isReel ? 66 : isWorkflow ? 56 : 72;
 
   useEffect(() => {
     const svg = svgRef.current;
@@ -213,7 +272,7 @@ export function HldDiagramSvg({
     } catch {
       // ignore in non-SMIL environments
     }
-  }, [isPlaying, step.id, svgRef]);
+  }, [isPlaying, step.id, activeFlowId, svgRef]);
 
   const nodeMap = new Map<string, DiagramNode>();
   for (const node of lesson.diagram.nodes) {
@@ -226,7 +285,41 @@ export function HldDiagramSvg({
   const visibleEdgeSet = step.visibleEdges?.length
     ? new Set(step.visibleEdges)
     : null;
+
+  const hasSpotlight = Boolean(
+    (spotlightNodes && spotlightNodes.length > 0) ||
+      (spotlightEdges && spotlightEdges.length > 0)
+  );
+  const spotlightNodeSet = new Set(spotlightNodes ?? []);
+  const spotlightEdgeSet = new Set(spotlightEdges ?? []);
   const activeEdgeSet = new Set(step.activeEdges);
+
+  // Connected edges/nodes for hover exploration in interactive mode
+  const hoverEdgeIds = new Set<string>();
+  const hoverNeighborNodeIds = new Set<string>();
+  if (hoveredNodeId && !compact) {
+    hoverNeighborNodeIds.add(hoveredNodeId);
+    for (const edge of lesson.diagram.edges) {
+      if (edge.from === hoveredNodeId || edge.to === hoveredNodeId) {
+        hoverEdgeIds.add(edge.id);
+        hoverNeighborNodeIds.add(edge.from);
+        hoverNeighborNodeIds.add(edge.to);
+      }
+    }
+  }
+
+  // Flow filter active edge/node sets when user clicks a Flow pill (e.g., 'all', 'write', 'read')
+  const flowEdgeSet = new Set<string>();
+  const flowNodeSet = new Set<string>();
+  if (isWorkflow && activeFlowId) {
+    for (const edge of lesson.diagram.edges) {
+      if (activeFlowId === 'all' || edge.flowId === activeFlowId) {
+        flowEdgeSet.add(edge.id);
+        flowNodeSet.add(edge.from);
+        flowNodeSet.add(edge.to);
+      }
+    }
+  }
 
   const getPos = (node: DiagramNode) => (isReel ? node.reelPos : node.pos);
 
@@ -241,7 +334,7 @@ export function HldDiagramSvg({
     const toNode = nodeMap.get(edge.to);
     if (!fromNode || !toNode) continue;
     const curve = isReel ? (edge.reelCurve ?? 0) : (edge.curve ?? 0);
-    const geo = buildEdgePath(getPos(fromNode), getPos(toNode), curve);
+    const geo = buildEdgePath(getPos(fromNode), getPos(toNode), curve, cardW / 2, cardH / 2);
     edgeGeos.set(edge.id, { edge, ...geo });
   }
 
@@ -448,9 +541,10 @@ export function HldDiagramSvg({
       {/* Clean Minimal Canvas Background */}
       <rect width={width} height={height} fill={palette.bg} />
 
-      {/* Quiet Architectural Tier Zones */}
+      {/* Architectural Tier Zones */}
       {lesson.diagram.zones.map((zone) => {
         const box = isReel && zone.reel ? zone.reel : zone;
+        const zc = getZoneColors(zone.tone, isDark, isWorkflow, palette);
         return (
           <g key={zone.id}>
             <rect
@@ -459,17 +553,17 @@ export function HldDiagramSvg({
               width={box.width}
               height={box.height}
               rx="12"
-              fill={palette.zoneFill}
-              stroke={palette.zoneBorder}
-              strokeWidth="1"
-              strokeDasharray="4 4"
+              fill={zc.fill}
+              stroke={zc.stroke}
+              strokeWidth={isWorkflow ? '1.2' : '1'}
+              strokeDasharray={isWorkflow ? undefined : '4 4'}
             />
             <text
-              x={box.x + 12}
-              y={box.y + 19}
-              fill={palette.zoneLabel}
-              fontSize="10.5"
-              fontWeight="600"
+              x={box.x + 14}
+              y={box.y + 20}
+              fill={zc.label}
+              fontSize={isWorkflow ? '11' : '10.5'}
+              fontWeight="700"
               letterSpacing="0.06em"
               fontFamily="Geist Mono, ui-monospace, monospace"
             >
@@ -482,17 +576,33 @@ export function HldDiagramSvg({
       {/* Optional Ring Overlay */}
       {step.ringOverlay && renderRingOverlay(step.ringOverlay)}
 
-      {/* Edges / Connections */}
-      {Array.from(edgeGeos.values()).map(({ edge, d, midX, midY }) => {
-        const isActive = activeEdgeSet.has(edge.id);
+      {/* Edge Paths (drawn behind nodes) */}
+      {Array.from(edgeGeos.values()).map(({ edge, d }) => {
+        const isStepActive = activeEdgeSet.has(edge.id);
+        const isFlowSelected = Boolean(isWorkflow && activeFlowId && flowEdgeSet.has(edge.id));
+        const isSpotlightEdge = hasSpotlight && spotlightEdgeSet.has(edge.id);
+        const isHoveredEdge = Boolean(hoveredNodeId && hoverEdgeIds.has(edge.id));
+
+        const isActive = hasSpotlight
+          ? isSpotlightEdge
+          : hoveredNodeId && !compact
+            ? isHoveredEdge
+            : activeFlowId
+              ? isFlowSelected
+              : isStepActive;
+
         const packetForEdge = step.packets.find((p) => p.edgeId === edge.id);
-        const edgeToneKey = isActive
-          ? packetForEdge?.tone ?? 'emerald'
-          : 'idle';
+        const edgeToneKey: 'idle' | PacketTone = isActive
+          ? edge.tone ?? packetForEdge?.tone ?? 'emerald'
+          : isWorkflow && activeFlowId === 'all' && edge.tone
+            ? edge.tone
+            : 'idle';
+
         const strokeColor =
           edgeToneKey === 'idle'
             ? palette.edgeIdle
             : TONE_HEX[edgeToneKey].stroke;
+
         const dashArray =
           edge.style === 'dashed'
             ? '6 5'
@@ -500,49 +610,30 @@ export function HldDiagramSvg({
               ? '2.5 4'
               : undefined;
 
+        const edgeOpacity = isActive
+          ? 0.96
+          : isWorkflow
+            ? hasSpotlight || (hoveredNodeId && !compact) || (activeFlowId && activeFlowId !== 'all')
+              ? 0.14
+              : 0.28
+            : 0.45;
+
         return (
-          <g key={edge.id}>
-            <path
-              d={d}
-              fill="none"
-              stroke={strokeColor}
-              strokeWidth={isActive ? 2.2 : 1.4}
-              strokeDasharray={dashArray}
-              opacity={isActive ? 0.95 : 0.45}
-              markerEnd={`url(#${uid}-arrow-${edgeToneKey})`}
-              markerStart={
-                edge.bidirectional
-                  ? `url(#${uid}-arrow-${edgeToneKey})`
-                  : undefined
-              }
-            />
-            {edge.label && (
-              <g transform={`translate(${midX}, ${midY})`}>
-                <rect
-                  x={-(edge.label.length * 3.5 + 9)}
-                  y="-10.5"
-                  width={edge.label.length * 7 + 18}
-                  height="21"
-                  rx="6"
-                  fill={palette.edgeLabelBg}
-                  stroke={isActive ? strokeColor : palette.cardBorder}
-                  strokeWidth="1"
-                  opacity={isActive ? 0.98 : 0.78}
-                />
-                <text
-                  x="0"
-                  y="3.8"
-                  textAnchor="middle"
-                  fill={isActive ? palette.textPrimary : palette.edgeLabelText}
-                  fontSize="10.5"
-                  fontWeight={isActive ? '600' : '500'}
-                  fontFamily="Geist Mono, ui-monospace, monospace"
-                >
-                  {edge.label}
-                </text>
-              </g>
-            )}
-          </g>
+          <path
+            key={edge.id}
+            d={d}
+            fill="none"
+            stroke={strokeColor}
+            strokeWidth={isActive ? (isWorkflow ? 2.3 : 2.2) : 1.3}
+            strokeDasharray={dashArray}
+            opacity={edgeOpacity}
+            markerEnd={`url(#${uid}-arrow-${edgeToneKey})`}
+            markerStart={
+              edge.bidirectional
+                ? `url(#${uid}-arrow-${edgeToneKey})`
+                : undefined
+            }
+          />
         );
       })}
 
@@ -550,17 +641,42 @@ export function HldDiagramSvg({
       {lesson.diagram.nodes.map((node) => {
         if (visibleNodeSet && !visibleNodeSet.has(node.id)) return null;
         const pos = getPos(node);
-        const status: NodeStatus = step.nodeStates[node.id] ?? 'idle';
-        const style = getStatusStyles(status, palette);
-        const badge = step.nodeBadges?.[node.id];
+        const baseStatus: NodeStatus = step.nodeStates[node.id] ?? 'idle';
+
+        let effectiveStatus: NodeStatus = baseStatus;
+        if (hasSpotlight) {
+          effectiveStatus = spotlightNodeSet.has(node.id) ? 'active' : 'dimmed';
+        } else if (hoveredNodeId && !compact) {
+          effectiveStatus = hoverNeighborNodeIds.has(node.id)
+            ? hoveredNodeId === node.id
+              ? 'active'
+              : 'healthy'
+            : 'dimmed';
+        } else if (isWorkflow && activeFlowId) {
+          if (activeFlowId === 'all') {
+            effectiveStatus = 'idle';
+          } else {
+            effectiveStatus = flowNodeSet.has(node.id) ? 'active' : 'dimmed';
+          }
+        }
+
+        const style = getStatusStyles(effectiveStatus, palette);
+        const badge = !activeFlowId && !hasSpotlight ? step.nodeBadges?.[node.id] : undefined;
         const isSelected = selectedNodeId === node.id;
+        const isHovered = hoveredNodeId === node.id && !compact;
 
         return (
           <g
             key={node.id}
             transform={`translate(${pos.x}, ${pos.y})`}
-            opacity={style.opacity}
+            opacity={isSelected || isHovered ? 1 : style.opacity}
             onClick={() => onSelectNode?.(node)}
+            onMouseEnter={() => {
+              if (!compact && onSelectNode) setHoveredNodeId(node.id);
+            }}
+            onMouseLeave={() => {
+              if (hoveredNodeId === node.id) setHoveredNodeId(null);
+            }}
             style={{ cursor: onSelectNode ? 'pointer' : 'default' }}
             role={onSelectNode ? 'button' : undefined}
             tabIndex={onSelectNode ? 0 : undefined}
@@ -580,26 +696,37 @@ export function HldDiagramSvg({
               height={cardH}
               rx="10"
               fill={palette.cardBg}
-              stroke={isSelected ? '#10b981' : style.border}
-              strokeWidth={isSelected ? 2.4 : style.strokeWidth}
+              stroke={isSelected || isHovered ? '#10b981' : style.border}
+              strokeWidth={isSelected ? 2.4 : isHovered ? 2.1 : style.strokeWidth}
             />
+
+            {/* Subtle Note Indicator Dot (tells learner clicking opens component note) */}
+            {node.note && isWorkflow && !compact && (
+              <circle
+                cx={cardW / 2 - 9}
+                cy={-cardH / 2 + 9}
+                r="3.2"
+                fill="#f59e0b"
+                opacity="0.9"
+              />
+            )}
 
             {/* Pictorial SVG Icon */}
             <NodeIconSvg
               type={node.icon}
               color={palette.textPrimary}
               accent={style.accent}
-              x={-cardW / 2 + 23}
+              x={-cardW / 2 + (isWorkflow ? 20 : 23)}
               y={0}
-              size={isReel ? 23 : 26}
+              size={isReel ? 23 : isWorkflow ? 22 : 26}
             />
 
             {/* Readable Component Label & Sublabel */}
             <text
-              x={-cardW / 2 + 43}
+              x={-cardW / 2 + (isWorkflow ? 36 : 43)}
               y={node.sublabel ? -4 : 4}
               fill={palette.textPrimary}
-              fontSize={isReel ? '11.5' : '12.5'}
+              fontSize={isReel ? '11.5' : isWorkflow ? '11.5' : '12.5'}
               fontWeight="600"
               fontFamily="Geist Variable, Geist, system-ui, sans-serif"
             >
@@ -607,10 +734,10 @@ export function HldDiagramSvg({
             </text>
             {node.sublabel && (
               <text
-                x={-cardW / 2 + 43}
-                y={13}
+                x={-cardW / 2 + (isWorkflow ? 36 : 43)}
+                y={isWorkflow ? 11 : 13}
                 fill={palette.textSecondary}
-                fontSize={isReel ? '9.5' : '10.5'}
+                fontSize={isReel ? '9.5' : isWorkflow ? '9.2' : '10.5'}
                 fontFamily="Geist Mono, ui-monospace, monospace"
               >
                 {node.sublabel}
@@ -618,22 +745,22 @@ export function HldDiagramSvg({
             )}
 
             {/* Floating Step Status Badge */}
-            {badge && (
-              <g transform={`translate(0, ${-cardH / 2 - 12})`}>
+            {badge && !compact && (
+              <g transform={`translate(0, ${-cardH / 2 - 11})`}>
                 <rect
-                  x={-(badge.text.length * 3.6 + 11)}
-                  y="-10"
-                  width={badge.text.length * 7.2 + 22}
-                  height="20"
-                  rx="10"
+                  x={-(badge.text.length * 3.5 + 10)}
+                  y="-9.5"
+                  width={badge.text.length * 7 + 20}
+                  height="19"
+                  rx="9.5"
                   fill={TONE_HEX[badge.tone].fill}
                 />
                 <text
                   x="0"
-                  y="3.8"
+                  y="3.5"
                   textAnchor="middle"
                   fill={TONE_HEX[badge.tone].text}
-                  fontSize="10"
+                  fontSize="9.5"
                   fontWeight="700"
                   letterSpacing="0.02em"
                   fontFamily="Geist Mono, ui-monospace, monospace"
@@ -646,63 +773,143 @@ export function HldDiagramSvg({
         );
       })}
 
-      {/* Animated Moving Request / Data Packets */}
-      {step.packets.map((pkt) => {
-        if (!edgeGeos.has(pkt.edgeId)) return null;
-        const tone = TONE_HEX[pkt.tone];
-        const dur = `${Math.max(0.5, (pkt.durationSec ?? 1.8) / speed).toFixed(2)}s`;
-        const begin = `${((pkt.delaySec ?? 0) / speed).toFixed(2)}s`;
-        const pathHref = `#${uid}-path-${pkt.edgeId}-${pkt.reverse ? 'rev' : 'fwd'}`;
-        const pillW = pkt.label.length * 6.5 + 18;
+      {/* Edge Labels Layer (rendered above nodes so labels are never clipped by card edges) */}
+      {!compact &&
+        Array.from(edgeGeos.values()).map(({ edge, midX, midY }) => {
+          if (!edge.label) return null;
+          const isStepActive = activeEdgeSet.has(edge.id);
+          const isFlowSelected = Boolean(isWorkflow && activeFlowId && flowEdgeSet.has(edge.id));
+          const isSpotlightEdge = hasSpotlight && spotlightEdgeSet.has(edge.id);
+          const isHoveredEdge = Boolean(hoveredNodeId && hoverEdgeIds.has(edge.id));
 
-        return (
-          <g key={`${step.id}-${pkt.id}`}>
-            <g>
-              <animateMotion
-                dur={dur}
-                begin={begin}
-                repeatCount="indefinite"
-                calcMode="spline"
-                keySplines="0.4 0 0.2 1"
-                keyTimes="0;1"
-              >
-                <mpath href={pathHref} />
-              </animateMotion>
+          const isActive = hasSpotlight
+            ? isSpotlightEdge
+            : hoveredNodeId
+              ? isHoveredEdge
+              : activeFlowId
+                ? isFlowSelected
+                : isStepActive;
 
-              <circle
-                cx="0"
-                cy="0"
-                r="5.5"
-                fill={tone.fill}
-                stroke={palette.bg}
-                strokeWidth="2"
+          if (isWorkflow && !isActive) return null;
+
+          // Avoid overlapping static edge label + moving packet pill on the same actively animating workflow edge
+          const packetsActive = (!activeFlowId || activeFlowId === step.flowId) && !hasSpotlight;
+          const hasAnimatingPacket =
+            isWorkflow &&
+            isPlaying &&
+            packetsActive &&
+            !hoveredNodeId &&
+            step.packets.some((p) => p.edgeId === edge.id);
+          if (hasAnimatingPacket) return null;
+
+          const packetForEdge = step.packets.find((p) => p.edgeId === edge.id);
+          const edgeToneKey: 'idle' | PacketTone = isActive
+            ? edge.tone ?? packetForEdge?.tone ?? 'emerald'
+            : 'idle';
+          const strokeColor =
+            edgeToneKey === 'idle'
+              ? palette.edgeIdle
+              : TONE_HEX[edgeToneKey].stroke;
+
+          // In full-overview 'all' mode, show crisp flow codes (W1, R2, A1, E1) to avoid any label collisions
+          const displayLabel =
+            isWorkflow && activeFlowId === 'all' && !hoveredNodeId && !hasSpotlight
+              ? edge.label.split(' ')[0]
+              : edge.label;
+
+          return (
+            <g
+              key={`lbl-${edge.id}`}
+              transform={`translate(${midX}, ${midY})`}
+              style={{ pointerEvents: 'none' }}
+            >
+              <rect
+                x={-(displayLabel.length * 3.2 + 7)}
+                y="-9"
+                width={displayLabel.length * 6.4 + 14}
+                height="18"
+                rx="6"
+                fill={palette.edgeLabelBg}
+                stroke={isActive ? strokeColor : palette.cardBorder}
+                strokeWidth="1.1"
+                opacity={isActive ? 0.98 : 0.8}
               />
+              <text
+                x="0"
+                y="3.3"
+                textAnchor="middle"
+                fill={isActive ? palette.textPrimary : palette.edgeLabelText}
+                fontSize={isWorkflow ? '9.4' : '10.5'}
+                fontWeight={isActive ? '600' : '500'}
+                fontFamily="Geist Mono, ui-monospace, monospace"
+              >
+                {displayLabel}
+              </text>
+            </g>
+          );
+        })}
 
-              <g transform="translate(0, -18)">
-                <rect
-                  x={-pillW / 2}
-                  y="-10"
-                  width={pillW}
-                  height="20"
-                  rx="10"
-                  fill={tone.fill}
-                />
-                <text
-                  x="0"
-                  y="3.6"
-                  textAnchor="middle"
-                  fill={tone.text}
-                  fontSize="10"
-                  fontWeight="700"
-                  fontFamily="Geist Mono, ui-monospace, monospace"
+      {/* Animated Moving Request / Data Packets (hidden during full-overview filter so user can read static flows cleanly) */}
+      {(!activeFlowId || activeFlowId === step.flowId) &&
+        !hasSpotlight &&
+        step.packets.map((pkt) => {
+          if (!edgeGeos.has(pkt.edgeId)) return null;
+          const tone = TONE_HEX[pkt.tone];
+          const dur = `${Math.max(0.5, (pkt.durationSec ?? 1.8) / speed).toFixed(2)}s`;
+          const begin = `${((pkt.delaySec ?? 0) / speed).toFixed(2)}s`;
+          const pathHref = `#${uid}-path-${pkt.edgeId}-${pkt.reverse ? 'rev' : 'fwd'}`;
+          const pillW = pkt.label.length * 6.1 + 14;
+
+          return (
+            <g key={`${step.id}-${pkt.id}`} style={{ pointerEvents: 'none' }}>
+              <g>
+                <animateMotion
+                  dur={dur}
+                  begin={begin}
+                  repeatCount="indefinite"
+                  calcMode="spline"
+                  keySplines="0.4 0 0.2 1"
+                  keyTimes="0;1"
                 >
-                  {pkt.label}
-                </text>
+                  <mpath href={pathHref} />
+                </animateMotion>
+
+                <circle
+                  cx="0"
+                  cy="0"
+                  r="4.8"
+                  fill={tone.fill}
+                  stroke={palette.bg}
+                  strokeWidth="1.8"
+                />
+
+                {!compact && (
+                  <g transform="translate(0, -15)">
+                    <rect
+                      x={-pillW / 2}
+                      y="-9"
+                      width={pillW}
+                      height="18"
+                      rx="9"
+                      fill={tone.fill}
+                    />
+                    <text
+                      x="0"
+                      y="3.3"
+                      textAnchor="middle"
+                      fill={tone.text}
+                      fontSize="9.2"
+                      fontWeight="700"
+                      fontFamily="Geist Mono, ui-monospace, monospace"
+                    >
+                      {pkt.label}
+                    </text>
+                  </g>
+                )}
               </g>
             </g>
-          </g>
-        );
-      })}
+          );
+        })}
     </svg>
   );
 }

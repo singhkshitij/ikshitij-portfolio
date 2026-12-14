@@ -112,6 +112,9 @@ function buildInfographicHtml(lesson) {
     })
     .join('\n');
 
+  const isWorkflow = lesson.diagram.layout === 'workflow';
+  const viewBox = isWorkflow ? '0 0 1120 760' : '0 0 960 500';
+
   return `<!doctype html>
 <html>
 <head>
@@ -150,7 +153,7 @@ function buildInfographicHtml(lesson) {
     <div class="sub">${escapeXml(lesson.subtitle)}</div>
   </div>
   <div class="canvas">
-    <svg viewBox="0 0 960 500">
+    <svg viewBox="${viewBox}">
       <defs>
         <marker id="arrow-idle" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
           <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#94a3b8"/>

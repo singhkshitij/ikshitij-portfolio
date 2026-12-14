@@ -1,0 +1,262 @@
+// ============================================================================
+// SYSTEM DESIGN WORKFLOW TEMPLATE (Multi-Tier Interactive Architecture)
+// COPY THIS FILE TO: src/hld/lessons/<slug>.ts (OR UPGRADE EXISTING FILE IN-PLACE!)
+// ANTI-DUPLICATION RULE: Always check src/hld/lessons/index.ts first — if a similar
+// lesson already exists on /hld/, modify it in-place instead of creating a duplicate!
+// RUN `npm run validate:hld && npm run build`.
+// ============================================================================
+import type { HldLesson } from '../types';
+
+export const REPLACE_WORKFLOW_LESSON: HldLesson = {
+  // RULE: lowercase kebab-case matching filename & CURRICULUM_ROADMAP.md
+  slug: 'design-replace-topic',
+  // RULE: unique positive integer matching CURRICULUM_ROADMAP.md
+  lessonNumber: 99,
+  // RULE: keep canonical moduleId ('case-studies' for end-to-end systems)
+  moduleId: 'case-studies',
+  // RULE: ALWAYS set track & systemDesignCategory for Notion System Design Workflows
+  track: 'system-design-workflow',
+  // RULE: 'read-heavy-systems' | 'event-driven-systems' | 'async-jobs-workers'
+  //     | 'distributed-storage' | 'transactional-systems' | 'batch-data-pipelines'
+  //     | 'realtime-collaborative' | 'media-streaming' | 'agentic-ai-systems'
+  systemDesignCategory: 'read-heavy-systems',
+
+  // RULE: 30-65 chars, concrete H1
+  title: 'Design <System Name> (High-Level Design)',
+  // RULE: 85-155 chars, concrete mechanism + scale + outcome
+  subtitle:
+    'Trace <System> end to end across Edge, Application, Data, and Async tiers with interactive write, read, and failure paths.',
+  difficulty: 'Intermediate',
+  // RULE: 45-80 words
+  summary:
+    'Write 45-80 words summarizing the end-to-end multi-tier architecture, write/read/async workflows, capacity math, and failure trade-offs.',
+
+  seo: {
+    // RULE: STRICTLY 45-65 characters. Include primaryKeyword + " | Kshitij"
+    metaTitle: '<Primary Keyword> Architecture & Flow | Kshitij',
+    // RULE: STRICTLY 135-165 characters. Include primaryKeyword
+    metaDescription:
+      'Interactive <primary keyword> walkthrough: multi-tier Edge, App, Data, and Async flows, capacity math, trade-offs, and failure handling.',
+    primaryKeyword: 'replace with unique primary keyword',
+    secondaryKeywords: [
+      'secondary keyword 1',
+      'secondary keyword 2',
+      'secondary keyword 3',
+      'secondary keyword 4',
+    ],
+    publishedAt: '2026-12-14',
+    updatedAt: '2026-12-14',
+    readingTimeMinutes: 9,
+  },
+
+  infographic: {
+    src: '/assets/hld/design-replace-topic-infographic.webp',
+    alt: 'System design workflow infographic for <System> showing Edge, Application, Data, and Async tiers (min 25 chars)',
+    caption: 'End-to-end multi-tier workflow summary covering write, read, and async pipelines.',
+    width: 1600,
+    height: 900,
+  },
+
+  reel: {
+    hook: 'How <System> Handles 100K RPS Without Melting DBs',
+    tag: 'HLD WORKFLOW · 99',
+    cta: 'Interactive workflow & math at ikshitij.com/hld',
+    accent: 'blue',
+  },
+
+  diagram: {
+    // RULE: ALWAYS 'workflow' (1120x760 5-tier canvas, 8-22 nodes)
+    layout: 'workflow',
+    ariaTitle: 'Interactive multi-tier system design diagram for <System>',
+    ariaDescription:
+      'Five-tier architecture diagram covering Clients, Edge, Application, Data, and Async tiers with color-coded interactive request flows.',
+    // RULE: Use Pattern W zones from CONTENT_CREATION_PLAYBOOK.md Section 4.2
+    zones: [
+      {
+        id: 'tier-clients',
+        label: 'CLIENTS',
+        x: 360,
+        y: 16,
+        width: 400,
+        height: 102,
+        reel: { x: 24, y: 18, width: 492, height: 100 },
+        tone: 'zinc',
+      },
+      {
+        id: 'tier-edge',
+        label: 'EDGE',
+        x: 24,
+        y: 136,
+        width: 1072,
+        height: 126,
+        reel: { x: 24, y: 132, width: 492, height: 112 },
+        tone: 'blue',
+      },
+      {
+        id: 'tier-app',
+        label: 'APPLICATION (STATELESS, AUTOSCALED)',
+        x: 24,
+        y: 280,
+        width: 1072,
+        height: 126,
+        reel: { x: 24, y: 258, width: 492, height: 112 },
+        tone: 'emerald',
+      },
+      {
+        id: 'tier-data',
+        label: 'DATA',
+        x: 24,
+        y: 424,
+        width: 1072,
+        height: 126,
+        reel: { x: 24, y: 384, width: 492, height: 112 },
+        tone: 'amber',
+      },
+      {
+        id: 'tier-async',
+        label: 'ASYNC: ANALYTICS & WORKERS',
+        x: 24,
+        y: 568,
+        width: 1072,
+        height: 168,
+        reel: { x: 24, y: 508, width: 492, height: 96 },
+        tone: 'cyan',
+      },
+    ],
+    // RULE: 8-22 nodes using Pattern W collision-free slots (|dx| >= 158 OR |dy| >= 60).
+    // label <= 18 chars, sublabel <= 22 chars. Add `note` for key architectural callouts!
+    nodes: [
+      {
+        id: 'clients',
+        label: 'Clients',
+        sublabel: 'Web · Mobile · API',
+        icon: 'users',
+        pos: { x: 560, y: 76 },
+        reelPos: { x: 270, y: 68 },
+        inspector: {
+          role: 'End users and API consumers issuing read and write requests.',
+          examples: ['Web App', 'iOS / Android', 'Partner SDK'],
+          bottleneck: 'Spiky traffic bursts and bots hammer origin endpoints without edge caching.',
+          scalingTip: 'Push read traffic to CDN edge and apply per-API-key rate limits at the gateway.',
+        },
+      },
+      // ... Add 7-21 more nodes across Edge (y: 208), App (y: 352), Data (y: 496), Async (y: 636)
+    ],
+    // RULE: Assign `flowId` ('write' | 'read' | 'analytics' | 'cleanup') & `tone` to every edge!
+    edges: [
+      {
+        id: 'e-w1',
+        from: 'clients',
+        to: 'clients',
+        label: 'W1 POST /api',
+        flowId: 'write',
+        tone: 'blue',
+        style: 'solid',
+        curve: 0,
+      },
+    ],
+  },
+
+  // RULE: >= 2 color-coded flows matching the diagram edges & steps
+  workflowFlows: [
+    {
+      id: 'write',
+      label: 'Write path (W1–W4)',
+      shortLabel: 'Write (W1–W4)',
+      tone: 'blue',
+      lineStyle: 'solid',
+      stepNumbers: [1, 2],
+      items: [
+        {
+          code: 'W1',
+          summary: 'Client sends write request through API Gateway with auth and rate limits.',
+          stepNumber: 1,
+          highlightNodes: ['clients'],
+          highlightEdges: ['e-w1'],
+        },
+      ],
+    },
+    {
+      id: 'read',
+      label: 'Read path (R1–R4)',
+      shortLabel: 'Read (R1–R4)',
+      tone: 'emerald',
+      lineStyle: 'solid',
+      stepNumbers: [3, 4],
+      items: [
+        {
+          code: 'R1',
+          summary: 'Client reads hot data via DNS, CDN edge, and Redis cache-aside.',
+          stepNumber: 3,
+          highlightNodes: ['clients'],
+          highlightEdges: ['e-w1'],
+        },
+      ],
+    },
+  ],
+
+  // RULE: >= 4 failure handling & resilience items (mirrors Notion Failure Handling card)
+  failureModes: [
+    {
+      component: 'Cache node down',
+      mitigation: 'Replica promotes automatically; misses fall through to primary store behind rate limits.',
+    },
+    {
+      component: 'DB node down',
+      mitigation: 'RF=3 with quorum writes and local reads keep serving; hinted handoff repairs on recovery.',
+    },
+    {
+      component: 'Queue down',
+      mitigation: 'Hot read/write paths stay unaffected; async telemetry buffers locally or degrades gracefully.',
+    },
+    {
+      component: 'Region outage',
+      mitigation: 'GeoDNS fails over to standby region while multi-DC database replication preserves data.',
+    },
+  ],
+
+  // RULE: 5-6 steps tracing Write, Read, Async, and Failure Resilience
+  steps: [
+    // Copy step schema from LESSON_TEMPLATE.ts.txt; add optional `flowId: 'write' | 'read' | ...`
+  ],
+
+  deepDive: [],
+  capacityMath: {
+    heading: 'Capacity Estimates',
+    scenario: 'Concrete scale assumptions.',
+    assumptions: ['Assumption 1', 'Assumption 2', 'Assumption 3'],
+    calculations: [
+      { label: 'Write QPS', formula: 'A / B', result: 'X/s' },
+      { label: 'Read QPS', formula: 'X × 100', result: 'Y/s' },
+      { label: 'Storage', formula: 'Rows × Size', result: 'Z TB' },
+    ],
+    conclusion: 'Concise takeaway.',
+  },
+  comparison: {
+    heading: 'Trade-Offs — What We Chose and Why',
+    summary: 'Key architectural decisions and why each option wins at scale.',
+    columns: ['Decision', 'Chosen', 'Over', 'Why'],
+    rows: [
+      ['Area 1', 'Choice A', 'Alt B', 'Concrete engineering reason'],
+      ['Area 2', 'Choice A', 'Alt B', 'Concrete engineering reason'],
+      ['Area 3', 'Choice A', 'Alt B', 'Concrete engineering reason'],
+      ['Area 4', 'Choice A', 'Alt B', 'Concrete engineering reason'],
+    ],
+  },
+  cheatSheet: {
+    whenToUse: ['Trigger 1', 'Trigger 2'],
+    whenToAvoid: ['Anti-pattern 1', 'Anti-pattern 2'],
+    keyNumbers: [
+      { label: 'Metric 1', value: 'Val 1' },
+      { label: 'Metric 2', value: 'Val 2' },
+      { label: 'Metric 3', value: 'Val 3' },
+      { label: 'Metric 4', value: 'Val 4' },
+      { label: 'Metric 5', value: 'Val 5' },
+      { label: 'Metric 6', value: 'Val 6' },
+    ],
+    commonMistakes: ['Mistake 1', 'Mistake 2', 'Mistake 3'],
+  },
+  quiz: [],
+  faqs: [],
+  relatedSlugs: ['caching-strategies-explained', 'consistent-hashing'],
+};

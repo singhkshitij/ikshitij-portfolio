@@ -150,7 +150,7 @@ export const whatHappensWhenYouTypeAUrlLesson: HldLesson = {
         id: 'cache',
         label: 'Redis Cache',
         sublabel: 'In-Memory · ~1ms',
-        icon: 'cache',
+        icon: 'redis',
         pos: { x: 828, y: 155 },
         reelPos: { x: 140, y: 506 },
         inspector: {
@@ -164,7 +164,7 @@ export const whatHappensWhenYouTypeAUrlLesson: HldLesson = {
         id: 'db',
         label: 'PostgreSQL DB',
         sublabel: 'Durable Disk · ~18ms',
-        icon: 'database',
+        icon: 'postgresql',
         pos: { x: 828, y: 345 },
         reelPos: { x: 400, y: 506 },
         inspector: {

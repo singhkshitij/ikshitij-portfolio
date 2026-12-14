@@ -65,65 +65,50 @@ export const REPLACE_WORKFLOW_LESSON: HldLesson = {
   },
 
   diagram: {
-    // RULE: ALWAYS 'workflow' (1120x760 5-tier canvas, 8-22 nodes)
+    // RULE: ALWAYS 'workflow' (1120x760 causal left-to-right flow canvas, 8-22 nodes)
+    // NEVER stack 5 generic infra layers (Clients/Edge/App/Data/Async). Group by request flows (Pattern F)!
     layout: 'workflow',
-    ariaTitle: 'Interactive multi-tier system design diagram for <System>',
+    ariaTitle: 'Interactive causal HLD flow diagram for <System>',
     ariaDescription:
-      'Five-tier architecture diagram covering Clients, Edge, Application, Data, and Async tiers with color-coded interactive request flows.',
-    // RULE: Use Pattern W zones from CONTENT_CREATION_PLAYBOOK.md Section 4.2
+      'Causal left-to-right system architecture diagram tracing Write, Read, and Async/Ops flows with original datastore icons and interactive step animations.',
+    // RULE: Use Pattern F flow-grouped zones from CONTENT_CREATION_PLAYBOOK.md Section 4.2
     zones: [
       {
-        id: 'tier-clients',
-        label: 'CLIENTS',
-        x: 360,
+        id: 'flow-write',
+        label: 'WRITE / CONTROL FLOW (W1–W6)',
+        x: 222,
         y: 16,
-        width: 400,
-        height: 102,
-        reel: { x: 24, y: 18, width: 492, height: 100 },
-        tone: 'zinc',
-      },
-      {
-        id: 'tier-edge',
-        label: 'EDGE',
-        x: 24,
-        y: 136,
-        width: 1072,
-        height: 126,
-        reel: { x: 24, y: 132, width: 492, height: 112 },
+        width: 874,
+        height: 224,
+        reel: { x: 24, y: 18, width: 492, height: 150 },
         tone: 'blue',
       },
       {
-        id: 'tier-app',
-        label: 'APPLICATION (STATELESS, AUTOSCALED)',
+        id: 'flow-read',
+        label: 'READ / HOT PATH FLOW (R1–R7)',
         x: 24,
-        y: 280,
+        y: 318,
         width: 1072,
-        height: 126,
-        reel: { x: 24, y: 258, width: 492, height: 112 },
+        height: 228,
+        reel: { x: 24, y: 182, width: 492, height: 220 },
         tone: 'emerald',
       },
       {
-        id: 'tier-data',
-        label: 'DATA',
+        id: 'flow-async',
+        label: 'ASYNC ANALYTICS & BACKGROUND OPS (A1–A4)',
         x: 24,
-        y: 424,
+        y: 564,
         width: 1072,
-        height: 126,
-        reel: { x: 24, y: 384, width: 492, height: 112 },
-        tone: 'amber',
-      },
-      {
-        id: 'tier-async',
-        label: 'ASYNC: ANALYTICS & WORKERS',
-        x: 24,
-        y: 568,
-        width: 1072,
-        height: 168,
-        reel: { x: 24, y: 508, width: 492, height: 96 },
+        height: 178,
+        reel: { x: 24, y: 416, width: 492, height: 184 },
         tone: 'cyan',
       },
     ],
-    // RULE: 8-22 nodes using Pattern W collision-free slots (|dx| >= 158 OR |dy| >= 60).
+    // RULE: 8-22 nodes using Pattern F causal flow slots (|dx| >= 158 OR |dy| >= 60).
+    // Keep Clients/Producers on far left (x: 105, y: 250) and shared datastores on right spine (x: 990).
+    // ALWAYS use original datastore icons ('redis', 'postgresql', 'mysql', 'cassandra', 'kafka',
+    // 'clickhouse', 's3', 'elasticsearch', 'mongodb', 'dynamodb', 'etcd', 'zookeeper', 'flink',
+    // 'spark', 'prometheus', 'grafana') when naming real datastores!
     // label <= 18 chars, sublabel <= 22 chars. Add `note` for key architectural callouts!
     nodes: [
       {
@@ -131,7 +116,7 @@ export const REPLACE_WORKFLOW_LESSON: HldLesson = {
         label: 'Clients',
         sublabel: 'Web · Mobile · API',
         icon: 'users',
-        pos: { x: 560, y: 76 },
+        pos: { x: 105, y: 250 },
         reelPos: { x: 270, y: 68 },
         inspector: {
           role: 'End users and API consumers issuing read and write requests.',
@@ -140,15 +125,18 @@ export const REPLACE_WORKFLOW_LESSON: HldLesson = {
           scalingTip: 'Push read traffic to CDN edge and apply per-API-key rate limits at the gateway.',
         },
       },
-      // ... Add 7-21 more nodes across Edge (y: 208), App (y: 352), Data (y: 496), Async (y: 636)
+      // ... Add Write Flow nodes (y: 152, branches y: 66/78 & 192), Read Flow nodes (y: 386 & 498, stores at x: 990),
+      // and Async Flow nodes (y: 682, metrics y: 608, workers x: 990, y: 656)
     ],
     // RULE: Assign `flowId` ('write' | 'read' | 'analytics' | 'cleanup') & `tone` to every edge!
+    // Keep horizontal adjacent edge labels <= 9-10 chars (e.g., 'W1 POST', 'R2 Edge', 'A4 Stats')
+    // and use `curve` whenever an edge bypasses an intermediate node!
     edges: [
       {
         id: 'e-w1',
         from: 'clients',
         to: 'clients',
-        label: 'W1 POST /api',
+        label: 'W1 POST',
         flowId: 'write',
         tone: 'blue',
         style: 'solid',

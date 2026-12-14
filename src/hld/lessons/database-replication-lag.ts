@@ -133,7 +133,7 @@ export const databaseReplicationLagLesson: HldLesson = {
         id: 'primary',
         label: 'Primary DB',
         sublabel: 'Leader · WAL',
-        icon: 'database',
+        icon: 'postgresql',
         pos: { x: 585, y: 145 },
         reelPos: { x: 140, y: 350 },
         inspector: {

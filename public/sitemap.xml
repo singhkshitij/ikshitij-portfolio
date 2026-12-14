@@ -88,13 +88,13 @@
   </url>
   <url>
     <loc>https://ikshitij.com/hld/design-a-rate-limiter</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://ikshitij.com/assets/hld/design-a-rate-limiter-infographic.webp</image:loc>
       <image:title>Design a Distributed Rate Limiter (100K+ RPM) — Architecture Flow Infographic</image:title>
-      <image:caption>Distributed API Gateway rate limiter using atomic Redis Token Bucket Lua scripts to block 40K RPS bot floods with HTTP 429.</image:caption>
+      <image:caption>End-to-end distributed rate limiter workflow: edge ingress (Q1–Q5), L1 + atomic Redis Lua checks (L1–L4), HTTP 429 fast-reject (D1), etcd rule push (C1–C3), and Flink adaptive feedback (A1–A4).</image:caption>
     </image:image>
   </url>
   <url>
@@ -110,13 +110,13 @@
   </url>
   <url>
     <loc>https://ikshitij.com/hld/kafka-architecture-partitions</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://ikshitij.com/assets/hld/kafka-architecture-partitions-infographic.png</image:loc>
-      <image:title>How Apache Kafka Handles Millions of Events/Sec — Architecture Flow Infographic</image:title>
-      <image:caption>Keyed topic partitioning, OS page cache zero-copy sendfile(), 1:1 consumer group parallelism with DLQ, and ISR replication under KRaft.</image:caption>
+      <image:title>Distributed Message Queue (Apache Kafka HLD) — Architecture Flow Infographic</image:title>
+      <image:caption>End-to-end distributed message queue (Kafka) architecture: produce (P0–P4), ISR + KRaft (R1–R2, K1–K2), zero-copy consume (C1–C4), retry/DLQ (D1–D2), and S3 tiering + MirrorMaker 2 (S1–S3).</image:caption>
     </image:image>
   </url>
   <url>
@@ -138,7 +138,7 @@
     <image:image>
       <image:loc>https://ikshitij.com/assets/hld/design-realtime-chat-system-infographic.png</image:loc>
       <image:title>Design a Real-Time Chat System (WhatsApp) — Architecture Flow Infographic</image:title>
-      <image:caption>Real-time WebSocket 1:1 delivery, presence heartbeats, offline per-user mailbox with APNs/FCM wake, bounded group fan-out, and Signal E2EE.</image:caption>
+      <image:caption>End-to-end WhatsApp architecture: Signal E2EE key exchange (K1–K3), live WebSocket delivery (S1–S4, D1–D2), offline queue + APNs/FCM (O1–O3), group fan-out (G1–G2), and encrypted S3 media (M1–M3).</image:caption>
     </image:image>
   </url>
   <url>

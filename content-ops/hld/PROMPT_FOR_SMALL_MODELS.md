@@ -13,14 +13,15 @@ YOU MUST OBEY EVERY RULE BELOW WITH ZERO EXCEPTIONS:
 0. ANTI-DUPLICATION & MANDATORY BRIEF PREREQUISITE:
    - FIRST check `src/hld/lessons/index.ts` and `content-ops/hld/CURRICULUM_ROADMAP.md`. If a similar lesson already exists on `/hld/`, UPGRADE THAT EXISTING FILE IN-PLACE instead of creating a duplicate slug. Never publish two lessons covering the same topic.
    - Read `content-ops/hld/briefs/<slug>.json` FIRST. If it does not exist, STOP and run `npm run research:hld -- --slug <slug> --seed "<primary keyword>"` and populate 8–12 `mandatoryEntities` + 5+ `fanOutQuestions` before writing the lesson.
-1. Read `content-ops/hld/CONTENT_CREATION_PLAYBOOK.md`, `src/hld/types.ts`, and the gold-standard reference (`src/hld/lessons/design-a-rate-limiter.ts` for Core Lessons, or `src/hld/lessons/design-url-shortener.ts` for System Design Workflows) BEFORE writing any code.
+1. Read `content-ops/hld/CONTENT_CREATION_PLAYBOOK.md`, `src/hld/types.ts`, and the gold-standard reference (`src/hld/lessons/caching-strategies-explained.ts` for Core Lessons, or `src/hld/lessons/design-url-shortener.ts` for System Design Workflows) BEFORE writing any code.
 2. Output ONLY valid TypeScript for `src/hld/lessons/<slug>.ts` conforming to `HldLesson`, then register it in `src/hld/lessons/index.ts` (if new). Do NOT modify React components, CSS, or HTML.
-3. TRACK & CATEGORY:
+3. TRACK, CAUSAL FLOW LAYOUT & CATEGORY:
    - For Core Lessons: omit `track` (defaults to `'concept-lesson'`) and `diagram.layout` (`960×500`, 5–8 nodes).
-   - For System Design Workflows: set `track: 'system-design-workflow'`, valid `systemDesignCategory` (from the 9 categories in `src/hld/types.ts`), `diagram.layout: 'workflow'` (`1120×760`, 8–22 nodes across Clients/Edge/Application/Data/Async tiers), `workflowFlows` (`>= 2` color-coded numbered flows with `highlightNodes`/`highlightEdges`), `node.note` callouts on key components, and `failureModes` (`>= 4` scenarios).
+   - For System Design Workflows: set `track: 'system-design-workflow'`, valid `systemDesignCategory` (from the 9 categories in `src/hld/types.ts`), `diagram.layout: 'workflow'` (`1120×760`, 8–22 nodes), `workflowFlows` (`>= 2` color-coded numbered flows with `highlightNodes`/`highlightEdges`), `node.note` callouts on key components, and `failureModes` (`>= 4` scenarios).
+   - **CAUSAL HLD FLOW RULE (CRITICAL):** NEVER separate nodes into 5 stacked horizontal infra layers (Clients/Edge/App/Data/Async). Use **Pattern F (Causal Left-to-Right Branching HLD Flow)** from `design-url-shortener.ts` and Section 4.2 of `CONTENT_CREATION_PLAYBOOK.md`: place entry clients/producers on the far left (`x ≈ 105`), group zones by request flows (`WRITE / CONTROL FLOW`, `READ / HOT PATH FLOW`, `ASYNC ANALYTICS & OPS`), anchor shared datastores along the right spine (`x ≈ 990`), keep horizontal adjacent edge labels compact (`<= 9–10 chars`, e.g., `R2 Edge`, `W1 POST`), and use explicit `curve` offsets whenever an edge bypasses an intermediate node.
 4. KEYWORD & LSI COVERAGE (AUTO-VALIDATED): Include `brief.primaryKeyword` (must be unique site-wide) naturally in `title`/`seo.metaTitle` and `seo.metaDescription`. Cover >=80% (aim for 100%) of `brief.mandatoryEntities` naturally across the lesson, and answer all `brief.fanOutQuestions` in Deep Dive or FAQs.
-5. COORDINATES: NEVER invent random (x, y) numbers. Pick `pos` and `reelPos` ONLY from the pre-computed collision-free slot tables in Section 4 of `CONTENT_CREATION_PLAYBOOK.md` (Pattern A/B for standard, Pattern W for workflows).
-6. ICONS: Use ONLY valid `NodeIconType` strings (25 icons) listed in Section 5 of `CONTENT_CREATION_PLAYBOOK.md`.
+5. COORDINATES: NEVER invent random overlapping (x, y) numbers. Follow Pattern A/B (standard) or **Pattern F (Causal HLD Flow)** from Section 4 of `CONTENT_CREATION_PLAYBOOK.md` (`|dx| >= 158` OR `|dy| >= 60`, target `dx ≈ 210–220px`, `dy >= 74px`).
+6. ORIGINAL DATASTORE ICONS: Use ONLY valid `NodeIconType` strings (41 icons) listed in Section 5 of `CONTENT_CREATION_PLAYBOOK.md`. **ALWAYS use the original brand datastore/engine icon** (`'redis'`, `'postgresql'`, `'mysql'`, `'cassandra'`, `'kafka'`, `'clickhouse'`, `'s3'`, `'elasticsearch'`, `'mongodb'`, `'dynamodb'`, `'etcd'`, `'zookeeper'`, `'flink'`, `'spark'`, `'prometheus'`, `'grafana'`) whenever a node represents that concrete technology — never use generic `'database'` or `'cache'` for named datastores!
 7. LENGTH LIMITS:
    - `seo.metaTitle`: 45–65 chars (include primary keyword + `| Kshitij`).
    - `seo.metaDescription`: 135–165 chars (include primary keyword).
@@ -50,18 +51,18 @@ Create (or upgrade in-place) and register the next sequential HLD lesson/workflo
 
 - Track: [concept-lesson | system-design-workflow]
 - System Design Category (if workflow): [e.g., read-heavy-systems]
-- Lesson Number: [e.g., 24]
+- Lesson Number: [e.g., 25]
 - Module ID: [e.g., case-studies]
-- Slug: [e.g., design-search-typeahead]
-- Title: [e.g., Design Search Typeahead (Autocomplete)]
+- Slug: [e.g., design-instagram]
+- Title: [e.g., Design Instagram]
 - Difficulty: [e.g., Intermediate]
-- Primary SEO Keyword: [e.g., search typeahead system design]
+- Primary SEO Keyword: [e.g., instagram system design]
 - Notion Reference (if workflow): [paste URL from CURRICULUM_ROADMAP.md]
-- Diagram Archetype: [Pattern A (4-Col Flow) | Pattern W (5-Tier Workflow)]
+- Diagram Archetype: [Pattern A (4-Col Flow) | Pattern F (Causal HLD Flow)]
 
 Steps to execute:
 1. Check `src/hld/lessons/index.ts` for any existing similar lesson — upgrade it in-place if present to avoid duplicates.
-2. Create/update `src/hld/lessons/[slug].ts` using `LESSON_TEMPLATE.ts.txt` or `WORKFLOW_TEMPLATE.ts.txt`.
+2. Create/update `src/hld/lessons/[slug].ts` using `LESSON_TEMPLATE.ts.txt` or `WORKFLOW_TEMPLATE.ts.txt` (Pattern F causal flow + original datastore icons).
 3. Register the lesson in `src/hld/lessons/index.ts` (if new).
 4. Update `content-ops/hld/CURRICULUM_ROADMAP.md` status for this item to `published`.
 5. Run `npm run validate:hld && npm run build` and verify zero errors and that `dist/hld/[slug]/index.html` is generated.

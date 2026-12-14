@@ -155,7 +155,7 @@ export const designUrlShortenerLesson: HldLesson = {
         id: 'zookeeper',
         label: 'ZooKeeper',
         sublabel: 'Key-Range Leases',
-        icon: 'coordinator',
+        icon: 'zookeeper',
         pos: { x: 990, y: 78 },
         reelPos: { x: 120, y: 440 },
         inspector: {
@@ -169,7 +169,7 @@ export const designUrlShortenerLesson: HldLesson = {
         id: 'key-db',
         label: 'Key DB (Postgres)',
         sublabel: 'Used / Unused Ranges',
-        icon: 'database',
+        icon: 'postgresql',
         pos: { x: 990, y: 192 },
         reelPos: { x: 270, y: 440 },
         inspector: {
@@ -254,7 +254,7 @@ export const designUrlShortenerLesson: HldLesson = {
         id: 'redis',
         label: 'Redis Cluster',
         sublabel: 'short_key -> URL',
-        icon: 'cache',
+        icon: 'redis',
         pos: { x: 990, y: 498 },
         reelPos: { x: 400, y: 440 },
         note: 'Cache-aside with 24h TTL and LRU eviction achieves ~90% hit ratio; add read replicas and L1 pod caches for viral hot keys.',
@@ -269,7 +269,7 @@ export const designUrlShortenerLesson: HldLesson = {
         id: 'cassandra',
         label: 'URL Store (Cass.)',
         sublabel: 'Partition: short_key',
-        icon: 'database',
+        icon: 'cassandra',
         pos: { x: 990, y: 386 },
         reelPos: { x: 270, y: 475 },
         note: 'Partition key = short_key, RF = 3, LOCAL_QUORUM writes, LOCAL_ONE reads + read repair, and row TTL = link expiry.',
@@ -284,7 +284,7 @@ export const designUrlShortenerLesson: HldLesson = {
         id: 'kafka',
         label: 'Kafka',
         sublabel: 'Click Event Stream',
-        icon: 'queue',
+        icon: 'kafka',
         pos: { x: 125, y: 682 },
         reelPos: { x: 120, y: 555 },
         note: 'Partitioned by short_key with 7-day retention; decouples analytics completely off the redirect hot path.',
@@ -299,7 +299,7 @@ export const designUrlShortenerLesson: HldLesson = {
         id: 'flink',
         label: 'Flink',
         sublabel: 'Per-Min Rollups',
-        icon: 'stream-processor',
+        icon: 'flink',
         pos: { x: 335, y: 682 },
         reelPos: { x: 270, y: 555 },
         inspector: {
@@ -313,7 +313,7 @@ export const designUrlShortenerLesson: HldLesson = {
         id: 'clickhouse',
         label: 'ClickHouse',
         sublabel: 'Link / Geo / Ref OLAP',
-        icon: 'analytics-db',
+        icon: 'clickhouse',
         pos: { x: 545, y: 682 },
         reelPos: { x: 420, y: 555 },
         inspector: {
@@ -327,7 +327,7 @@ export const designUrlShortenerLesson: HldLesson = {
         id: 'prometheus',
         label: 'Prometheus',
         sublabel: 'Latency & Error TSDB',
-        icon: 'monitor',
+        icon: 'prometheus',
         pos: { x: 760, y: 608 },
         reelPos: { x: 270, y: 570 },
         inspector: {
@@ -341,7 +341,7 @@ export const designUrlShortenerLesson: HldLesson = {
         id: 'grafana',
         label: 'Grafana',
         sublabel: 'Stats API & Boards',
-        icon: 'dashboard',
+        icon: 'grafana',
         pos: { x: 760, y: 682 },
         reelPos: { x: 400, y: 570 },
         inspector: {
@@ -396,7 +396,7 @@ export const designUrlShortenerLesson: HldLesson = {
       { id: 'e-obs', from: 'prometheus', to: 'grafana', label: 'SLOs', flowId: 'analytics', tone: 'zinc', style: 'dashed', curve: 0 },
 
       // Expiry & cleanup (E1–E2) — dotted rose, clean upward links to Data stores
-      { id: 'e-e1', from: 'expiry-worker', to: 'cassandra', label: 'E1 Scan Expired', flowId: 'expiry', tone: 'rose', style: 'dotted', curve: -228 },
+      { id: 'e-e1', from: 'expiry-worker', to: 'cassandra', label: 'E1 Scan Expired', flowId: 'expiry', tone: 'rose', style: 'dotted', curve: -252 },
       { id: 'e-e2', from: 'expiry-worker', to: 'redis', label: 'E2 Evict Cache', flowId: 'expiry', tone: 'rose', style: 'dotted', curve: 0 },
     ],
   },

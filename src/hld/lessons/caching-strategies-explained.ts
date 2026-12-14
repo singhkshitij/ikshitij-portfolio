@@ -147,7 +147,7 @@ export const cachingStrategiesExplainedLesson: HldLesson = {
         id: 'redis',
         label: 'Redis Cluster',
         sublabel: 'RAM · 0.9ms LFU',
-        icon: 'cache',
+        icon: 'redis',
         pos: { x: 585, y: 145 },
         reelPos: { x: 140, y: 350 },
         inspector: {
@@ -175,7 +175,7 @@ export const cachingStrategiesExplainedLesson: HldLesson = {
         id: 'db',
         label: 'PostgreSQL DB',
         sublabel: 'Primary · 18ms',
-        icon: 'database',
+        icon: 'postgresql',
         pos: { x: 825, y: 250 },
         reelPos: { x: 270, y: 516 },
         inspector: {

@@ -46,7 +46,24 @@ export type NodeIconType =
   | 'monitor'
   | 'token-bucket'
   | 'llm'
-  | 'search';
+  | 'search'
+  // Original brand datastore & data-infrastructure icons
+  | 'redis'
+  | 'postgresql'
+  | 'mysql'
+  | 'cassandra'
+  | 'kafka'
+  | 'clickhouse'
+  | 's3'
+  | 'elasticsearch'
+  | 'mongodb'
+  | 'dynamodb'
+  | 'etcd'
+  | 'zookeeper'
+  | 'flink'
+  | 'spark'
+  | 'prometheus'
+  | 'grafana';
 
 export type NodeStatus =
   | 'idle'

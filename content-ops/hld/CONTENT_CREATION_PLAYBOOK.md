@@ -85,7 +85,7 @@ Every constraint below is **hard-checked by the automated validator**. Violating
 | `reel.cta` | Max 65 chars | Always end with `ikshitij.com/hld`. |
 | `reel.accent` | `'emerald' \| 'blue' \| 'amber' \| 'rose'` | Match module mood. |
 | `diagram.layout` | `'standard'` (default) or `'workflow'` | Required `'workflow'` (`1120×760`) for `system-design-workflow` lessons. |
-| `diagram.nodes` | Standard: **5–8 nodes** · Workflow: **8–22 nodes** | Multi-tier workflows model full Clients → Edge → Application → Data → Async tiers. |
+| `diagram.nodes` | Standard: **5–8 nodes** · Workflow: **8–22 nodes** | Workflows use causal left-to-right flow layout (Pattern F) with original datastore icons. |
 | `diagram.nodes[].label` | **Max 18 characters** | Prevents horizontal overflow inside SVG node cards. |
 | `diagram.nodes[].sublabel` | **Max 22 characters** | Short technical spec (e.g., `In-Memory · ~1ms`, `L7 Proxy`). |
 | `diagram.nodes[].note` | Optional concise callout | Shown as an amber Architecture Note when clicked (TTL, RF, lease size, hit ratio). |
@@ -149,20 +149,27 @@ Safe Bounds: `x ∈ [75, 885]`, `y ∈ [60, 445]`. Minimum separation: `|dx| ≥
 
 ### 4.2 System Design Workflow Canvas (`layout: 'workflow'`, `viewBox="0 0 1120 760"`, Card = `156×56`)
 
-Safe Bounds: `x ∈ [82, 1038]`, `y ∈ [46, 724]`. Minimum separation: `|dx| ≥ 158` OR `|dy| ≥ 60`.
-Mirrors the 5-tier horizontal architecture layout (`Clients → Edge → Application → Data → Async`).
+Safe Bounds: `x ∈ [82, 1038]`, `y ∈ [46, 724]`. Minimum separation: `|dx| ≥ 158` OR `|dy| ≥ 60` (aim for `dx ≈ 210–220px`, `dy ≥ 74px`).
 
-#### Pattern W: 5-Tier Multi-Path Architecture Grid (Best for 10–20 nodes)
+**CRITICAL ARCHITECTURAL LEARNING — Causal HLD Flow Diagram (NEVER Stack Rigid Infra Layers):**
+Do **NOT** dump components into 5 horizontal infrastructure-layer boxes (`Clients` / `Edge` / `Application` / `Data` / `Async`). Stacked infra layers force long diagonal crossing arrows and backward jumps.
+Instead, organize the `1120×760` canvas as a **causal left-to-right branching HLD flow diagram** grouped by **request/data flows**, with shared datastores anchored along the right spine (`x ≈ 960–990`):
 
-| Tier Zone | Zone Box `{ x, y, width, height, tone }` | Row `y` | Collision-Free `x` Slots (Pick up to 6 per row) |
+#### Pattern F: Causal Left-to-Right HLD Flow Layout (Gold Standard — see `design-url-shortener.ts`)
+
+| Flow Zone | Zone Box `{ x, y, width, height, tone }` | Node Placement Strategy | Collision-Free `x` / `y` Coordinates |
 |---|---|---|---|
-| **Tier 1: CLIENTS** | `{ x: 360, y: 16, width: 400, height: 102, tone: 'zinc' }` | `y: 76` | Center `560`, or Dual `460` / `660` |
-| **Tier 2: EDGE** | `{ x: 24, y: 136, width: 1072, height: 126, tone: 'blue' }` | `y: 208` | 5-col: `130, 345, 560, 775, 990` (gap `215px`) |
-| **Tier 3: APPLICATION** | `{ x: 24, y: 280, width: 1072, height: 126, tone: 'emerald' }` | `y: 352` | 4-col: `180, 433, 686, 940` OR 5-col: `130, 345, 560, 775, 990` |
-| **Tier 4: DATA** | `{ x: 24, y: 424, width: 1072, height: 126, tone: 'amber' }` | `y: 496` | 4-col: `180, 433, 686, 940` OR 5-col: `130, 345, 560, 775, 990` |
-| **Tier 5: ASYNC & OPS** | `{ x: 24, y: 568, width: 1072, height: 168, tone: 'cyan' }` | `y: 636` (or `y: 626` + `y: 696` dual-row) | 5-col: `130, 345, 560, 775, 990` OR 6-col (`dx=174`): `120, 294, 468, 642, 816, 990` |
+| **Entry Actor(s) (Left Spine)** | *(Unboxed free left entry, or narrow left band `x: 24, w: 180`)* | Place `Clients` / `Producers` / `Alice & Bob` on far left branching right into primary flows | `x: 105, y: 250` (single entry) or `y: 150` / `y: 350` (dual entry) |
+| **Top Flow Band** (`WRITE / PRODUCE / CONTROL FLOW`) | `{ x: 222, y: 16, width: 874, height: 224, tone: 'blue' }` | Primary write/control chain left→right along `y: 152`; helper/safety/coordinator branches above at `y: 66–78` and storage below at `y: 192` | Main row `y: 152`: `x = 315, 535, 755` · Right stack `x = 990`: `y = 78` & `y = 192` · Upper branch: `(535, 66)` |
+| **Middle Flow Band** (`READ / DELIVERY / CONSUME FLOW`) | `{ x: 24, y: 318, width: 1072, height: 228, tone: 'emerald' }` | Hot path left→right (`DNS → CDN → WAF → LB` along `y: 386`), dropping into serving compute (`y: 498`) and shared right-spine datastores (`x: 990`) | Top row `y: 386`: `x = 115, 330, 545, 760, 990` · Bottom row `y: 498`: `x = 240, 460, 670, 990` |
+| **Bottom Flow Band** (`ASYNC ANALYTICS, BATCH, EXPIRY & OPS`) | `{ x: 24, y: 564, width: 1072, height: 178, tone: 'cyan' }` | Async streaming pipeline left→right (`Kafka → Flink → ClickHouse → Grafana` at `y: 682`), metrics branch (`Prometheus` at `y: 608`), right-side maintenance worker (`x: 990, y: 656`) reaching up into cache/DB | Bottom row `y: 682`: `x = 125, 335, 545, 760` · Upper metric branch: `(760, 608)` · Right worker: `(990, 656)` |
 
-> **Geometry Tip:** Every horizontal slot gap above is `≥ 174px` (well above the `158px` validator threshold), and every tier vertical gap is `132–144px` (well above `60px`). Zero overlaps guaranteed!
+#### Mandatory Visual & Edge-Routing Learnings (Prevent Overlapping Arrows & Clipped Labels)
+1. **Left-to-Right Causality First:** Every primary hop (`W1→W2→W3`, `R1→R2→R3→R4`, `A1→A2→A3`) must move left-to-right or cleanly top-to-bottom. Avoid backward right-to-left edges except explicit return/cache-fill arcs (`curve` bent cleanly outside the row).
+2. **Short Edge Labels on Adjacent Horizontal Hops:** When adjacent nodes have `dx ≈ 215px` (card width `156px`, clear gap `59px`), keep edge labels **≤ 9–10 characters** (`"R2 Edge"`, `"R3 Miss"`, `"W1 POST"`, `"A4 Stats"`, `"C2 Fetch"`). Longer labels overflow onto adjacent card borders in single-flow filter view!
+3. **Never Cross Straight Through an Intermediate Node:** If an edge connects non-adjacent nodes (e.g., `Expiry Worker` at `(990, 656)` bypassing `Redis` at `(990, 498)` to reach `Cassandra` at `(990, 386)`), set an explicit `curve` (e.g., `curve: -228` or `±70..±160`) so the bezier arcs cleanly around the intermediate card.
+4. **Shared Datastores on the Right Spine:** Anchor shared stores (`Redis`, `Cassandra`, `Postgres`, `S3`) at `x: 990` (or `x: 820–990`) so Write, Read, and Async/Expiry flows connect vertically into the exact same store without criss-crossing the center of the canvas.
+5. **Original Datastore Icons Required:** Whenever a node is a concrete datastore, broker, or engine (Redis, PostgreSQL, MySQL, Cassandra, Kafka, ClickHouse, S3, Elasticsearch, MongoDB, DynamoDB, etcd, ZooKeeper, Flink, Spark, Prometheus, Grafana), **ALWAYS use its exact original brand icon** from Section 5.1 instead of generic `'database'` or `'cache'`.
 
 ---
 
@@ -190,35 +197,58 @@ Flow runs **TOP → BOTTOM** in Reel mode so phone viewers read naturally downwa
 
 ## 5. Pictorial Component Icon Dictionary (`NodeIconType`)
 
-Use **ONLY** these 25 exact icon strings:
+Use **ONLY** these **41 exact icon strings** (16 original brand datastore/engine icons + 25 generic architectural icons).
+
+### 5.1 Original Brand Datastore & Data-Engine Icons (PREFERRED whenever naming a real datastore/tool)
+
+| Icon Value | Brand Mark | Always Use For |
+|---|---|---|
+| `'redis'` | Red stacked isometric cubes + white glyphs | Redis Cluster, Valkey, Redis Cache, Redis ZSET, Redis Lua Bucket |
+| `'postgresql'` | Slonik blue elephant | PostgreSQL, Rules DB (Postgres), Aurora Postgres, Key DB (Postgres) |
+| `'mysql'` | Teal Sakila dolphin + orange arc | MySQL, Vitess, Key & Account DB (MySQL) |
+| `'cassandra'` | Cyan/blue stylized eye + lashes | Apache Cassandra, ScyllaDB, Wide-Column URL/Chat/History Store |
+| `'kafka'` | Connected-node K emblem | Apache Kafka, Redpanda, Partitioned Commit Log / Broker |
+| `'clickhouse'` | Red-footed + 4 yellow columnar bars | ClickHouse, OLAP Analytics DB |
+| `'s3'` | AWS green 3D storage bucket | Amazon S3, Tiered Storage (S3), Snapshot Lake, Blob Store |
+| `'elasticsearch'` | Multi-color Elastic arcs | Elasticsearch, OpenSearch, Fuzzy Search Fallback |
+| `'mongodb'` | Dual-tone green leaf | MongoDB, DocumentDB |
+| `'dynamodb'` | Blue cylinder + golden lightning bolt | Amazon DynamoDB |
+| `'etcd'` | Blue hexagon + twin chevrons | etcd Config Push / Consensus Store |
+| `'zookeeper'` | Amber-cyan quorum crown | Apache ZooKeeper Leases / Shard Map |
+| `'flink'` | Coral-red curling squirrel | Apache Flink Stream Processor |
+| `'spark'` | Orange 5-pointed star | Apache Spark Daily Batch Builder |
+| `'prometheus'` | Orange-red flame circle | Prometheus Metrics Scraper |
+| `'grafana'` | Orange spiral sun burst | Grafana Dashboards & Alerting |
+
+### 5.2 Generic Infrastructure & Compute Icons (Use for non-datastore nodes or abstract stores)
 
 | Icon Value | Visual Pictogram | Use For |
 |---|---|---|
 | `'browser'` | Browser window with traffic lights | Web client, desktop user |
 | `'mobile'` | Smartphone frame | iOS/Android mobile shopper/user |
-| `'users'` | Multi-user silhouette group | Web / mobile / API clients tier |
+| `'users'` | Multi-user silhouette group | Web / mobile / API clients |
 | `'dns'` | Globe + check badge | DNS resolver, GeoDNS, Route 53 |
 | `'cdn'` | Radial edge PoP nodes | Cloudflare, CloudFront, Fastly edge |
 | `'load-balancer'` | Traffic splitter arrows | L4/L7 Load Balancer, Envoy, NGINX, ALB |
 | `'api-gateway'` | Vertical gate + pass-through | Kong, API Gateway, BFF |
-| `'server'` | Stacked 2U rack servers | Stateless Web/App Server Pool |
-| `'microservice'` | 3D isometric service cube | Domain microservice (Order, Feed, Chat, KGS) |
-| `'cache'` | Lightning RAM box | Redis, Valkey, Memcached, L1 LRU |
-| `'database'` | Classic 3-ring cylinder | PostgreSQL, MySQL, Cassandra, MongoDB |
-| `'replica'` | Dual synced cylinders | Read Replica, Standby DB |
-| `'coordinator'` | 3-node consensus mesh | ZooKeeper, etcd, Consul leases |
-| `'queue'` | Partitioned message slots | Kafka, RabbitMQ, SQS, Kinesis |
+| `'server'` | Stacked 2U rack servers | Stateless Web/App Server Pool, Chat Servers |
+| `'microservice'` | 3D isometric service cube | Domain microservice (Order, Write, Redirect, KGS, Trie) |
+| `'cache'` | Lightning RAM box | Abstract L1/LRU cache (use `'redis'` when Redis!) |
+| `'database'` | Classic 3-ring cylinder | Abstract relational/NoSQL DB (prefer `'postgresql'`/`'mysql'`/`'cassandra'`/`'mongodb'`/`'dynamodb'`!) |
+| `'replica'` | Dual synced cylinders | Read Replica, Standby DB, Failover Replica |
+| `'coordinator'` | 3-node consensus mesh | Abstract consensus / KRaft controller (use `'zookeeper'`/`'etcd'` when named!) |
+| `'queue'` | Partitioned message slots | Abstract queue / RabbitMQ / SQS / DLQ (use `'kafka'` when Kafka!) |
 | `'worker'` | Spinning processor gear | Async Consumer, Expiry/Background Worker |
-| `'stream-processor'` | Parallel wave streams | Apache Flink, Spark Streaming, Kafka Streams |
-| `'analytics-db'` | Columnar bar chart box | ClickHouse, BigQuery, Druid, Pinot |
-| `'dashboard'` | Split chart monitor | Grafana, Kibana, Stats API UI |
-| `'rate-limiter'` | Shield with gate | Rate Limiter Middleware |
-| `'token-bucket'` | Bucket with dripping tokens | Redis Token Bucket / Leaky Bucket |
+| `'stream-processor'` | Parallel wave streams | Abstract stream processor (use `'flink'`/`'spark'` when named!) |
+| `'analytics-db'` | Columnar bar chart box | Abstract OLAP DB (use `'clickhouse'` when ClickHouse!) |
+| `'dashboard'` | Split chart monitor | Abstract dashboard (use `'grafana'` when Grafana!) |
+| `'rate-limiter'` | Shield with gate | Rate Limiter Middleware / Filter Service |
+| `'token-bucket'` | Bucket with dripping tokens | Abstract Token Bucket / Local L1 Limiter |
 | `'firewall'` | Shield block | WAF, Bot Traffic, DDoS Attacker |
-| `'storage'` | Layered object vault | Amazon S3, GCS, Blob Storage |
-| `'monitor'` | Heartbeat pulse screen | Prometheus, Datadog, Circuit Monitor |
+| `'storage'` | Layered object vault | Abstract object/disk storage (use `'s3'` when S3!) |
+| `'monitor'` | Heartbeat pulse screen | Abstract monitor / Push Gateway / Alerting (use `'prometheus'` when Prometheus!) |
 | `'llm'` | Sparkle compute chip | LLM Inference, Agent Runtime, Embeddings |
-| `'search'` | Magnifying lens | Elasticsearch, OpenSearch, Trie, Vector DB |
+| `'search'` | Magnifying lens | Abstract search / Trie / Vector DB (use `'elasticsearch'` when Elasticsearch!) |
 
 ---
 

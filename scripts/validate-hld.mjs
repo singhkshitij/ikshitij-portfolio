@@ -57,6 +57,22 @@ const ALLOWED_ICONS = new Set([
   'token-bucket',
   'llm',
   'search',
+  'redis',
+  'postgresql',
+  'mysql',
+  'cassandra',
+  'kafka',
+  'clickhouse',
+  's3',
+  'elasticsearch',
+  'mongodb',
+  'dynamodb',
+  'etcd',
+  'zookeeper',
+  'flink',
+  'spark',
+  'prometheus',
+  'grafana',
 ]);
 
 const FORBIDDEN_CLICHES = [

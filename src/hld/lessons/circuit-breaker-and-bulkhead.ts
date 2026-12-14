@@ -175,7 +175,7 @@ export const circuitBreakerAndBulkheadLesson: HldLesson = {
         id: 'fallback',
         label: 'Fallback Cache',
         sublabel: 'Redis / Queue · 2ms',
-        icon: 'cache',
+        icon: 'redis',
         pos: { x: 825, y: 355 },
         reelPos: { x: 400, y: 516 },
         inspector: {

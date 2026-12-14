@@ -16,29 +16,29 @@
 | 10 | `planned` | `pending` | `storage` | `database-sharding-architectures` | Database Sharding: Range, Hash & Directory | Advanced | `database sharding strategies system design` | When 1 Database Isn't Enough: Sharding Explained | Pattern A (4-Col Flow) |
 | 11 | `planned` | `pending` | `storage` | `btree-vs-lsm-tree` | B-Tree vs LSM-Tree Storage Engines | Advanced | `b-tree vs lsm-tree database` | Why Cassandra Writes 10x Faster Than Postgres | Pattern A (4-Col Flow) |
 | 12 | `planned` | `pending` | `storage` | `bloom-filters-in-production` | How Bloom Filters Eliminate Disk Lookups | Intermediate | `bloom filter system design` | How 10MB of RAM Blocks 100K Bad DB Queries | Pattern A (4-Col Flow) |
-| 13 | `published` | `briefs/design-a-rate-limiter.json` | `reliability` | `design-a-rate-limiter` | Design a Distributed Rate Limiter (100K+ RPM) | Intermediate | `design a rate limiter` | How One Bot Script Takes Down a 100K RPM API | Pattern A (4-Col Flow) |
+| 13 | `published (workflow)` | `briefs/design-a-rate-limiter.json` | `reliability` / `distributed-storage` | `design-a-rate-limiter` | Design a Distributed Rate Limiter (100K+ RPM) | Intermediate | `design a rate limiter` | How One Bot Script Takes Down a 100K RPM API | Pattern F (Causal HLD Flow) |
 | 14 | `published` | `briefs/circuit-breaker-and-bulkhead.json` | `reliability` | `circuit-breaker-and-bulkhead` | Circuit Breakers, Retries & Jitter Backoff | Intermediate | `circuit breaker pattern` | How Retry Storms Turn 1 Slow Service Into Outage | Pattern A (4-Col Flow) |
 | 15 | `planned` | `pending` | `reliability` | `idempotency-keys-payments` | Idempotency Keys: Never Double-Charge a User | Intermediate | `idempotency key payment system design` | Why Retrying a Payment API Double-Charges Users | Pattern A (4-Col Flow) |
 | 16 | `planned` | `pending` | `reliability` | `distributed-locking-redlock` | Distributed Locks & Fencing Tokens | Advanced | `distributed lock fencing token redis` | Why Redis SET NX Breaks During a GC Pause | Pattern A (4-Col Flow) |
-| 17 | `published` | `briefs/kafka-architecture-partitions.json` | `messaging` | `kafka-architecture-partitions` | How Apache Kafka Handles Millions of Events/Sec | Intermediate | `apache kafka architecture` | How Kafka Moves 1M Messages/Sec Using Disk | Pattern A (4-Col Flow) |
+| 17 | `published (workflow)` | `briefs/kafka-architecture-partitions.json` | `messaging` / `event-driven-systems` | `kafka-architecture-partitions` | Distributed Message Queue (Apache Kafka HLD) | Intermediate | `apache kafka architecture` | How Kafka Moves 1M Messages/Sec Using Disk | Pattern F (Causal HLD Flow) |
 | 18 | `planned` | `pending` | `messaging` | `transactional-outbox-cdc` | Transactional Outbox & Change Data Capture (CDC) | Advanced | `transactional outbox pattern cdc` | Never Dual-Write to Postgres and Kafka! | Pattern A (4-Col Flow) |
 | 19 | `planned` | `pending` | `messaging` | `backpressure-and-dlq` | Queue Backpressure & Dead-Letter Queues | Intermediate | `dead letter queue backpressure system design` | How One Poison Message Freezes 50 Workers | Pattern A (4-Col Flow) |
-| 20 | `published (workflow)` | `briefs/design-url-shortener.json` | `case-studies` / `read-heavy-systems` | `design-url-shortener` | Design a URL Shortener (TinyURL / Bitly) | Intermediate | `url shortener system design` | Design TinyURL for 100M Links in 45 Seconds | Pattern W (5-Tier Workflow) |
-| 21 | `published` | `briefs/design-realtime-chat-system.json` | `case-studies` | `design-realtime-chat-system` | Design a Real-Time Chat System (WhatsApp) | Advanced | `whatsapp system design` | How WhatsApp Delivers Messages When You Go Offline | Pattern A (Upgrade in-place for Notion #26 WhatsApp) |
-| 23 | `planned` | `pending` | `case-studies` | `design-flash-sale-inventory` | Design 10-Minute Quick Commerce Inventory | Advanced | `design flash sale inventory system design` | How 10-Min Delivery Prevents Overselling at 100K RPM | Pattern W (5-Tier Workflow) |
+| 20 | `published (workflow)` | `briefs/design-url-shortener.json` | `case-studies` / `read-heavy-systems` | `design-url-shortener` | Design a URL Shortener (TinyURL / Bitly) | Intermediate | `url shortener system design` | Design TinyURL for 100M Links in 45 Seconds | Pattern F (Causal HLD Flow) |
+| 21 | `published (workflow)` | `briefs/design-realtime-chat-system.json` | `case-studies` / `realtime-collaborative` | `design-realtime-chat-system` | Design a Real-Time Chat System (WhatsApp) | Advanced | `whatsapp system design` | How WhatsApp Delivers Messages When You Go Offline | Pattern F (Causal HLD Flow) |
+| 23 | `planned` | `pending` | `case-studies` | `design-flash-sale-inventory` | Design 10-Minute Quick Commerce Inventory | Advanced | `design flash sale inventory system design` | How 10-Min Delivery Prevents Overselling at 100K RPM | Pattern F (Causal HLD Flow) |
 
 ---
 
 ## System Design Workflows Backlog (9 Categories · 41 Notion Topics · Published Under `/hld/<slug>`)
 
 > **Sequential Publishing & Zero-Duplication Policy:**
-> Pick ONE topic sequentially from top to bottom. Always check the **Existing Site Overlap** column first: if an existing lesson already covers the topic, **upgrade that file in-place** (keeping its canonical `/hld/<slug>` URL and setting `track: 'system-design-workflow'`, `systemDesignCategory`, `diagram.layout: 'workflow'`, `workflowFlows`, and `failureModes`). Never publish two lessons for the same topic.
+> Pick ONE topic sequentially from top to bottom. Always check the **Existing Site Overlap** column first: if an existing lesson already covers the topic, **upgrade that file in-place** (keeping its canonical `/hld/<slug>` URL and setting `track: 'system-design-workflow'`, `systemDesignCategory`, `diagram.layout: 'workflow'`, `workflowFlows`, and `failureModes`). Never publish two lessons for the same topic. Use **Pattern F (Causal HLD Flow)** and **original datastore icons** on every new workflow.
 
 ### 1. Read-Heavy Systems (`read-heavy-systems`)
 | Seq | Status | Existing Site Overlap | Lesson # | Canonical Slug | Topic | Notion Source |
 |---:|---|---|---:|---|---|---|
-| 01 | `published` | Upgraded `design-url-shortener` in-place | 20 | `design-url-shortener` | URL Shortener | https://app.notion.com/p/URL-Shortener-4364b289f9ac8190b516fe3b385180d3 |
-| 02 | `published` | None | 24 | `design-search-typeahead` | Search Typeahead | https://app.notion.com/p/Search-Typeahead-4364b289f9ac81bfa208c5a1d31fd2e9 |
+| 01 | `published` | Upgraded `design-url-shortener` in-place (Pattern F) | 20 | `design-url-shortener` | URL Shortener | https://app.notion.com/p/URL-Shortener-4364b289f9ac8190b516fe3b385180d3 |
+| 02 | `published` | Upgraded to Pattern F + original icons | 24 | `design-search-typeahead` | Search Typeahead | https://app.notion.com/p/Search-Typeahead-4364b289f9ac81bfa208c5a1d31fd2e9 |
 | 03 | `planned` | None | 25 | `design-instagram` | Instagram | https://app.notion.com/p/Instagram-4364b289f9ac812ba865eb71b554a92c |
 | 04 | `planned` | Replaces old planned `design-news-feed-fanout` | 26 | `design-twitter` | Twitter | https://app.notion.com/p/Twitter-4364b289f9ac8149817cc0936fe02888 |
 | 05 | `planned` | None | 27 | `design-reddit-homepage` | Reddit Homepage | https://app.notion.com/p/Reddit-Homepage-4364b289f9ac8134b9eefe9236a48273 |
@@ -46,7 +46,7 @@
 ### 2. Event-Driven Systems (`event-driven-systems`)
 | Seq | Status | Existing Site Overlap | Lesson # | Canonical Slug | Topic | Notion Source |
 |---:|---|---|---:|---|---|---|
-| 06 | `planned` | Check overlap w/ `kafka-architecture-partitions` (#17) — upgrade in-place if overlapping | 17/28 | `kafka-architecture-partitions` | Distributed Message Queue | https://app.notion.com/p/Distributed-Message-Queue-4364b289f9ac81519d89eefd5d0ca3c0 |
+| 06 | `published` | Upgraded `kafka-architecture-partitions` (#17) in-place (Pattern F) | 17 | `kafka-architecture-partitions` | Distributed Message Queue | https://app.notion.com/p/Distributed-Message-Queue-4364b289f9ac81519d89eefd5d0ca3c0 |
 | 07 | `planned` | None | 29 | `design-webhook-delivery` | Webhook Delivery | https://app.notion.com/p/Webhook-Delivery-4364b289f9ac81068928f01fb5eef936 |
 | 08 | `planned` | None | 30 | `design-uber-eats` | Uber Eats | https://app.notion.com/p/Uber-Eats-4364b289f9ac81a7a3f1da8e1af90928 |
 
@@ -61,7 +61,7 @@
 | Seq | Status | Existing Site Overlap | Lesson # | Canonical Slug | Topic | Notion Source |
 |---:|---|---|---:|---|---|---|
 | 12 | `planned` | None | 34 | `design-key-value-store` | Key Value Store | https://app.notion.com/p/Key-Value-Store-4364b289f9ac8127b31dc7a23f615108 |
-| 13 | `planned` | **UPGRADE `design-a-rate-limiter` (#13) IN-PLACE** | 13 | `design-a-rate-limiter` | Rate Limiter | https://app.notion.com/p/Rate-Limiter-4364b289f9ac81e99035c55ea6e042d4 |
+| 13 | `published` | Upgraded `design-a-rate-limiter` (#13) in-place (Pattern F) | 13 | `design-a-rate-limiter` | Rate Limiter | https://app.notion.com/p/Rate-Limiter-4364b289f9ac81e99035c55ea6e042d4 |
 | 14 | `planned` | Keep distinct from `caching-strategies-explained` (#07 concept) | 35 | `design-distributed-lru-cache` | Distributed LRU Cache | https://app.notion.com/p/Distributed-LRU-Cache-4364b289f9ac81dbaa58d0120746de28 |
 | 15 | `planned` | None | 36 | `design-dropbox` | Dropbox | https://app.notion.com/p/Dropbox-4364b289f9ac81c88bc6c5cc5775af71 |
 | 16 | `planned` | None | 37 | `design-distributed-storage-s3` | Distributed Storage (S3) | https://app.notion.com/p/Distributed-Storage-S3-4364b289f9ac817ab314e8bd6e5635fe |
@@ -86,7 +86,7 @@
 | Seq | Status | Existing Site Overlap | Lesson # | Canonical Slug | Topic | Notion Source |
 |---:|---|---|---:|---|---|---|
 | 25 | `planned` | Differentiate cleanly from WhatsApp (multi-device cloud sync) | 46 | `design-facebook-messenger` | Facebook Messenger | https://app.notion.com/p/Facebook-Messenger-4364b289f9ac81c89835e02b0c5385af |
-| 26 | `planned` | **UPGRADE `design-realtime-chat-system` (#21) IN-PLACE** | 21 | `design-realtime-chat-system` | WhatsApp | https://app.notion.com/p/WhatsApp-4364b289f9ac81bd9167c04ce2c05242 |
+| 26 | `published` | Upgraded `design-realtime-chat-system` (#21) in-place (Pattern F) | 21 | `design-realtime-chat-system` | WhatsApp | https://app.notion.com/p/WhatsApp-4364b289f9ac81bd9167c04ce2c05242 |
 | 27 | `planned` | None | 47 | `design-chess-com` | Chess.com | https://app.notion.com/p/Chess-com-4364b289f9ac81fb9430c98af883b7f1 |
 | 28 | `planned` | None | 48 | `design-slack` | Slack | https://app.notion.com/p/Slack-4364b289f9ac811a83b7ec5c938ca27d |
 | 29 | `planned` | None | 49 | `design-google-docs` | Google Docs | https://app.notion.com/p/Google-Docs-4364b289f9ac816eb70cfa1b3baeb72e |

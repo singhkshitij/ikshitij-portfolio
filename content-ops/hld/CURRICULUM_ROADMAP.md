@@ -24,7 +24,7 @@
 | 18 | `planned` | `pending` | `messaging` | `transactional-outbox-cdc` | Transactional Outbox & Change Data Capture (CDC) | Advanced | `transactional outbox pattern cdc` | Never Dual-Write to Postgres and Kafka! | Pattern A (4-Col Flow) |
 | 19 | `planned` | `pending` | `messaging` | `backpressure-and-dlq` | Queue Backpressure & Dead-Letter Queues | Intermediate | `dead letter queue backpressure system design` | How One Poison Message Freezes 50 Workers | Pattern A (4-Col Flow) |
 | 20 | `published` | `briefs/design-url-shortener.json` | `case-studies` | `design-url-shortener` | Design a URL Shortener (TinyURL / Bitly) | Intermediate | `url shortener system design` | Design TinyURL for 100M Links in 45 Seconds | Pattern A (4-Col Flow) |
-| 21 | `planned` | `pending` | `case-studies` | `design-realtime-chat-system` | Design a Real-Time Chat System (WhatsApp) | Advanced | `design whatsapp chat system design` | How WhatsApp Delivers Messages When You Go Offline | Pattern A (4-Col Flow) |
+| 21 | `published` | `briefs/design-realtime-chat-system.json` | `case-studies` | `design-realtime-chat-system` | Design a Real-Time Chat System (WhatsApp) | Advanced | `whatsapp system design` | How WhatsApp Delivers Messages When You Go Offline | Pattern A (4-Col Flow) |
 | 22 | `planned` | `pending` | `case-studies` | `design-news-feed-fanout` | Design a News Feed (Hybrid Fan-Out) | Advanced | `design news feed fan out system design` | Why Celebrity Posts Break Naive News Feeds | Pattern A (4-Col Flow) |
 | 23 | `planned` | `pending` | `case-studies` | `design-flash-sale-inventory` | Design 10-Minute Quick Commerce Inventory | Advanced | `design flash sale inventory system design` | How 10-Min Delivery Prevents Overselling at 100K RPM | Pattern A (4-Col Flow) |
 

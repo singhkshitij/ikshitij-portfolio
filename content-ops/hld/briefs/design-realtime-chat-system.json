@@ -1,0 +1,136 @@
+{
+  "slug": "design-realtime-chat-system",
+  "targetUrl": "https://ikshitij.com/hld/design-realtime-chat-system",
+  "searchIntent": "interview-design",
+  "primaryKeyword": "whatsapp system design",
+  "secondaryKeywords": [
+    "design a real-time chat system",
+    "chat application system design interview",
+    "websocket vs long polling vs sse chat",
+    "whatsapp offline message delivery queue",
+    "whatsapp group chat fanout presence"
+  ],
+  "youtubeTitle": "WhatsApp System Design: WebSockets, Offline Mailboxes, Presence & E2EE",
+  "youtubeKeywords": [
+    "whatsapp system design",
+    "design a chat system",
+    "whatsapp system design interview",
+    "websocket chat architecture",
+    "whatsapp offline message delivery"
+  ],
+  "videoHookIdeas": [
+    "How WhatsApp Delivers Messages When You Go Offline",
+    "Why Polling Collapses at 50M Concurrent Chat Users"
+  ],
+  "mandatoryEntities": [
+    {
+      "term": "WebSocket",
+      "aliases": [
+        "persistent tcp",
+        "bidirectional push",
+        "wss"
+      ]
+    },
+    {
+      "term": "HTTP long polling",
+      "aliases": [
+        "long polling",
+        "sse",
+        "server-sent events"
+      ]
+    },
+    {
+      "term": "connection registry",
+      "aliases": [
+        "session store",
+        "redis registry",
+        "service discovery"
+      ]
+    },
+    {
+      "term": "offline queue",
+      "aliases": [
+        "offline mailbox",
+        "per-user mailbox",
+        "inbox queue"
+      ]
+    },
+    {
+      "term": "push notification",
+      "aliases": [
+        "apns",
+        "fcm"
+      ]
+    },
+    {
+      "term": "presence",
+      "aliases": [
+        "heartbeat",
+        "last seen",
+        "online status"
+      ]
+    },
+    {
+      "term": "delivery receipt",
+      "aliases": [
+        "read receipt",
+        "double tick",
+        "sent delivered read"
+      ]
+    },
+    {
+      "term": "message ordering",
+      "aliases": [
+        "snowflake id",
+        "sequence number",
+        "causal order"
+      ]
+    },
+    {
+      "term": "Cassandra",
+      "aliases": [
+        "hbase",
+        "wide-column",
+        "channel_id"
+      ]
+    },
+    {
+      "term": "group fan-out",
+      "aliases": [
+        "group chat",
+        "fanout",
+        "end-to-end encryption"
+      ]
+    }
+  ],
+  "fanOutQuestions": [
+    "Why does WhatsApp use WebSockets instead of HTTP polling or Server-Sent Events (SSE)?",
+    "How does a chat gateway locate a recipient's server across millions of concurrent connections?",
+    "How are messages stored and delivered when a recipient goes offline?",
+    "How do message ordering, delivery receipts, and online presence heartbeats scale?",
+    "How do group chat fan-out and end-to-end encryption (E2EE) work in WhatsApp?"
+  ],
+  "googleSuggestions": [
+    "whatsapp system design",
+    "whatsapp system design interview",
+    "design a real-time chat system",
+    "design a chat application system design",
+    "whatsapp architecture websockets",
+    "whatsapp offline message delivery",
+    "chat system design websocket vs long polling",
+    "whatsapp presence service system design",
+    "whatsapp group chat system design",
+    "whatsapp database schema cassandra"
+  ],
+  "youtubeSuggestions": [
+    "whatsapp system design",
+    "whatsapp system design interview",
+    "design a chat system",
+    "real-time chat system design",
+    "whatsapp architecture explained",
+    "design whatsapp bytebytego"
+  ],
+  "monthlyVolumes": {},
+  "volumeSource": "autocomplete-demand-signal",
+  "researchedAt": "2026-12-14"
+}

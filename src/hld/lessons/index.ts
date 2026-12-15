@@ -10,6 +10,7 @@ import { kafkaArchitecturePartitionsLesson } from './kafka-architecture-partitio
 import { designUrlShortenerLesson } from './design-url-shortener';
 import { designRealtimeChatSystemLesson } from './design-realtime-chat-system';
 import { designSearchTypeaheadLesson } from './design-search-typeahead';
+import { designInstagramLesson } from './design-instagram';
 
 /**
  * Central registry of all published HLD animated lessons.
@@ -27,6 +28,7 @@ export const hldLessons: HldLesson[] = [
   designUrlShortenerLesson,
   designRealtimeChatSystemLesson,
   designSearchTypeaheadLesson,
+  designInstagramLesson,
 ].sort((a, b) => a.lessonNumber - b.lessonNumber);
 
 export function getLessonBySlug(slug: string): HldLesson | undefined {

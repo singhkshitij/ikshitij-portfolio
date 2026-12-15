@@ -64,7 +64,7 @@ export function buildHldHubSeo(lessons: HldLesson[]): RouteSeoMetadata {
     title,
     description,
     keywords:
-      'High-Level Design, HLD, System Design Animated Lessons, Visual System Design, Distributed Systems, L4 vs L7 Load Balancing, Consistent Hashing, Caching Strategies, Database Replication Lag, Read-Your-Writes, Rate Limiter, Circuit Breaker Pattern, Bulkhead Isolation, Exponential Backoff with Jitter, Apache Kafka Architecture, Kafka Partitions, Zero-Copy, Consumer Groups, URL Shortener System Design, TinyURL Bitly Base62, WhatsApp System Design, Real-Time Chat WebSockets, Offline Delivery Mailbox, Search Typeahead System Design, Search Autocomplete Trie Sharding, Web Request Lifecycle, System Design Interview, Kshitij Singh',
+      'High-Level Design, HLD, System Design Animated Lessons, Visual System Design, Distributed Systems, L4 vs L7 Load Balancing, Consistent Hashing, Caching Strategies, Database Replication Lag, Read-Your-Writes, Rate Limiter, Circuit Breaker Pattern, Bulkhead Isolation, Exponential Backoff with Jitter, Apache Kafka Architecture, Kafka Partitions, Zero-Copy, Consumer Groups, URL Shortener System Design, TinyURL Bitly Base62, WhatsApp System Design, Real-Time Chat WebSockets, Offline Delivery Mailbox, Search Typeahead System Design, Search Autocomplete Trie Sharding, Instagram System Design, Hybrid Fan-Out Feed, Pre-Signed S3 Upload, Web Request Lifecycle, System Design Interview, Kshitij Singh',
     canonical,
     ogType: 'website',
     ogImage: `${SITE_ORIGIN}/assets/hld/what-happens-when-you-type-a-url-infographic.webp`,
@@ -98,6 +98,7 @@ export function buildHldHubSeo(lessons: HldLesson[]): RouteSeoMetadata {
             'URL Shortener System Design (TinyURL / Bitly), Base62 KGS, 301 vs 302 Redirects, and Async Analytics',
             'WhatsApp Real-Time Chat System Design, Persistent WebSockets, Redis Connection Registry, Offline Mailboxes, Presence, and E2EE',
             'Search Typeahead System Design (Autocomplete), Prefix-Sharded In-Memory Tries, CDN & Redis Caching, Flink Trending, and S3 Blue/Green Snapshots',
+            'Instagram System Design (Photo Feed & CDN), Pre-Signed S3 Uploads, Async WebP Transcoding, Hybrid Fan-Out, Redis Home Feed Cache, and Sharded Like Counters',
             'Web Request Lifecycle, DNS, TLS, CDN, and Load Balancing',
           ],
           hasCourseInstance: {

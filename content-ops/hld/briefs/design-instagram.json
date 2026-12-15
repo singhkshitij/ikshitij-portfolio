@@ -1,0 +1,155 @@
+{
+  "slug": "design-instagram",
+  "targetUrl": "https://ikshitij.com/hld/design-instagram",
+  "searchIntent": "interview-design",
+  "primaryKeyword": "instagram system design",
+  "secondaryKeywords": [
+    "design instagram system design interview",
+    "instagram photo upload presigned url s3",
+    "instagram news feed hybrid fan out",
+    "fan out on write vs fan out on read",
+    "instagram database schema and cdn"
+  ],
+  "youtubeTitle": "Instagram System Design: Photo Upload, Hybrid Fan-Out Feed & CDN Explained",
+  "youtubeKeywords": [
+    "instagram system design",
+    "instagram system design interview",
+    "design instagram architecture",
+    "fan out on write vs fan out on read",
+    "instagram news feed system design"
+  ],
+  "videoHookIdeas": [
+    "Why 1 Celebrity Post Melts Instagram Without Hybrid Fan-Out",
+    "How Instagram Serves 500M Feeds Under 150ms"
+  ],
+  "mandatoryEntities": [
+    {
+      "term": "pre-signed URL",
+      "aliases": [
+        "presigned url",
+        "direct s3 upload",
+        "pre-signed"
+      ]
+    },
+    {
+      "term": "Amazon S3",
+      "aliases": [
+        "object storage",
+        "blob store",
+        "s3"
+      ]
+    },
+    {
+      "term": "CDN",
+      "aliases": [
+        "cloudfront",
+        "edge pop",
+        "content delivery network"
+      ]
+    },
+    {
+      "term": "fan-out-on-write",
+      "aliases": [
+        "push model",
+        "fanout on write",
+        "fan-out on write"
+      ]
+    },
+    {
+      "term": "fan-out-on-read",
+      "aliases": [
+        "pull model",
+        "fanout on read",
+        "fan-out on read"
+      ]
+    },
+    {
+      "term": "hybrid fan-out",
+      "aliases": [
+        "celebrity accounts",
+        "hybrid feed",
+        "fan-out"
+      ]
+    },
+    {
+      "term": "Redis",
+      "aliases": [
+        "feed cache",
+        "redis sorted set",
+        "zset",
+        "lrange"
+      ]
+    },
+    {
+      "term": "social graph",
+      "aliases": [
+        "follow graph",
+        "followers",
+        "followees",
+        "adjacency"
+      ]
+    },
+    {
+      "term": "Kafka",
+      "aliases": [
+        "event stream",
+        "post_created",
+        "transcode queue"
+      ]
+    },
+    {
+      "term": "transcoding",
+      "aliases": [
+        "resize",
+        "webp",
+        "thumbnail",
+        "image processing"
+      ]
+    },
+    {
+      "term": "cursor pagination",
+      "aliases": [
+        "keyset pagination",
+        "offset pagination",
+        "created_at"
+      ]
+    },
+    {
+      "term": "sharded counter",
+      "aliases": [
+        "like counter",
+        "cassandra",
+        "write-behind"
+      ]
+    }
+  ],
+  "fanOutQuestions": [
+    "How does Instagram upload and process billions of photos without overloading app servers?",
+    "Why does Instagram use hybrid fan-out instead of pure fan-out-on-write or fan-out-on-read?",
+    "How are home feeds cached in Redis and merged for regular users and celebrities?",
+    "How should Instagram shard post metadata, the social graph, and viral like counters?",
+    "Why does Instagram use cursor pagination and content-addressed CDN URLs for feed reads?"
+  ],
+  "googleSuggestions": [
+    "instagram system design",
+    "design instagram system design interview",
+    "instagram architecture diagram",
+    "instagram news feed system design",
+    "instagram photo upload presigned url s3",
+    "fan out on write vs fan out on read instagram",
+    "instagram database schema postgres cassandra",
+    "instagram cdn image optimization",
+    "instagram celebrity problem system design",
+    "instagram like counter system design"
+  ],
+  "youtubeSuggestions": [
+    "instagram system design",
+    "design instagram system design interview",
+    "instagram system design bytebytego",
+    "instagram news feed fan out",
+    "instagram architecture explained"
+  ],
+  "monthlyVolumes": {},
+  "volumeSource": "autocomplete-demand-signal",
+  "researchedAt": "2026-12-15"
+}

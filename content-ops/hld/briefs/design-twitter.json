@@ -1,0 +1,155 @@
+{
+  "slug": "design-twitter",
+  "targetUrl": "https://ikshitij.com/hld/design-twitter",
+  "searchIntent": "interview-design",
+  "primaryKeyword": "twitter system design",
+  "secondaryKeywords": [
+    "design twitter x system design interview",
+    "twitter home timeline hybrid fan out",
+    "fan out on write vs fan out on read",
+    "snowflake id twitter system design",
+    "twitter trending topics flink redis zset"
+  ],
+  "youtubeTitle": "Twitter / X System Design: Hybrid Fan-Out, Snowflake IDs, Timelines & Earlybird Search",
+  "youtubeKeywords": [
+    "twitter system design",
+    "design twitter system design interview",
+    "twitter timeline system design fan out",
+    "x twitter architecture diagram",
+    "twitter system design bytebytego"
+  ],
+  "videoHookIdeas": [
+    "Why 1 Celebrity Tweet Crashes Naive Feeds at 300K QPS",
+    "How Twitter Builds 300K Timelines/Sec With Hybrid Fan-Out"
+  ],
+  "mandatoryEntities": [
+    {
+      "term": "Snowflake ID",
+      "aliases": [
+        "snowflake",
+        "64-bit",
+        "time-ordered"
+      ]
+    },
+    {
+      "term": "hybrid fan-out",
+      "aliases": [
+        "hybrid strategy",
+        "celebrity",
+        "celebrities"
+      ]
+    },
+    {
+      "term": "fan-out-on-write",
+      "aliases": [
+        "push model",
+        "fan-out on write",
+        "fanout on write"
+      ]
+    },
+    {
+      "term": "fan-out-on-read",
+      "aliases": [
+        "pull model",
+        "fan-out on read",
+        "fanout on read"
+      ]
+    },
+    {
+      "term": "Redis",
+      "aliases": [
+        "home timeline cache",
+        "lpush",
+        "zset",
+        "lrange"
+      ]
+    },
+    {
+      "term": "Cassandra",
+      "aliases": [
+        "tweet store",
+        "manhattan",
+        "local_quorum"
+      ]
+    },
+    {
+      "term": "Kafka",
+      "aliases": [
+        "tweet_created",
+        "tweet-created",
+        "event log"
+      ]
+    },
+    {
+      "term": "Social Graph",
+      "aliases": [
+        "flockdb",
+        "mysql",
+        "follower list",
+        "followers"
+      ]
+    },
+    {
+      "term": "Memcached",
+      "aliases": [
+        "tweet cache",
+        "hydration",
+        "hydrate"
+      ]
+    },
+    {
+      "term": "Elasticsearch",
+      "aliases": [
+        "earlybird",
+        "inverted index",
+        "search index"
+      ]
+    },
+    {
+      "term": "Flink",
+      "aliases": [
+        "heron",
+        "sliding window",
+        "trending",
+        "trends"
+      ]
+    },
+    {
+      "term": "cursor pagination",
+      "aliases": [
+        "max_id",
+        "cursor",
+        "offset"
+      ]
+    }
+  ],
+  "fanOutQuestions": [
+    "How does Twitter post a tweet and generate time-sortable IDs without central database locks?",
+    "Why does Twitter use hybrid fan-out instead of pure fan-out-on-write or fan-out-on-read?",
+    "How does the Timeline Service merge, rank, and hydrate home feeds at 300K reads per second?",
+    "How do Twitter real-time search (Earlybird) and Flink regional trending topics stay fresh?",
+    "How does Twitter survive Redis cache node failures, celebrity hot keys, and multi-DC outages?"
+  ],
+  "googleSuggestions": [
+    "twitter system design",
+    "design twitter system design interview",
+    "twitter timeline system design",
+    "twitter system design architecture diagram",
+    "fan out on write vs fan out on read twitter",
+    "twitter snowflake id system design",
+    "twitter search earlybird system design",
+    "twitter trending hashtags flink redis",
+    "twitter celebrity problem hybrid fan out",
+    "design x twitter system design"
+  ],
+  "youtubeSuggestions": [
+    "twitter system design",
+    "design twitter system design interview",
+    "twitter timeline design fanout approach",
+    "system design interview design twitter x",
+    "twitter system design walkthrough"
+  ],
+  "monthlyVolumes": {},
+  "volumeSource": "autocomplete-demand-signal",
+  "researchedAt": "2026-12-17"
+}

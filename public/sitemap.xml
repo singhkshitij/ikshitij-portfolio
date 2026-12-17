@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://ikshitij.com/hld/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
@@ -161,6 +161,17 @@
       <image:loc>https://ikshitij.com/assets/hld/design-instagram-infographic.png</image:loc>
       <image:title>Design Instagram (Photo Feed &amp; CDN) — Architecture Flow Infographic</image:title>
       <image:caption>End-to-end Instagram upload and feed architecture: pre-signed S3 direct uploads, hybrid fan-out solving the celebrity problem, Redis feed caches, CloudFront CDN delivery, and sharded counters.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ikshitij.com/hld/design-twitter</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://ikshitij.com/assets/hld/design-twitter-infographic.png</image:loc>
+      <image:title>Design Twitter / X (Timeline &amp; Fan-Out) — Architecture Flow Infographic</image:title>
+      <image:caption>End-to-end Twitter / X architecture: Snowflake tweet writes, hybrid fan-out solving the celebrity problem, Redis timelines, Memcached hydration, Earlybird search, and Flink trends.</image:caption>
     </image:image>
   </url>
   <url>

@@ -266,15 +266,7 @@ export const plannedLessons: PlannedLessonStub[] = [
  * automatically suppresses any duplicate stub by matching slug or replacesExistingSlug.
  */
 export const plannedWorkflows: PlannedWorkflowStub[] = [
-  // 1. Read-Heavy Systems (URL Shortener, Search Typeahead, and Instagram are already published)
-  {
-    slug: 'design-twitter',
-    lessonNumber: 26,
-    categoryId: 'read-heavy-systems',
-    title: 'Design Twitter / X (Hybrid Fan-Out Feed)',
-    difficulty: 'Advanced',
-    teaser: 'Fan-out-on-write vs fan-out-on-read for celebrity accounts, Redis timeline caches, and real-time trends.',
-  },
+  // 1. Read-Heavy Systems (URL Shortener, Search Typeahead, Instagram, and Twitter are already published)
   {
     slug: 'design-reddit-homepage',
     lessonNumber: 27,

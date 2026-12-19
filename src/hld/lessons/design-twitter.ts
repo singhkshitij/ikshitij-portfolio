@@ -11,7 +11,7 @@ export const designTwitterLesson: HldLesson = {
     'Trace Twitter end to end across Snowflake IDs, hybrid fan-out, Redis timelines, Home Mixer ranking, Memcached hydration, search, and Flink trends.',
   difficulty: 'Advanced',
   summary:
-    'Trace Twitter system design in a causal HLD flow diagram: ZooKeeper-coordinated Snowflake IDs writing to Cassandra and Kafka (T1–T6), hybrid fan-out separating normal accounts from celebrities (F1–F4), Home Mixer ranking with Heavy Ranker fallback and Memcached hydration (H1–H7), plus real-time Elasticsearch search and Flink regional trends (S1, N1–N3, M1–M2).',
+    'Trace Twitter system design in a causal HLD flow diagram. Follow ZooKeeper-coordinated Snowflake IDs writing to Cassandra and Kafka (T1–T6), plus hybrid fan-out separating normal accounts from celebrities (F1–F4). Then trace Home Mixer ranking with Heavy Ranker fallback and Memcached hydration (H1–H7), Elasticsearch search, and Flink regional trends (S1, N1–N3, M1–M2).',
   seo: {
     metaTitle: 'Twitter System Design: Fan-Out, Mixer & Search | Kshitij',
     metaDescription:
@@ -775,7 +775,7 @@ export const designTwitterLesson: HldLesson = {
       reelCaption: 'Home Mixer merges 800 Redis IDs with celebrity tweets and hydrates via Memcached.',
       reelDurationSec: 5.5,
       explanation:
-        'GET /home_timeline routes via Route 53 GeoDNS, CloudFront WAF/CDN, and L7 Load Balancer to Home Mixer (H1–H4). Home Mixer pulls 800 cached IDs from Redis (H5), merges recent tweets from followed celebrities’ Cassandra User Timelines via fan-out-on-read (F4), and batch-hydrates tweet and user JSON objects from Memcached (H7) with a max_id cursor.',
+        'GET /home_timeline routes via Route 53 GeoDNS, CloudFront WAF/CDN, and L7 Load Balancer to Home Mixer (H1–H4). Home Mixer pulls 800 cached IDs from Redis (H5) and merges followed celebrities’ Cassandra User Timelines (F4). It then batch-hydrates tweet and user JSON objects from Memcached (H7) using a max_id cursor.',
       takeaway: 'Store compact 8-byte tweet IDs in Redis and hydrate full objects from Memcached only for the 20–50 tweets on screen.',
       nodeStates: {
         clients: 'active',

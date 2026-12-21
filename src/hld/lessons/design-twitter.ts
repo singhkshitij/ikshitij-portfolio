@@ -24,8 +24,8 @@ export const designTwitterLesson: HldLesson = {
       'twitter snowflake id architecture',
       'twitter real time search earlybird elasticsearch',
     ],
-    publishedAt: '2026-12-19',
-    updatedAt: '2026-12-19',
+    publishedAt: '2026-12-21',
+    updatedAt: '2026-12-21',
     readingTimeMinutes: 10,
   },
   infographic: {
@@ -619,7 +619,7 @@ export const designTwitterLesson: HldLesson = {
       reelCaption: 'One 50M-follower tweet causes 50M Redis writes and headless replies under pure push.',
       reelDurationSec: 5,
       explanation:
-        'At 250M DAU and 500M tweets/day, timeline reads hit ~90K avg and ~300K peak RPS (a 50:1 read/write ratio). Querying SQL joins on every feed open collapses databases. Pure fan-out-on-write flips the problem: one 50M-follower celebrity tweet triggers 50M Redis writes, stalling Kafka queues so replies arrive before the original tweet ("headless tweets").',
+        'At 250M DAU and 500M tweets/day, timeline reads hit ~90K avg and ~300K peak RPS (a 15:1 read/write ratio). Querying SQL joins on every feed open collapses databases. Pure fan-out-on-write flips the problem: one 50M-follower celebrity tweet triggers 50M Redis writes, stalling Kafka queues so replies arrive before the original tweet ("headless tweets").',
       takeaway: 'Design the 300K RPS read path first, and bound write amplification before committing to synchronous or pure-push fan-out.',
       nodeStates: {
         clients: 'active',
@@ -656,7 +656,7 @@ export const designTwitterLesson: HldLesson = {
         { id: 'p-t2', edgeId: 'e-t2', label: 'T2 Celeb Post', tone: 'amber', durationSec: 1.1, delaySec: 0.4 },
       ],
       metrics: [
-        { label: 'Read : Write Ratio', value: '50 : 1', delta: '~300K Peak R/s', trend: 'warn' },
+        { label: 'Read : Write Ratio', value: '15 : 1', delta: '~300K Peak R/s', trend: 'warn' },
         { label: 'Naive Celeb Push', value: '50M Writes', delta: 'Multi-Min Lag', trend: 'bad' },
         { label: 'Headless Replies', value: 'Visible', delta: 'Ordering Glitch', trend: 'bad' },
         { label: 'Tweet Peak Rate', value: '~20K / sec', delta: '500M Tweets/Day', trend: 'neutral' },
@@ -1012,7 +1012,7 @@ func (m *HomeMixer) GetTimeline(ctx context.Context, userID, maxID int64) ([]Twe
       'Size write throughput, fan-out amplification, Redis RAM, text storage, and read QPS for 250M DAU.',
     assumptions: [
       '250M DAU posting 500M tweets/day (~6K/s avg, ~20K/s peak)',
-      'Timeline reads ~90K avg, ~300K peak RPS (50:1 read/write)',
+      'Timeline reads ~90K avg, ~300K peak RPS (15:1 read/write)',
       'Avg fan-out ~200 followers (~1.2M writes/s); tweet ~300B text',
       'Cache holds 200M active users × 800 IDs × 8B (x3 replicated)',
     ],
@@ -1081,7 +1081,7 @@ func (m *HomeMixer) GetTimeline(ctx context.Context, userID, maxID int64) ([]Twe
   },
   cheatSheet: {
     whenToUse: [
-      'Read-heavy microblog feeds (50:1+) with skewed follower graphs.',
+      'Read-heavy microblog feeds (15:1+) with skewed follower graphs.',
       'Sub-150ms ranked feeds backed by ID-only caches.',
       'Parallel fan-out, real-time search, and sliding-window trends.',
     ],
@@ -1091,7 +1091,7 @@ func (m *HomeMixer) GetTimeline(ctx context.Context, userID, maxID int64) ([]Twe
     ],
     keyNumbers: [
       { label: 'Daily tweets', value: '500M/day (~20K/s pk)' },
-      { label: 'Timeline read peak', value: '~300K RPS (50:1)' },
+      { label: 'Timeline read peak', value: '~300K RPS (15:1)' },
       { label: 'Fan-out throughput', value: '~1.2M writes/s (~100B/d)' },
       { label: 'Redis cache (x3)', value: '~3.9–4.8 TB (800 IDs)' },
       { label: 'Heavy Ranker timeout', value: '40 ms (chrono fallback)' },

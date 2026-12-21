@@ -1,0 +1,152 @@
+{
+  "slug": "design-twitter",
+  "targetUrl": "https://ikshitij.com/hld/design-twitter",
+  "searchIntent": "interview-design",
+  "primaryKeyword": "twitter system design",
+  "secondaryKeywords": [
+    "design twitter system design interview",
+    "twitter home timeline hybrid fan out",
+    "fan out on write vs fan out on read twitter",
+    "twitter snowflake id architecture",
+    "twitter real time search earlybird elasticsearch"
+  ],
+  "youtubeTitle": "Twitter / X System Design: Snowflake IDs, Hybrid Fan-Out, Home Mixer & Trends",
+  "youtubeKeywords": [
+    "twitter system design",
+    "design twitter system design interview",
+    "twitter home mixer architecture",
+    "fan out on write vs fan out on read",
+    "twitter snowflake id explained"
+  ],
+  "videoHookIdeas": [
+    "Why One Celebrity Tweet Triggers 50M Redis Writes",
+    "How Twitter Builds 300K Home Timelines per Second"
+  ],
+  "mandatoryEntities": [
+    {
+      "term": "snowflake id",
+      "aliases": [
+        "snowflake",
+        "64-bit id",
+        "time-ordered id"
+      ]
+    },
+    {
+      "term": "fan-out-on-write",
+      "aliases": [
+        "push model",
+        "fanout on write",
+        "fan-out on write"
+      ]
+    },
+    {
+      "term": "fan-out-on-read",
+      "aliases": [
+        "pull model",
+        "fanout on read",
+        "fan-out on read"
+      ]
+    },
+    {
+      "term": "hybrid fan-out",
+      "aliases": [
+        "celebrity problem",
+        "celebrity accounts",
+        "headless tweets"
+      ]
+    },
+    {
+      "term": "home mixer",
+      "aliases": [
+        "timeline service",
+        "heavy ranker",
+        "out-of-network"
+      ]
+    },
+    {
+      "term": "Redis",
+      "aliases": [
+        "home timeline cache",
+        "redis zset",
+        "800 ids"
+      ]
+    },
+    {
+      "term": "Memcached",
+      "aliases": [
+        "hydration cache",
+        "tweet hydration",
+        "object cache"
+      ]
+    },
+    {
+      "term": "Cassandra",
+      "aliases": [
+        "tweet store",
+        "user timeline",
+        "local_quorum"
+      ]
+    },
+    {
+      "term": "MySQL",
+      "aliases": [
+        "social graph",
+        "edge list",
+        "follower list"
+      ]
+    },
+    {
+      "term": "Kafka",
+      "aliases": [
+        "tweet_created",
+        "commit log",
+        "event bus"
+      ]
+    },
+    {
+      "term": "Elasticsearch",
+      "aliases": [
+        "inverted index",
+        "earlybird",
+        "scatter-gather"
+      ]
+    },
+    {
+      "term": "Flink",
+      "aliases": [
+        "sliding window",
+        "trends",
+        "spike detection"
+      ]
+    }
+  ],
+  "fanOutQuestions": [
+    "How does Twitter generate unique, time-ordered tweet IDs without a central database bottleneck?",
+    "Why does Twitter use hybrid fan-out instead of pure push or pull for the home timeline?",
+    "What happens when a celebrity tweets or a reply arrives before the original tweet (headless tweets)?",
+    "How does the Home Mixer rank and hydrate 300K timeline reads per second under 150ms?",
+    "How do real-time tweet search and regional trending topics work within seconds of posting?"
+  ],
+  "googleSuggestions": [
+    "twitter system design",
+    "design twitter system design interview",
+    "twitter home timeline fan out architecture",
+    "twitter home mixer heavy ranker",
+    "twitter snowflake id 64 bit",
+    "fan out on write vs fan out on read twitter",
+    "twitter headless tweets celebrity problem",
+    "twitter redis timeline memcached hydration",
+    "twitter earlybird real time search index",
+    "twitter trending topics flink sliding window"
+  ],
+  "youtubeSuggestions": [
+    "twitter system design",
+    "design twitter system design interview",
+    "twitter timeline fanout architecture",
+    "twitter home mixer system design",
+    "twitter system design mock interview"
+  ],
+  "monthlyVolumes": {},
+  "volumeSource": "serp-and-notion-research",
+  "researchedAt": "2026-12-21"
+}

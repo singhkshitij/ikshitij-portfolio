@@ -266,15 +266,7 @@ export const plannedLessons: PlannedLessonStub[] = [
  * automatically suppresses any duplicate stub by matching slug or replacesExistingSlug.
  */
 export const plannedWorkflows: PlannedWorkflowStub[] = [
-  // 1. Read-Heavy Systems (URL Shortener, Search Typeahead, Instagram, and Twitter are already published)
-  {
-    slug: 'design-reddit-homepage',
-    lessonNumber: 27,
-    categoryId: 'read-heavy-systems',
-    title: 'Design Reddit Homepage & Vote Ranking',
-    difficulty: 'Intermediate',
-    teaser: 'Hot-ranking score decay, async vote aggregation, subreddit feed caching, and comment tree storage.',
-  },
+  // 1. Read-Heavy Systems (All 5 published: URL Shortener, Search Typeahead, Instagram, Twitter, and Reddit Homepage)
   // 2. Event-Driven Systems
   {
     slug: 'design-distributed-message-queue',

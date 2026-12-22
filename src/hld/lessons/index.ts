@@ -12,6 +12,7 @@ import { designRealtimeChatSystemLesson } from './design-realtime-chat-system';
 import { designSearchTypeaheadLesson } from './design-search-typeahead';
 import { designInstagramLesson } from './design-instagram';
 import { designTwitterLesson } from './design-twitter';
+import { designRedditHomepageLesson } from './design-reddit-homepage';
 
 /**
  * Central registry of all published HLD animated lessons.
@@ -31,6 +32,7 @@ export const hldLessons: HldLesson[] = [
   designSearchTypeaheadLesson,
   designInstagramLesson,
   designTwitterLesson,
+  designRedditHomepageLesson,
 ].sort((a, b) => a.lessonNumber - b.lessonNumber);
 
 export function getLessonBySlug(slug: string): HldLesson | undefined {

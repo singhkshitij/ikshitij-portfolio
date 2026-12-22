@@ -623,6 +623,30 @@ export function HldLessonPage({ lesson, onNavigate }: HldLessonPageProps) {
                     </pre>
                   </div>
                 )}
+
+                {sec.infographic && (
+                  <figure className="overflow-hidden rounded-xl border border-zinc-200/90 bg-white dark:border-zinc-800">
+                    <img
+                      src={sec.infographic.src}
+                      alt={sec.infographic.alt}
+                      width={sec.infographic.width}
+                      height={sec.infographic.height}
+                      loading="lazy"
+                      decoding="async"
+                      className="block h-auto w-full"
+                    />
+                    <figcaption className="flex flex-wrap items-baseline justify-between gap-2 border-t border-zinc-200/80 bg-zinc-50/70 px-4 py-3 text-sm leading-relaxed text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-400">
+                      <span>{sec.infographic.caption}</span>
+                      <a
+                        href={sec.infographic.src}
+                        download={sec.infographic.src.split('/').pop() || `${lesson.slug}-detail.png`}
+                        className="shrink-0 text-xs font-medium text-zinc-500 hover:text-zinc-950 hover:underline dark:text-zinc-400 dark:hover:text-white"
+                      >
+                        Save image
+                      </a>
+                    </figcaption>
+                  </figure>
+                )}
               </section>
             ))}
 

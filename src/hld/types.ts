@@ -265,6 +265,7 @@ export interface DeepDiveSection {
     title: string;
     code: string;
   };
+  infographic?: InfographicAsset;
 }
 
 export interface ComparisonTable {

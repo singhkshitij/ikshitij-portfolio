@@ -1,0 +1,143 @@
+{
+  "slug": "design-reddit-homepage",
+  "targetUrl": "https://ikshitij.com/hld/design-reddit-homepage",
+  "searchIntent": "interview-design",
+  "primaryKeyword": "reddit system design",
+  "secondaryKeywords": [
+    "design reddit system design interview",
+    "reddit hot ranking algorithm log10",
+    "reddit homepage feed fan out on read",
+    "reddit vote counting kafka flink cassandra",
+    "nested comment tree materialized path reddit"
+  ],
+  "youtubeTitle": "Reddit System Design: Hot Ranking, Redis ZSETs, Async Votes & Comment Trees",
+  "youtubeKeywords": [
+    "reddit system design",
+    "design reddit homepage",
+    "reddit hot ranking algorithm explained",
+    "reddit voting system architecture",
+    "nested comment tree materialized path"
+  ],
+  "videoHookIdeas": [
+    "Why Naive SQL ORDER BY Collapses Reddit at 40K RPS",
+    "How 10 GB of Redis Serves 1 Billion Reddit Loads a Day"
+  ],
+  "mandatoryEntities": [
+    {
+      "term": "hot ranking algorithm",
+      "aliases": [
+        "hot score",
+        "log10",
+        "45000",
+        "45,000"
+      ]
+    },
+    {
+      "term": "wilson score",
+      "aliases": [
+        "best model",
+        "confidence bound"
+      ]
+    },
+    {
+      "term": "fan-out-on-read",
+      "aliases": [
+        "fan-out on read",
+        "merge on read"
+      ]
+    },
+    {
+      "term": "Redis ZSET",
+      "aliases": [
+        "sorted set",
+        "zadd",
+        "zrevrange"
+      ]
+    },
+    {
+      "term": "ThingDB",
+      "aliases": [
+        "PostgreSQL",
+        "Postgres"
+      ]
+    },
+    {
+      "term": "Cassandra",
+      "aliases": [
+        "vote store",
+        "(user, thing)"
+      ]
+    },
+    {
+      "term": "Memcached",
+      "aliases": [
+        "hydration cache"
+      ]
+    },
+    {
+      "term": "Kafka",
+      "aliases": [
+        "vote_cast",
+        "post_created"
+      ]
+    },
+    {
+      "term": "Flink",
+      "aliases": [
+        "vote aggregator",
+        "dedupe"
+      ]
+    },
+    {
+      "term": "vote fuzzing",
+      "aliases": [
+        "brigading",
+        "brigade detection"
+      ]
+    },
+    {
+      "term": "materialized path",
+      "aliases": [
+        "comment tree",
+        "path enumeration"
+      ]
+    },
+    {
+      "term": "CDN",
+      "aliases": [
+        "Fastly",
+        "soft-expire",
+        "stale-while-revalidate"
+      ]
+    }
+  ],
+  "fanOutQuestions": [
+    "How does Reddit's hot ranking algorithm avoid rescoring every post every second?",
+    "Why does Reddit use fan-out-on-read with per-subreddit Redis ZSETs instead of per-user timelines?",
+    "How does Reddit handle 20K viral votes per second without double-counting or DB lock contention?",
+    "How does Reddit separate logged-out and logged-in homepage traffic at 40K peak RPS?",
+    "How are deeply nested Reddit comment trees stored and sorted by Best?"
+  ],
+  "googleSuggestions": [
+    "reddit system design",
+    "design reddit system design interview",
+    "reddit homepage architecture",
+    "reddit hot ranking algorithm log10",
+    "reddit best comment ranking wilson score",
+    "reddit vote counting kafka flink",
+    "reddit nested comment tree materialized path",
+    "reddit redis zset top 1000",
+    "reddit thingdb postgres cassandra",
+    "reddit vote fuzzing brigading detection"
+  ],
+  "youtubeSuggestions": [
+    "reddit system design",
+    "reddit system design interview",
+    "reddit hot ranking algorithm",
+    "reddit architecture votes comments",
+    "redis zset leaderboard reddit"
+  ],
+  "monthlyVolumes": {},
+  "volumeSource": "serp-and-notion-research",
+  "researchedAt": "2026-12-22"
+}

@@ -41,7 +41,7 @@
 | 02 | `published` | Upgraded to Pattern F + original icons | 24 | `design-search-typeahead` | Search Typeahead | https://app.notion.com/p/Search-Typeahead-4364b289f9ac81bfa208c5a1d31fd2e9 |
 | 03 | `published` | Pattern F + PNG infographic (`briefs/design-instagram.json`) | 25 | `design-instagram` | Instagram | https://app.notion.com/p/Instagram-4364b289f9ac812ba865eb71b554a92c |
 | 04 | `published` | Pattern F + PNG infographic (`briefs/design-twitter.json`) | 26 | `design-twitter` | Twitter | https://app.notion.com/p/Twitter-4364b289f9ac8149817cc0936fe02888 |
-| 05 | `planned` | None | 27 | `design-reddit-homepage` | Reddit Homepage | https://app.notion.com/p/Reddit-Homepage-4364b289f9ac8134b9eefe9236a48273 |
+| 05 | `published` | Pattern F + 2 PNG infographics (`briefs/design-reddit-homepage.json`) | 27 | `design-reddit-homepage` | Reddit Homepage | https://app.notion.com/p/Reddit-Homepage-4364b289f9ac8134b9eefe9236a48273 |
 
 ### 2. Event-Driven Systems (`event-driven-systems`)
 | Seq | Status | Existing Site Overlap | Lesson # | Canonical Slug | Topic | Notion Source |

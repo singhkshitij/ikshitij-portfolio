@@ -267,7 +267,7 @@ export const plannedLessons: PlannedLessonStub[] = [
  */
 export const plannedWorkflows: PlannedWorkflowStub[] = [
   // 1. Read-Heavy Systems (All 5 published: URL Shortener, Search Typeahead, Instagram, Twitter, and Reddit Homepage)
-  // 2. Event-Driven Systems
+  // 2. Event-Driven Systems (Distributed Message Queue & Webhook Delivery already published)
   {
     slug: 'design-distributed-message-queue',
     lessonNumber: 28,
@@ -276,14 +276,6 @@ export const plannedWorkflows: PlannedWorkflowStub[] = [
     difficulty: 'Advanced',
     teaser: 'Append-only partitioned logs, consumer group rebalancing, ISR replication, and delivery semantics.',
     replacesExistingSlug: 'kafka-architecture-partitions',
-  },
-  {
-    slug: 'design-webhook-delivery',
-    lessonNumber: 29,
-    categoryId: 'event-driven-systems',
-    title: 'Design a Reliable Webhook Delivery System',
-    difficulty: 'Intermediate',
-    teaser: 'HMAC signatures, per-tenant circuit breakers, exponential retry queues, and dead-letter replay.',
   },
   {
     slug: 'design-uber-eats',

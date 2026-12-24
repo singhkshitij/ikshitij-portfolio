@@ -1,0 +1,1153 @@
+import type { HldLesson } from '../types';
+
+export const designWebhookDeliveryLesson: HldLesson = {
+  slug: 'design-webhook-delivery',
+  lessonNumber: 29,
+  moduleId: 'case-studies',
+  track: 'system-design-workflow',
+  systemDesignCategory: 'event-driven-systems',
+  title: 'Design a Webhook Delivery System (High-Level Design)',
+  subtitle:
+    'Trace Stripe and GitHub-style webhooks across Outbox CDC, fair-share queues, HMAC-SHA256 signing, SSRF-safe egress, backoff retries, and DLQ replay.',
+  difficulty: 'Intermediate',
+  summary:
+    'Trace webhook system design in a causal HLD flow diagram. Follow Transactional Outbox and Debezium CDC writing to Cassandra and Kafka (E1–E3), plus subscription rules in PostgreSQL and KMS dual-secret rotation (S1–S3). Then trace fair-share fan-out, Redis circuit breakers, HMAC-SHA256 signing, and SSRF-safe IP-pinned egress (D1–D5), alongside exponential backoff retries, SQS DLQ replay, and ClickHouse audit logs (X1–X3, Q1–Q2, O1–O2).',
+  seo: {
+    metaTitle: 'Webhook System Design: Outbox, HMAC & Retries | Kshitij',
+    metaDescription:
+      'Interactive webhook system design workflow: transactional outbox CDC, fair-share queues, HMAC-SHA256 signing, SSRF egress proxy, retries, and DLQ replay.',
+    primaryKeyword: 'webhook system design',
+    secondaryKeywords: [
+      'design webhook delivery system interview',
+      'transactional outbox debezium cdc webhooks',
+      'hmac sha256 webhook signature dual secret rotation',
+      'webhook ssrf protection dns rebinding proxy',
+      'exponential backoff jitter dlq webhook replay',
+    ],
+    publishedAt: '2026-12-23',
+    updatedAt: '2026-12-23',
+    readingTimeMinutes: 10,
+  },
+  infographic: {
+    src: '/assets/hld/design-webhook-delivery-infographic.png',
+    alt: 'Webhook delivery system design infographic showing transactional outbox with Debezium CDC, Cassandra 30-day event store, Kafka events topic, PostgreSQL subscriptions, KMS dual secrets, fair-share queues, Redis circuit breaker, HMAC-SHA256 signing, SSRF-safe egress proxy, exponential backoff with jitter, SQS DLQ replay, and ClickHouse audit log',
+    caption:
+      'End-to-end webhook delivery architecture: zero-loss Outbox CDC capture, KMS dual-secret rotation, fair-share tenant isolation, SSRF-safe IP-pinned egress, and 3-day retry plus ClickHouse audit trail.',
+    width: 1344,
+    height: 756,
+  },
+  reel: {
+    hook: 'Why One Slow Customer Kills Your Webhook Workers',
+    tag: 'HLD WORKFLOW · 29',
+    cta: 'Interactive webhook HLD at ikshitij.com/hld',
+    accent: 'amber',
+  },
+  diagram: {
+    layout: 'workflow',
+    ariaTitle: 'Interactive causal HLD flow diagram for webhook delivery system design',
+    ariaDescription:
+      'Causal left-to-right architecture diagram tracing Customer Developers and Product Services into Control Plane & Outbox Capture (API Gateway, PostgreSQL Config DB, KMS Dual Secrets, Debezium CDC, Cassandra Event Store, Redis Control Plane), Fair-Share Delivery & SSRF-Safe Egress (Kafka, Dispatcher, Fair-Share Queues, Delivery Workers, SSRF Egress Proxy, Static NAT IPs, Customer URLs), and Retry Backoff, DLQ Replay & Audit Trail (Retry Scheduler, SQS DLQ, Replay Service, ClickHouse Audit Log).',
+    zones: [
+      {
+        id: 'flow-capture',
+        label: 'CONTROL & OUTBOX (S1–S3 · E1–E3)',
+        x: 222,
+        y: 16,
+        width: 874,
+        height: 234,
+        reel: { x: 24, y: 18, width: 492, height: 170 },
+        tone: 'blue',
+      },
+      {
+        id: 'flow-delivery',
+        label: 'FAIR-SHARE FAN-OUT, HMAC SIGNING & SSRF-SAFE EGRESS (D1–D5)',
+        x: 24,
+        y: 318,
+        width: 1072,
+        height: 228,
+        reel: { x: 24, y: 204, width: 492, height: 220 },
+        tone: 'emerald',
+      },
+      {
+        id: 'flow-recovery',
+        label: 'EXPONENTIAL BACKOFF, DLQ REPLAY & AUDIT TRAIL (X1–X3 · Q1–Q2 · O1–O2)',
+        x: 24,
+        y: 564,
+        width: 1072,
+        height: 178,
+        reel: { x: 24, y: 440, width: 492, height: 162 },
+        tone: 'amber',
+      },
+    ],
+    nodes: [
+      {
+        id: 'devs',
+        label: 'Customer Devs',
+        sublabel: 'CRUD · Keys · Replay',
+        icon: 'users',
+        pos: { x: 98, y: 78 },
+        reelPos: { x: 140, y: 68 },
+        inspector: {
+          role: 'External developer teams registering webhook URLs, event filters, rotating signing secrets, inspecting delivery logs, and triggering replays.',
+          examples: ['Developer Dashboard', 'Stripe-style CLI', 'Terraform Provider'],
+          bottleneck: 'Polling delivery logs aggressively during outages adds extra query load on observability stores.',
+          scalingTip: 'Serve log debugging from ClickHouse with strict cursor pagination and short dashboard rate limits.',
+        },
+      },
+      {
+        id: 'product-svcs',
+        label: 'Product Services',
+        sublabel: 'ACID Write + Outbox',
+        icon: 'microservice',
+        pos: { x: 98, y: 206 },
+        reelPos: { x: 400, y: 68 },
+        note: 'Never dual-write DB + Kafka. Write business state and an outbox row inside one ACID transaction so committed events are never dropped.',
+        inspector: {
+          role: 'Internal domain services (Payments, Orders, Repos) committing business mutations alongside an immutable outbox row in the same local DB transaction.',
+          examples: ['Payments Service', 'Orders Service', 'Git Push Service'],
+          bottleneck: 'Direct HTTP calls or dual-writes to Kafka drop events on process crashes or leak phantom events on rollbacks.',
+          scalingTip: 'Keep outbox payloads compact (<5 KB) and prune relayed rows asynchronously after Debezium checkpoints.',
+        },
+      },
+      {
+        id: 'api-gw',
+        label: 'API Gateway',
+        sublabel: 'Key Auth · Rate Limit',
+        icon: 'api-gateway',
+        pos: { x: 350, y: 78 },
+        reelPos: { x: 140, y: 145 },
+        inspector: {
+          role: 'Authenticates developer API keys, rate-limits control-plane CRUD, validates HTTPS endpoint URLs, and proxies ClickHouse log queries.',
+          examples: ['Envoy Gateway', 'Kong', 'Edge Auth Proxy'],
+          bottleneck: 'Accepting unvalidated loopback or internal DNS URLs creates immediate SSRF exposure.',
+          scalingTip: 'Reject non-HTTPS schemes and private CIDRs at registration time, then re-check at every egress connect.',
+        },
+      },
+      {
+        id: 'config-db',
+        label: 'Config DB',
+        sublabel: 'Postgres · Sub Rules',
+        icon: 'postgresql',
+        pos: { x: 560, y: 78 },
+        reelPos: { x: 270, y: 145 },
+        note: 'Stores endpoint URLs, subscribed event_type filters, API version, and status (ACTIVE / DISABLED). Cached in memory at Dispatcher with invalidation.',
+        inspector: {
+          role: 'Authoritative PostgreSQL store for tenant webhook endpoints, event filter subscriptions, retry policies, and auto-disabled health states.',
+          examples: ['PostgreSQL 16', 'Aurora Postgres'],
+          bottleneck: 'Querying Postgres on every Kafka event collapses read replicas during 100K events/s spikes.',
+          scalingTip: 'Cache active subscriptions per account_id inside Dispatcher RAM and invalidate via CDC or pub/sub.',
+        },
+      },
+      {
+        id: 'kms',
+        label: 'KMS Dual Secrets',
+        sublabel: 'Active+Prev · 24h',
+        icon: 'firewall',
+        pos: { x: 775, y: 78 },
+        reelPos: { x: 400, y: 145 },
+        note: 'Holds per-endpoint active + previous signing secrets for a 24h overlap window so customers rotate keys with zero failed verifications.',
+        inspector: {
+          role: 'Hardware-backed key store managing unique per-endpoint HMAC signing secrets and zero-downtime dual-secret rotation windows.',
+          examples: ['AWS KMS', 'HashiCorp Vault', 'GCP Cloud KMS'],
+          bottleneck: 'Calling KMS remotely on every single HTTP delivery adds milliseconds and burns API quotas.',
+          scalingTip: 'Decrypt data keys once into short-TTL worker RAM caches (5m) and evict immediately on rotation events.',
+        },
+      },
+      {
+        id: 'cdc-relay',
+        label: 'Debezium CDC',
+        sublabel: 'WAL Tail · event_id',
+        icon: 'stream-processor',
+        pos: { x: 350, y: 206 },
+        reelPos: { x: 140, y: 225 },
+        note: 'Tails Postgres WAL for outbox inserts, validates JSON schema, assigns deterministic event_id, and relays to Cassandra + Kafka.',
+        inspector: {
+          role: 'Change Data Capture relay reading committed outbox rows from database write-ahead logs with zero impact on product request latency.',
+          examples: ['Debezium Connector', 'Kafka Connect', 'Logical Replication'],
+          bottleneck: 'Lagging WAL slots accumulate disk usage on primary product databases if relays stall.',
+          scalingTip: 'Alert on replication slot lag and run stateless, schema-validating relays with dead-letter schema quarantines.',
+        },
+      },
+      {
+        id: 'event-store',
+        label: 'Event Store',
+        sublabel: 'Cassandra · 30d TTL',
+        icon: 'cassandra',
+        pos: { x: 560, y: 206 },
+        reelPos: { x: 270, y: 225 },
+        note: 'Immutable map event_id -> payload with 30-day TTL. At 100K events/s x 5 KB, raw ingestion is 500 MB/s (~1.3 PB/30d).',
+        inspector: {
+          role: 'High-write wide-column database persisting immutable event envelopes for 30 days to power developer debugging and one-click replays.',
+          examples: ['Apache Cassandra', 'ScyllaDB'],
+          bottleneck: 'Storing oversized payloads (>256 KB) causes GC pressure and wide-row compaction stalls.',
+          scalingTip: 'Compress payloads with Zstd, enforce a 64 KB cap (link large blobs in S3), and rely on native TTL expiry.',
+        },
+      },
+      {
+        id: 'redis-cp',
+        label: 'Redis Control',
+        sublabel: 'Breaker · Cap · Limit',
+        icon: 'redis',
+        pos: { x: 995, y: 206 },
+        reelPos: { x: 400, y: 225 },
+        note: 'Tracks per-endpoint circuit breaker state (CLOSED/OPEN/HALF-OPEN), consecutive failure counts, token-bucket rate limits, and max ~50 in-flight caps.',
+        inspector: {
+          role: 'Sub-millisecond shared control plane enforcing per-endpoint concurrency caps, rate limits, and automatic circuit breakers across worker fleets.',
+          examples: ['Redis Cluster', 'Valkey', 'Lua Atomic Counters'],
+          bottleneck: 'A hot enterprise endpoint can hammer a single Redis shard if every retry checks central state synchronously.',
+          scalingTip: 'Shard keys by endpoint_id, batch token refills, and fail-safe to conservative local caps during Redis hiccups.',
+        },
+      },
+      {
+        id: 'kafka',
+        label: 'Kafka',
+        sublabel: 'events · account_id',
+        icon: 'kafka',
+        pos: { x: 100, y: 382 },
+        reelPos: { x: 140, y: 300 },
+        note: 'Durable commit log topic `events`, partitioned by account_id (RF=3). Mega-tenants shard by endpoint_id to avoid hot partitions.',
+        inspector: {
+          role: 'Buffered event bus absorbing 100K+ events/s spikes and decoupling product CDC relays from downstream fan-out dispatchers.',
+          examples: ['Apache Kafka', 'Redpanda', 'Amazon MSK'],
+          bottleneck: 'One enterprise account emitting 40% of events skews a single partition if keyed strictly by account_id.',
+          scalingTip: 'Use composite shard keys (account_id + bucket) or dedicated topics for high-volume mega-tenants.',
+        },
+      },
+      {
+        id: 'dispatcher',
+        label: 'Dispatcher',
+        sublabel: 'Fan-Out · Sub Match',
+        icon: 'server',
+        pos: { x: 350, y: 382 },
+        reelPos: { x: 270, y: 300 },
+        note: 'Matches incoming events against cached Postgres subscription filters (avg 3 subs/event = 300K deliveries/s) and emits per-endpoint delivery tasks.',
+        inspector: {
+          role: 'Stateless Kafka consumer fanning one business event out to N matching active endpoints and skipping disabled or filtered subscriptions.',
+          examples: ['Go/Rust Dispatcher Pool', 'In-Memory Rule Trie'],
+          bottleneck: 'A single event matching 10K subscribers creates sudden fan-out bursts that block subsequent events in the partition.',
+          scalingTip: 'Autoscale Dispatcher pods on Kafka consumer lag and split oversized fan-outs into batched child jobs.',
+        },
+      },
+      {
+        id: 'fair-queues',
+        label: 'Fair-Share Q',
+        sublabel: 'Per-Endpoint Lanes',
+        icon: 'queue',
+        pos: { x: 560, y: 382 },
+        reelPos: { x: 400, y: 300 },
+        note: 'Isolates fast healthy endpoints from slow or failing ones via weighted fair-queuing lanes so one stalled tenant cannot starve others.',
+        inspector: {
+          role: 'Tenant-isolated task queues separating healthy fast-lane endpoints from slow/retrying endpoints to eliminate noisy-neighbor head-of-line blocking.',
+          examples: ['Sharded Priority Queues', 'SQS Fair Queues', 'Pg/Redis DRR'],
+          bottleneck: 'A single global FIFO delivery queue lets one 10s-timeout customer fill every worker thread.',
+          scalingTip: 'Use Deficit Round Robin (DRR) scheduling across fast, slow, and retry-lane shards keyed by endpoint_id.',
+        },
+      },
+      {
+        id: 'workers',
+        label: 'Delivery Workers',
+        sublabel: 'HMAC · 5-10s Timeout',
+        icon: 'worker',
+        pos: { x: 775, y: 382 },
+        reelPos: { x: 140, y: 380 },
+        note: 'Computes X-Signature: t=<unix>,v1=HMAC-SHA256(secret, t.body) (+ v1_old during 24h rotation). Strict 5-10s timeout; only HTTP 2xx counts as delivered.',
+        inspector: {
+          role: 'Stateless HTTP sender pool checking Redis breakers, fetching KMS secrets, signing raw payloads, enforcing 5-10s timeouts, and classifying responses.',
+          examples: ['Go HTTP/2 Worker Fleet', 'Connection-Pooled Senders'],
+          bottleneck: 'Slow external servers pinning open TCP sockets exhaust ephemeral ports and worker goroutines.',
+          scalingTip: 'Enforce connect (2s) and total (5-10s) timeouts, ignore large response bodies (>4 KB), and cap ~50 in-flight/endpoint.',
+        },
+      },
+      {
+        id: 'egress-proxy',
+        label: 'SSRF Egress',
+        sublabel: 'Pin IP · Block CIDR',
+        icon: 'firewall',
+        pos: { x: 995, y: 382 },
+        reelPos: { x: 270, y: 380 },
+        note: 'Resolves DNS once, rejects RFC1918, loopback, link-local, and 169.254.169.254, then pins the validated socket IP to defeat DNS rebinding.',
+        inspector: {
+          role: 'Isolated outbound proxy terminating all customer HTTP calls in a zero-trust VPC subnet so malicious URLs can never probe internal metadata.',
+          examples: ['Smokescreen (Stripe)', 'Custom Go Safe Dialer', 'Envoy Egress'],
+          bottleneck: 'Checking DNS in app code and then calling standard HTTP clients allows TOCTOU DNS rebinding swaps.',
+          scalingTip: 'Disable redirects (or re-validate each hop), resolve DNS inside DialContext, verify CIDR, and dial the IP directly.',
+        },
+      },
+      {
+        id: 'nat-gw',
+        label: 'Static NAT IPs',
+        sublabel: 'TLS 1.2+ Allow-List',
+        icon: 'load-balancer',
+        pos: { x: 775, y: 496 },
+        reelPos: { x: 400, y: 380 },
+        inspector: {
+          role: 'Dedicated pool of static public egress IPs with strict TLS 1.2+ certificate verification so enterprise firewalls can allow-list webhook senders.',
+          examples: ['AWS NAT Gateway EIPs', 'Published Egress CIDR List'],
+          bottleneck: 'Ephemeral cloud IPs break enterprise customers who enforce strict inbound IP allow-lists.',
+          scalingTip: 'Pre-allocate a stable IP pool across AZs with port-exhaustion alerts and publish changes 90 days ahead.',
+        },
+      },
+      {
+        id: 'endpoints',
+        label: 'Customer URLs',
+        sublabel: 'HTTP POST · Dedup',
+        icon: 'users',
+        pos: { x: 995, y: 496 },
+        reelPos: { x: 270, y: 455 },
+        note: 'At-least-once HTTP contract: receivers verify HMAC + |now - t| < 5m, enqueue fast to return 2xx quickly, and deduplicate by event_id.',
+        inspector: {
+          role: 'External customer-owned HTTPS servers receiving signed event POSTs over the public internet.',
+          examples: ['Customer Express/FastAPI', 'Serverless Endpoints', 'Hookdeck'],
+          bottleneck: 'Synchronous downstream DB work causes handlers to exceed the 5-10s timeout and trigger duplicate retries.',
+          scalingTip: 'Document best practices: verify raw body HMAC, persist event_id for idempotency, return 200 immediately.',
+        },
+      },
+      {
+        id: 'clickhouse',
+        label: 'ClickHouse',
+        sublabel: 'Audit Log · 30d TTL',
+        icon: 'clickhouse',
+        pos: { x: 215, y: 658 },
+        reelPos: { x: 140, y: 530 },
+        note: 'Absorbs 300K batched audit rows/s (status, HTTP code, latency, truncated body excerpt) with 30-day TTL without touching OLTP Postgres.',
+        inspector: {
+          role: 'Columnar OLAP database storing every delivery attempt for developer debugging consoles, latency percentiles, and SLA audits.',
+          examples: ['ClickHouse Cluster', 'MergeTree Partitioned by Day'],
+          bottleneck: 'Row-by-row inserts overwhelm MergeTree parts and degrade real-time dashboard reads.',
+          scalingTip: 'Batch inserts every 100-500ms per worker, truncate response excerpts to 1 KB, and drop partitions after 30 days.',
+        },
+      },
+      {
+        id: 'replay-svc',
+        label: 'Replay Service',
+        sublabel: 'One-Click Resend',
+        icon: 'microservice',
+        pos: { x: 455, y: 658 },
+        reelPos: { x: 270, y: 530 },
+        inspector: {
+          role: 'Fetches immutable original event payloads from Cassandra Event Store and re-injects delivery tasks into Fair-Share Q for manual or bulk replay.',
+          examples: ['Replay Orchestrator API', 'Time-Range Backfill Job'],
+          bottleneck: 'Replaying a week of missed events in one blast recreates a retry storm against a freshly recovered server.',
+          scalingTip: 'Rate-limit bulk replays using the same Redis per-endpoint token bucket and preserve original event_id.',
+        },
+      },
+      {
+        id: 'sqs-dlq',
+        label: 'SQS DLQ',
+        sublabel: 'Exhausted · Auto-Off',
+        icon: 'queue',
+        pos: { x: 695, y: 658 },
+        reelPos: { x: 400, y: 530 },
+        note: 'Captures tasks that exhaust ~3 days of retries (or hit permanent 410 Gone). Auto-disables dead endpoints in Postgres and alerts owners.',
+        inspector: {
+          role: 'Durable dead-letter queue isolating exhausted delivery metadata so poison or abandoned endpoints stop wasting retry compute.',
+          examples: ['Amazon SQS DLQ', 'DLQ Metadata Table'],
+          bottleneck: 'Silently dropping failed deliveries destroys audit trust during multi-day customer incidents.',
+          scalingTip: 'Store compact event_id + endpoint_id pointers in DLQ, email/alert owners, and support 30-day replay.',
+        },
+      },
+      {
+        id: 'retry-sched',
+        label: 'Retry Scheduler',
+        sublabel: 'Backoff + Full Jitter',
+        icon: 'worker',
+        pos: { x: 935, y: 658 },
+        reelPos: { x: 400, y: 455 },
+        note: 'Schedules non-2xx/timeout retries using exponential backoff + full jitter (1m, 5m, 30m..3d) and honors valid HTTP Retry-After headers.',
+        inspector: {
+          role: 'Delay-queue scheduler spacing retries over ~3 days to survive weekend outages while breaking synchronized thundering-herd retries.',
+          examples: ['Time-Wheel Delay Queue', 'Redis ZSET Buckets', 'SQS/Kafka Delay'],
+          bottleneck: 'Fixed backoff without jitter slams recovering customer servers with synchronized retry spikes.',
+          scalingTip: 'Apply full jitter `rand(0, min(cap, base * 2^attempt))` and cap Retry-After hints to prevent starvation.',
+        },
+      },
+    ],
+    edges: [
+      { id: 'e-s1', from: 'devs', to: 'api-gw', label: 'S1 CRUD', flowId: 'control', tone: 'blue', style: 'solid', curve: 0 },
+      { id: 'e-s2', from: 'api-gw', to: 'config-db', label: 'S2 Rules', flowId: 'control', tone: 'blue', style: 'solid', curve: 0 },
+      { id: 'e-s3', from: 'api-gw', to: 'kms', label: 'S3 DualKey', flowId: 'control', tone: 'blue', style: 'solid', curve: -100 },
+      { id: 'e-e1', from: 'product-svcs', to: 'cdc-relay', label: 'E1 WAL', flowId: 'capture', tone: 'blue', style: 'solid', curve: 0 },
+      { id: 'e-e2', from: 'cdc-relay', to: 'event-store', label: 'E2 30d', flowId: 'capture', tone: 'blue', style: 'solid', curve: -42 },
+      { id: 'e-e3', from: 'cdc-relay', to: 'kafka', label: 'E3 Pub', flowId: 'capture', tone: 'blue', style: 'solid', curve: 0 },
+      { id: 'e-d1', from: 'kafka', to: 'dispatcher', label: 'D1 Sub', flowId: 'delivery', tone: 'emerald', style: 'solid', curve: 0 },
+      { id: 'e-d2', from: 'config-db', to: 'dispatcher', label: 'D2 Sub', flowId: 'delivery', tone: 'emerald', style: 'dashed', curve: 12 },
+      { id: 'e-d3', from: 'dispatcher', to: 'fair-queues', label: 'D3 Lane', flowId: 'delivery', tone: 'emerald', style: 'solid', curve: 0 },
+      { id: 'e-d4', from: 'fair-queues', to: 'workers', label: 'D4 Pull', flowId: 'delivery', tone: 'emerald', style: 'solid', curve: 0 },
+      { id: 'e-d4b', from: 'workers', to: 'redis-cp', label: 'D4b Cap', flowId: 'delivery', tone: 'emerald', style: 'dashed', curve: 0 },
+      { id: 'e-d4c', from: 'kms', to: 'workers', label: 'D4c Key', flowId: 'delivery', tone: 'blue', style: 'dashed', curve: 0 },
+      { id: 'e-d5', from: 'workers', to: 'egress-proxy', label: 'D5 Sign', flowId: 'delivery', tone: 'emerald', style: 'solid', curve: 0 },
+      { id: 'e-d5b', from: 'egress-proxy', to: 'nat-gw', label: 'D5b Pin', flowId: 'delivery', tone: 'emerald', style: 'solid', curve: -36 },
+      { id: 'e-d5c', from: 'nat-gw', to: 'endpoints', label: 'D5c POST', flowId: 'delivery', tone: 'emerald', style: 'solid', curve: 50 },
+      { id: 'e-x1', from: 'workers', to: 'retry-sched', label: 'X1 5xx', flowId: 'retry', tone: 'amber', style: 'dashed', curve: -85 },
+      { id: 'e-x2', from: 'retry-sched', to: 'redis-cp', label: 'X2 Trip', flowId: 'retry', tone: 'rose', style: 'dashed', curve: -195 },
+      { id: 'e-x3', from: 'retry-sched', to: 'fair-queues', label: 'X3 Re-Q', flowId: 'retry', tone: 'amber', style: 'dashed', curve: -95 },
+      { id: 'e-q1', from: 'retry-sched', to: 'sqs-dlq', label: 'Q1 3d DLQ', flowId: 'dlq', tone: 'rose', style: 'dashed', curve: 0 },
+      { id: 'e-q2', from: 'sqs-dlq', to: 'replay-svc', label: 'Q2 Replay', flowId: 'dlq', tone: 'rose', style: 'dashed', curve: 0 },
+      { id: 'e-q2b', from: 'replay-svc', to: 'event-store', label: 'Q2b Load', flowId: 'dlq', tone: 'rose', style: 'dashed', curve: -140 },
+      { id: 'e-q2c', from: 'replay-svc', to: 'fair-queues', label: 'Q2c Send', flowId: 'dlq', tone: 'rose', style: 'dashed', curve: 0 },
+      { id: 'e-o1', from: 'workers', to: 'clickhouse', label: 'O1 Audit', flowId: 'audit', tone: 'zinc', style: 'dotted', curve: -75 },
+      { id: 'e-o2b', from: 'api-gw', to: 'clickhouse', label: 'O2 Logs', flowId: 'audit', tone: 'zinc', style: 'dotted', curve: 165 },
+    ],
+  },
+  workflowFlows: [
+    {
+      id: 'capture',
+      label: 'Outbox CDC & Event Capture (E1–E3)',
+      shortLabel: 'Capture (E1–E3)',
+      tone: 'blue',
+      lineStyle: 'solid',
+      stepNumbers: [1],
+      items: [
+        {
+          code: 'E1',
+          summary: 'Product services commit business state and an outbox row atomically; Debezium CDC tails the WAL.',
+          stepNumber: 1,
+          highlightNodes: ['product-svcs', 'cdc-relay'],
+          highlightEdges: ['e-e1'],
+        },
+        {
+          code: 'E2',
+          summary: 'CDC assigns a deterministic event_id and persists immutable payload in Cassandra (30-day TTL).',
+          stepNumber: 1,
+          highlightNodes: ['cdc-relay', 'event-store'],
+          highlightEdges: ['e-e2'],
+        },
+        {
+          code: 'E3',
+          summary: 'CDC publishes event envelopes to Kafka topic events, partitioned by account_id (RF=3).',
+          stepNumber: 1,
+          highlightNodes: ['cdc-relay', 'kafka'],
+          highlightEdges: ['e-e3'],
+        },
+      ],
+    },
+    {
+      id: 'control',
+      label: 'Subscription & Dual-Secret Control (S1–S3)',
+      shortLabel: 'Control (S1–S3)',
+      tone: 'blue',
+      lineStyle: 'solid',
+      stepNumbers: [2],
+      items: [
+        {
+          code: 'S1',
+          summary: 'Developers register HTTPS URLs, event filters, and rotate keys via API Gateway.',
+          stepNumber: 2,
+          highlightNodes: ['devs', 'api-gw'],
+          highlightEdges: ['e-s1'],
+        },
+        {
+          code: 'S2',
+          summary: 'API Gateway validates URL schemes and persists subscription rules in PostgreSQL Config DB.',
+          stepNumber: 2,
+          highlightNodes: ['api-gw', 'config-db'],
+          highlightEdges: ['e-s2'],
+        },
+        {
+          code: 'S3',
+          summary: 'KMS retains both active and previous signing secrets for a 24h overlap rotation window.',
+          stepNumber: 2,
+          highlightNodes: ['api-gw', 'kms'],
+          highlightEdges: ['e-s3'],
+        },
+      ],
+    },
+    {
+      id: 'delivery',
+      label: 'Fair-Share Fan-Out & Signed Egress (D1–D5)',
+      shortLabel: 'Delivery (D1–D5)',
+      tone: 'emerald',
+      lineStyle: 'solid',
+      stepNumbers: [3, 4],
+      items: [
+        {
+          code: 'D1–D2',
+          summary: 'Dispatcher consumes Kafka events and resolves matching endpoints from cached Postgres rules.',
+          stepNumber: 3,
+          highlightNodes: ['kafka', 'config-db', 'dispatcher'],
+          highlightEdges: ['e-d1', 'e-d2'],
+        },
+        {
+          code: 'D3',
+          summary: 'Enqueue delivery tasks into per-endpoint fair-share queues isolating fast and slow tenants.',
+          stepNumber: 3,
+          highlightNodes: ['dispatcher', 'fair-queues'],
+          highlightEdges: ['e-d3'],
+        },
+        {
+          code: 'D4–D4c',
+          summary: 'Workers pull tasks, check Redis breaker and concurrency cap (~50), and fetch KMS signing key.',
+          stepNumber: 4,
+          highlightNodes: ['fair-queues', 'workers', 'redis-cp', 'kms'],
+          highlightEdges: ['e-d4', 'e-d4b', 'e-d4c'],
+        },
+        {
+          code: 'D5–D5c',
+          summary: 'Send HMAC-SHA256 signed POST via SSRF-safe proxy (DNS once, pin IP) and static NAT IPs.',
+          stepNumber: 4,
+          highlightNodes: ['workers', 'egress-proxy', 'nat-gw', 'endpoints'],
+          highlightEdges: ['e-d5', 'e-d5b', 'e-d5c'],
+        },
+      ],
+    },
+    {
+      id: 'retry',
+      label: 'Exponential Backoff & Circuit Breaker (X1–X3)',
+      shortLabel: 'Retries (X1–X3)',
+      tone: 'amber',
+      lineStyle: 'dashed',
+      stepNumbers: [5],
+      items: [
+        {
+          code: 'X1',
+          summary: 'Any non-2xx or 5-10s timeout routes to Retry Scheduler (exp backoff + full jitter, Retry-After).',
+          stepNumber: 5,
+          highlightNodes: ['workers', 'retry-sched'],
+          highlightEdges: ['e-x1'],
+        },
+        {
+          code: 'X2',
+          summary: 'Consecutive failures increment Redis counters and trip the per-endpoint circuit breaker OPEN.',
+          stepNumber: 5,
+          highlightNodes: ['retry-sched', 'redis-cp'],
+          highlightEdges: ['e-x2'],
+        },
+        {
+          code: 'X3',
+          summary: 'Due retries re-enqueue into isolated retry lanes in Fair-Share Q without blocking healthy traffic.',
+          stepNumber: 5,
+          highlightNodes: ['retry-sched', 'fair-queues'],
+          highlightEdges: ['e-x3'],
+        },
+      ],
+    },
+    {
+      id: 'dlq',
+      label: 'DLQ, Auto-Disable & Replay (Q1–Q2)',
+      shortLabel: 'DLQ & Replay (Q1–Q2)',
+      tone: 'rose',
+      lineStyle: 'dashed',
+      stepNumbers: [6],
+      items: [
+        {
+          code: 'Q1',
+          summary: 'Exhausted tasks (~3 days) move to SQS DLQ, auto-disable the endpoint, and alert the owner.',
+          stepNumber: 6,
+          highlightNodes: ['retry-sched', 'sqs-dlq'],
+          highlightEdges: ['e-q1'],
+        },
+        {
+          code: 'Q2–Q2c',
+          summary: 'Developers trigger one-click replay: load payload from Cassandra (30d) and re-inject safely.',
+          stepNumber: 6,
+          highlightNodes: ['sqs-dlq', 'replay-svc', 'event-store', 'fair-queues'],
+          highlightEdges: ['e-q2', 'e-q2b', 'e-q2c'],
+        },
+      ],
+    },
+    {
+      id: 'audit',
+      label: 'ClickHouse Delivery Audit Log (O1–O2)',
+      shortLabel: 'Audit (O1–O2)',
+      tone: 'zinc',
+      lineStyle: 'dotted',
+      stepNumbers: [6],
+      items: [
+        {
+          code: 'O1',
+          summary: 'Workers stream batched attempts (HTTP code, latency, body excerpt) into ClickHouse (30d TTL).',
+          stepNumber: 6,
+          highlightNodes: ['workers', 'clickhouse'],
+          highlightEdges: ['e-o1'],
+        },
+        {
+          code: 'O2',
+          summary: 'Developers query delivery histories via API Gateway without touching OLTP Postgres.',
+          stepNumber: 6,
+          highlightNodes: ['devs', 'api-gw', 'clickhouse'],
+          highlightEdges: ['e-s1', 'e-o2b'],
+        },
+      ],
+    },
+  ],
+  failureModes: [
+    {
+      component: 'Customer endpoint down',
+      mitigation: 'Redis circuit breaker opens after N consecutive failures; exponential backoff runs up to 3 days before auto-disabling, alerting owners, and routing to SQS DLQ.',
+    },
+    {
+      component: 'Delivery worker crash',
+      mitigation: 'Unacked fair-share queue tasks redeliver to another worker after visibility timeout; customer receivers deduplicate using the immutable event_id.',
+    },
+    {
+      component: 'Post-outage retry storm',
+      mitigation: 'Full jitter spreads scheduled retry bursts evenly, while per-endpoint Redis token buckets smooth backlog drain once a downed customer recovers.',
+    },
+    {
+      component: 'SSRF or DNS rebinding',
+      mitigation: 'Egress proxy resolves DNS once inside DialContext, blocks RFC1918, loopback, and 169.254.169.254, disables redirects, and pins the resolved socket IP.',
+    },
+    {
+      component: 'Signing secret leaked',
+      mitigation: 'Trigger KMS dual-secret rotation immediately; workers attach both active and previous signatures for 24h, then revoke the leaked key after cutover.',
+    },
+    {
+      component: 'Kafka cluster hiccup',
+      mitigation: 'Committed events stay durable in product DB outbox tables and Cassandra Event Store; Debezium CDC resumes from its WAL checkpoint when brokers recover.',
+    },
+  ],
+  steps: [
+    {
+      id: 'wh-outbox-cdc-capture',
+      stepNumber: 1,
+      flowId: 'capture',
+      title: '1. Zero-loss capture via Transactional Outbox & Debezium CDC (E1–E3)',
+      reelCaption: 'Dual-writing DB plus Kafka drops events. Transactional Outbox fixes it.',
+      reelDurationSec: 5,
+      explanation:
+        'Direct dual-writes between a product database and Kafka drop webhooks whenever a pod crashes between commits. Instead, Product Services insert business state and an outbox row inside one ACID transaction. Debezium CDC tails the WAL (E1), assigns a deterministic event_id, saves the immutable payload to Cassandra for 30 days (E2), and publishes to Kafka partitioned by account_id (E3).',
+      takeaway: 'Write business rows and outbox rows in one ACID transaction so zero committed events vanish on crashes.',
+      nodeStates: {
+        devs: 'dimmed',
+        'product-svcs': 'active',
+        'api-gw': 'dimmed',
+        'config-db': 'dimmed',
+        kms: 'dimmed',
+        'cdc-relay': 'active',
+        'event-store': 'healthy',
+        'redis-cp': 'dimmed',
+        kafka: 'active',
+        dispatcher: 'dimmed',
+        'fair-queues': 'dimmed',
+        workers: 'dimmed',
+        'egress-proxy': 'dimmed',
+        'nat-gw': 'dimmed',
+        endpoints: 'dimmed',
+        clickhouse: 'dimmed',
+        'replay-svc': 'dimmed',
+        'sqs-dlq': 'dimmed',
+        'retry-sched': 'dimmed',
+      },
+      nodeBadges: {
+        'product-svcs': { text: 'ACID + OUTBOX', tone: 'blue' },
+        'cdc-relay': { text: 'E1 WAL TAIL', tone: 'blue' },
+        'event-store': { text: '30D TTL REPLAY', tone: 'emerald' },
+        kafka: { text: '100K EVENTS/S', tone: 'amber' },
+      },
+      activeEdges: ['e-e1', 'e-e2', 'e-e3'],
+      packets: [
+        { id: 'p-e1', edgeId: 'e-e1', label: 'E1 Outbox WAL', tone: 'blue', durationSec: 1.0 },
+        { id: 'p-e2', edgeId: 'e-e2', label: 'E2 Save 30d', tone: 'blue', durationSec: 1.0, delaySec: 0.4 },
+        { id: 'p-e3', edgeId: 'e-e3', label: 'E3 events topic', tone: 'amber', durationSec: 1.1, delaySec: 0.7 },
+      ],
+      metrics: [
+        { label: 'Dual-Write Loss', value: '0 Events', delta: 'ACID Outbox', trend: 'good' },
+        { label: 'Ingest Throughput', value: '100K / sec', delta: '500 MB/s Raw', trend: 'neutral' },
+        { label: 'Replay Window', value: '30 Days', delta: 'Cassandra TTL', trend: 'good' },
+        { label: 'Kafka Partition', value: 'account_id', delta: 'RF=3 Durable', trend: 'good' },
+      ],
+    },
+    {
+      id: 'wh-control-plane-secrets',
+      stepNumber: 2,
+      flowId: 'control',
+      title: '2. Subscription rules & KMS zero-downtime secret rotation (S1–S3)',
+      reelCaption: 'Rotate webhook secrets with zero dropped calls using 24-hour dual keys.',
+      reelDurationSec: 5,
+      explanation:
+        'Customer developers register HTTPS callback URLs, pick subscribed event types, and rotate signing secrets through API Gateway (S1). API Gateway validates schemes against private IP ranges and updates PostgreSQL Config DB (S2). KMS keeps both active and previous signing secrets live for a 24-hour overlap window (S3) so customers deploy new keys with zero failed verifications.',
+      takeaway: 'Keep active and previous KMS signing keys alive during a 24-hour overlap to eliminate rotation downtime.',
+      nodeStates: {
+        devs: 'active',
+        'product-svcs': 'dimmed',
+        'api-gw': 'active',
+        'config-db': 'healthy',
+        kms: 'healthy',
+        'cdc-relay': 'dimmed',
+        'event-store': 'idle',
+        'redis-cp': 'dimmed',
+        kafka: 'dimmed',
+        dispatcher: 'dimmed',
+        'fair-queues': 'dimmed',
+        workers: 'dimmed',
+        'egress-proxy': 'dimmed',
+        'nat-gw': 'dimmed',
+        endpoints: 'dimmed',
+        clickhouse: 'dimmed',
+        'replay-svc': 'dimmed',
+        'sqs-dlq': 'dimmed',
+        'retry-sched': 'dimmed',
+      },
+      nodeBadges: {
+        'api-gw': { text: 'S1 URL VALIDATE', tone: 'blue' },
+        'config-db': { text: 'S2 SUB FILTERS', tone: 'blue' },
+        kms: { text: '24H DUAL KEY', tone: 'emerald' },
+      },
+      activeEdges: ['e-s1', 'e-s2', 'e-s3'],
+      packets: [
+        { id: 'p-s1', edgeId: 'e-s1', label: 'S1 POST /hooks', tone: 'blue', durationSec: 1.0 },
+        { id: 'p-s2', edgeId: 'e-s2', label: 'S2 Save Rule', tone: 'blue', durationSec: 1.0, delaySec: 0.4 },
+        { id: 'p-s3', edgeId: 'e-s3', label: 'S3 Rotate 24h', tone: 'emerald', durationSec: 1.1, delaySec: 0.7 },
+      ],
+      metrics: [
+        { label: 'Secret Rotation', value: '24h Overlap', delta: 'Zero Failures', trend: 'good' },
+        { label: 'URL Validation', value: 'HTTPS Only', delta: 'No RFC1918', trend: 'good' },
+        { label: 'Avg Subscribers', value: '3 / Event', delta: '300K Deliv/s', trend: 'neutral' },
+        { label: 'Config Cache', value: 'In-Memory', delta: 'Zero DB Hot Hit', trend: 'good' },
+      ],
+    },
+    {
+      id: 'wh-fair-share-fanout',
+      stepNumber: 3,
+      flowId: 'delivery',
+      title: '3. Dispatcher fan-out & per-endpoint fair-share queues (D1–D3)',
+      reelCaption: 'One stalled endpoint kills a shared queue. Isolate every tenant lane.',
+      reelDurationSec: 5.5,
+      explanation:
+        'A single shared delivery queue breaks the moment one customer endpoint hangs for 10 seconds and fills every worker socket. Dispatcher consumes Kafka events (D1), matches active subscribers from cached PostgreSQL rules (D2), and fans tasks into per-endpoint fair-share queues (D3). Fast healthy endpoints stay in isolated lanes while slow tenants never starve the platform.',
+      takeaway: 'Per-endpoint fair-share queues prevent one degraded customer from creating noisy-neighbor head-of-line blocking.',
+      nodeStates: {
+        devs: 'dimmed',
+        'product-svcs': 'dimmed',
+        'api-gw': 'dimmed',
+        'config-db': 'cached',
+        kms: 'dimmed',
+        'cdc-relay': 'dimmed',
+        'event-store': 'dimmed',
+        'redis-cp': 'dimmed',
+        kafka: 'active',
+        dispatcher: 'active',
+        'fair-queues': 'healthy',
+        workers: 'idle',
+        'egress-proxy': 'dimmed',
+        'nat-gw': 'dimmed',
+        endpoints: 'dimmed',
+        clickhouse: 'dimmed',
+        'replay-svc': 'dimmed',
+        'sqs-dlq': 'dimmed',
+        'retry-sched': 'dimmed',
+      },
+      nodeBadges: {
+        kafka: { text: 'D1 EVENTS LOG', tone: 'emerald' },
+        dispatcher: { text: '3X FAN-OUT', tone: 'emerald' },
+        'fair-queues': { text: 'TENANT ISOLATED', tone: 'emerald' },
+      },
+      activeEdges: ['e-d1', 'e-d2', 'e-d3'],
+      packets: [
+        { id: 'p-d1', edgeId: 'e-d1', label: 'D1 Consume', tone: 'emerald', durationSec: 1.0 },
+        { id: 'p-d2', edgeId: 'e-d2', label: 'D2 Cached Subs', tone: 'blue', durationSec: 1.0, delaySec: 0.35 },
+        { id: 'p-d3', edgeId: 'e-d3', label: 'D3 Per-URL Q', tone: 'emerald', durationSec: 1.1, delaySec: 0.7 },
+      ],
+      metrics: [
+        { label: 'Delivery Rate', value: '300K / sec', delta: '100K × 3 Subs', trend: 'neutral' },
+        { label: 'Noisy Neighbor', value: 'Isolated', delta: 'DRR Fair Lanes', trend: 'good' },
+        { label: 'Mega-Tenant', value: 'endpoint_id', delta: 'No Hot Shard', trend: 'good' },
+        { label: 'Healthy p95', value: '< 1.0 sec', delta: 'Fast-Lane Ready', trend: 'good' },
+      ],
+    },
+    {
+      id: 'wh-hmac-ssrf-egress',
+      stepNumber: 4,
+      flowId: 'delivery',
+      title: '4. HMAC-SHA256 signing & SSRF-safe IP-pinned egress (D4–D5c)',
+      reelCaption: 'Sign every payload with HMAC and pin the resolved IP against SSRF.',
+      reelDurationSec: 5.5,
+      explanation:
+        'Delivery Workers pull tasks (D4), verify Redis circuit breakers and the ~50 in-flight concurrency cap (D4b), and fetch signing secrets from KMS cache (D4c). They attach X-Signature: t=<unix>,v1=HMAC-SHA256(secret, t.body) with a 5-minute replay guard. Outbound HTTPS passes through an SSRF-safe proxy that resolves DNS once, blocks RFC1918 and 169.254.169.254, pins the socket IP, and exits static NAT IPs (D5–D5c).',
+      takeaway: 'Resolve DNS once inside DialContext, block internal CIDRs, and pin the socket IP to defeat DNS rebinding.',
+      nodeStates: {
+        devs: 'dimmed',
+        'product-svcs': 'dimmed',
+        'api-gw': 'dimmed',
+        'config-db': 'dimmed',
+        kms: 'cached',
+        'cdc-relay': 'dimmed',
+        'event-store': 'dimmed',
+        'redis-cp': 'active',
+        kafka: 'dimmed',
+        dispatcher: 'dimmed',
+        'fair-queues': 'active',
+        workers: 'active',
+        'egress-proxy': 'healthy',
+        'nat-gw': 'healthy',
+        endpoints: 'healthy',
+        clickhouse: 'dimmed',
+        'replay-svc': 'dimmed',
+        'sqs-dlq': 'dimmed',
+        'retry-sched': 'dimmed',
+      },
+      nodeBadges: {
+        'redis-cp': { text: 'MAX ~50 IN-FLIGHT', tone: 'emerald' },
+        workers: { text: 'HMAC-SHA256 SIGN', tone: 'emerald' },
+        'egress-proxy': { text: 'PIN IP · NO SSRF', tone: 'emerald' },
+        endpoints: { text: '200 OK · DEDUP', tone: 'emerald' },
+      },
+      activeEdges: ['e-d4', 'e-d4b', 'e-d4c', 'e-d5', 'e-d5b', 'e-d5c'],
+      packets: [
+        { id: 'p-d4', edgeId: 'e-d4', label: 'D4 Pull Task', tone: 'emerald', durationSec: 0.9 },
+        { id: 'p-d4b', edgeId: 'e-d4b', label: 'D4b Breaker OK', tone: 'emerald', durationSec: 0.9, delaySec: 0.25 },
+        { id: 'p-d5', edgeId: 'e-d5', label: 'D5 X-Signature', tone: 'emerald', durationSec: 1.0, delaySec: 0.55 },
+        { id: 'p-d5c', edgeId: 'e-d5c', label: 'D5c HTTPS POST', tone: 'emerald', durationSec: 1.0, delaySec: 0.9 },
+      ],
+      metrics: [
+        { label: 'HTTP Timeout', value: '5–10 sec', delta: 'Strict Cap', trend: 'good' },
+        { label: 'SSRF Defense', value: 'IP Pinned', delta: 'Blocks Metadata', trend: 'good' },
+        { label: 'Replay Guard', value: '|now-t| < 5m', delta: 'HMAC-SHA256', trend: 'good' },
+        { label: 'Egress IPs', value: 'Static NAT', delta: 'Allow-Listable', trend: 'good' },
+      ],
+    },
+    {
+      id: 'wh-backoff-circuit-breaker',
+      stepNumber: 5,
+      flowId: 'retry',
+      title: '5. Exponential backoff, full jitter & Redis circuit breakers (X1–X3)',
+      reelCaption: 'Customer endpoint down? Back off with jitter and trip the breaker.',
+      reelDurationSec: 5.5,
+      explanation:
+        'When a customer server returns 429, 500, or exceeds the 5–10s timeout, workers immediately free the socket and push the task to Retry Scheduler (X1). It schedules exponential backoff with full jitter from 1 minute up to 3 days while honoring valid Retry-After headers. Consecutive failures trip the Redis circuit breaker OPEN (X2) and re-enqueue due retries into isolated lanes (X3).',
+      takeaway: 'Combine full jitter with per-endpoint Redis token buckets so recovering servers never face retry storms.',
+      nodeStates: {
+        devs: 'dimmed',
+        'product-svcs': 'dimmed',
+        'api-gw': 'dimmed',
+        'config-db': 'dimmed',
+        kms: 'dimmed',
+        'cdc-relay': 'dimmed',
+        'event-store': 'dimmed',
+        'redis-cp': 'error',
+        kafka: 'dimmed',
+        dispatcher: 'dimmed',
+        'fair-queues': 'warning',
+        workers: 'warning',
+        'egress-proxy': 'dimmed',
+        'nat-gw': 'dimmed',
+        endpoints: 'error',
+        clickhouse: 'dimmed',
+        'replay-svc': 'dimmed',
+        'sqs-dlq': 'dimmed',
+        'retry-sched': 'warning',
+      },
+      nodeBadges: {
+        endpoints: { text: '503 / TIMEOUT', tone: 'rose' },
+        'redis-cp': { text: 'BREAKER OPEN', tone: 'rose' },
+        'retry-sched': { text: '1M..3D + JITTER', tone: 'amber' },
+        'fair-queues': { text: 'SLOW RETRY LANE', tone: 'amber' },
+      },
+      activeEdges: ['e-x1', 'e-x2', 'e-x3'],
+      packets: [
+        { id: 'p-x1', edgeId: 'e-x1', label: 'X1 503 Timeout', tone: 'amber', durationSec: 1.1 },
+        { id: 'p-x2', edgeId: 'e-x2', label: 'X2 Trip Open', tone: 'rose', durationSec: 1.1, delaySec: 0.45 },
+        { id: 'p-x3', edgeId: 'e-x3', label: 'X3 Jitter Re-Q', tone: 'amber', durationSec: 1.1, delaySec: 0.85 },
+      ],
+      metrics: [
+        { label: 'Retry Schedule', value: '1m → 3 Days', delta: 'Full Jitter', trend: 'warn' },
+        { label: 'Circuit State', value: 'OPEN', delta: 'Half-Open Probe', trend: 'bad' },
+        { label: 'Retry-After', value: 'Honored', delta: 'Capped Window', trend: 'good' },
+        { label: 'Healthy Tenants', value: 'p95 < 1s', delta: 'Unaffected', trend: 'good' },
+      ],
+    },
+    {
+      id: 'wh-dlq-replay-clickhouse',
+      stepNumber: 6,
+      flowId: 'dlq',
+      title: '6. SQS DLQ, one-click Cassandra replay & ClickHouse audit (Q1–Q2, O1–O2)',
+      reelCaption: 'After 3 days, move to DLQ, auto-disable, and replay from Cassandra.',
+      reelDurationSec: 5,
+      explanation:
+        'After roughly 3 days of failed retries or a permanent 410 Gone, Retry Scheduler sends exhausted metadata to SQS DLQ, marks the endpoint DISABLED in Postgres, and alerts the owner (Q1). Developers inspect 300K rows/s of batched HTTP attempt logs in ClickHouse via API Gateway (O1–O2), then trigger one-click replays that pull original payloads from Cassandra Event Store (Q2–Q2c).',
+      takeaway: 'At-least-once HTTP plus a ClickHouse audit log and 30-day Cassandra replay makes webhook recovery self-service.',
+      nodeStates: {
+        devs: 'healthy',
+        'product-svcs': 'healthy',
+        'api-gw': 'active',
+        'config-db': 'healthy',
+        kms: 'healthy',
+        'cdc-relay': 'healthy',
+        'event-store': 'cached',
+        'redis-cp': 'healthy',
+        kafka: 'healthy',
+        dispatcher: 'healthy',
+        'fair-queues': 'active',
+        workers: 'active',
+        'egress-proxy': 'healthy',
+        'nat-gw': 'healthy',
+        endpoints: 'healthy',
+        clickhouse: 'healthy',
+        'replay-svc': 'active',
+        'sqs-dlq': 'warning',
+        'retry-sched': 'healthy',
+      },
+      nodeBadges: {
+        'sqs-dlq': { text: 'AUTO-DISABLE 3D', tone: 'rose' },
+        'replay-svc': { text: '1-CLICK REPLAY', tone: 'emerald' },
+        clickhouse: { text: '300K ROWS/S', tone: 'emerald' },
+      },
+      activeEdges: ['e-q1', 'e-q2', 'e-q2b', 'e-q2c', 'e-o1', 'e-o2b'],
+      packets: [
+        { id: 'p-q1', edgeId: 'e-q1', label: 'Q1 Exhausted', tone: 'rose', durationSec: 1.0 },
+        { id: 'p-q2b', edgeId: 'e-q2b', label: 'Q2b Fetch 30d', tone: 'rose', durationSec: 1.1, delaySec: 0.35 },
+        { id: 'p-q2c', edgeId: 'e-q2c', label: 'Q2c Re-Inject', tone: 'emerald', durationSec: 1.0, delaySec: 0.7 },
+        { id: 'p-o1', edgeId: 'e-o1', label: 'O1 Batch Audit', tone: 'zinc', durationSec: 1.0, delaySec: 0.9 },
+      ],
+      metrics: [
+        { label: 'Auto-Disable', value: '~3 Days Fail', delta: 'Owner Alerted', trend: 'warn' },
+        { label: 'Audit Ingest', value: '300K rows/s', delta: 'ClickHouse 30d', trend: 'good' },
+        { label: 'Replay Source', value: 'Cassandra', delta: 'Same event_id', trend: 'good' },
+        { label: 'Contract', value: 'At-Least-Once', delta: 'Receiver Dedup', trend: 'good' },
+      ],
+    },
+  ],
+  deepDive: [
+    {
+      id: 'outbox-cdc-and-dual-secrets',
+      heading: 'Zero-Loss Transactional Outbox & Dual-Secret Rotation',
+      paragraphs: [
+        'Dual-writing a database and Kafka drops webhooks on crashes or emits phantom events on rollbacks. Writing business state and an outbox row in one ACID transaction fixes that gap. Debezium CDC tails the WAL, assigns event_id, archives payloads in Cassandra (30-day TTL), and publishes to Kafka partitioned by account_id.',
+        'Sign t.raw_body with per-endpoint HMAC-SHA256 in X-Signature, verifying in constant time with a 5-minute replay guard. During rotation, KMS keeps active and previous keys live for 24 hours so workers attach v1 and v1_old simultaneously.',
+      ],
+      bulletPoints: [
+        {
+          title: 'Raw Body Only',
+          detail: 'Never re-serialize JSON before computing HMAC-SHA256; whitespace changes break signatures.',
+        },
+        {
+          title: 'Mega-Tenant Shards',
+          detail: 'Shard enterprise mega-tenants by endpoint_id rather than account_id to prevent hot Kafka partitions.',
+        },
+      ],
+      codeSnippet: {
+        language: 'go',
+        title: 'SSRF-Safe IP-Pinned Dialer + Dual-Secret HMAC-SHA256 + Full Jitter Backoff',
+        code: `func SafeDialContext(ctx context.Context, network, addr string) (net.Conn, error) {
+    host, port, err := net.SplitHostPort(addr)
+    if err != nil {
+        return nil, err
+    }
+    ips, err := net.DefaultResolver.LookupIPAddr(ctx, host) // Resolve DNS ONCE
+    if err != nil || len(ips) == 0 {
+        return nil, fmt.Errorf("dns lookup failed")
+    }
+    for _, ip := range ips {
+        if isPrivateOrMetadata(ip.IP) { // Block RFC1918, loopback, 169.254.169.254
+            return nil, fmt.Errorf("blocked ssrf ip: %s", ip.IP)
+        }
+    }
+    // Pin resolved IP directly to defeat TOCTOU DNS rebinding swaps
+    dialer := &net.Dialer{Timeout: 2 * time.Second}
+    return dialer.DialContext(ctx, network, net.JoinHostPort(ips[0].IP.String(), port))
+}
+
+func SignWebhook(body []byte, ts int64, active, prev []byte) string {
+    mac := func(secret []byte) string {
+        h := hmac.New(sha256.New, secret)
+        h.Write([]byte(fmt.Sprintf("%d.", ts)))
+        h.Write(body)
+        return hex.EncodeToString(h.Sum(nil))
+    }
+    if len(prev) > 0 { // 24h zero-downtime dual-secret overlap window
+        return fmt.Sprintf("t=%d,v1=%s,v1_old=%s", ts, mac(active), mac(prev))
+    }
+    return fmt.Sprintf("t=%d,v1=%s", ts, mac(active))
+}
+
+func NextBackoff(attempt int, retryAfter time.Duration) time.Duration {
+    if retryAfter > 0 {
+        return min(retryAfter, 6*time.Hour)
+    }
+    capDelay := min(6*time.Hour, time.Minute*(1<<min(attempt, 9)))
+    return time.Duration(rand.Int63n(int64(capDelay))) // Full jitter avoids storms
+}`,
+      },
+    },
+    {
+      id: 'ssrf-egress-and-noisy-neighbor-isolation',
+      heading: 'SSRF Defense & Per-Endpoint Fair-Share Isolation',
+      paragraphs: [
+        'Checking DNS only at signup allows DNS rebinding attacks to swap A records to 169.254.169.254 at send time. Route outbound POSTs through an isolated SSRF egress proxy that resolves DNS once, blocks private CIDRs, disables redirects, and pins the socket IP.',
+        'Per-endpoint fair-share queues prevent one stalling tenant from filling worker sockets. Strict 5-10s timeouts and a ~50 in-flight Redis cap keep healthy delivery p95 under 1 second.',
+      ],
+      bulletPoints: [
+        {
+          title: 'Static NAT Allow-Lists',
+          detail: 'Exit via dedicated static NAT IPs with TLS 1.2+ for enterprise firewall allow-listing.',
+        },
+        {
+          title: 'Cap Response Reads',
+          detail: 'Read at most 1-4 KB of response bodies for ClickHouse excerpts so senders cannot OOM workers.',
+        },
+      ],
+    },
+    {
+      id: 'at-least-once-retries-dlq-and-clickhouse',
+      heading: 'At-Least-Once Retries, DLQ & ClickHouse Audit',
+      paragraphs: [
+        'Dropped TCP ACKs make exactly-once HTTP impossible. Guarantee at-least-once delivery with an immutable event_id for receiver deduplication and best-effort ordering.',
+        'Retry non-2xx responses with exponential backoff plus full jitter from 1 minute to 3 days, honoring Retry-After. Exhausted tasks move to SQS DLQ, auto-disable the endpoint, and replay from Cassandra (30d), while ClickHouse logs 300K attempts/s.',
+      ],
+    },
+  ],
+  capacityMath: {
+    heading: 'Capacity Estimates (100K Events/s · 300K Deliveries/s)',
+    scenario:
+      'Size write throughput, Cassandra 30-day storage, delivery fan-out, worker pool, and ClickHouse audit ingest.',
+    assumptions: [
+      '100K events/s ingested, avg 3 subscribers per event',
+      '5 KB avg payload, 30-day TTL in Cassandra Event Store',
+      'p95 < 1s healthy; 5-10s timeout, ~50 in-flight/endpoint',
+      '~500B compressed ClickHouse audit row per attempt (30d TTL)',
+    ],
+    calculations: [
+      {
+        label: 'Delivery Fan-Out Rate',
+        formula: '100K events/s × 3 subscribers',
+        result: '300K deliveries/s',
+      },
+      {
+        label: 'Event Write & 30d Store',
+        formula: '100K × 5 KB = 500 MB/s × 2.59M s',
+        result: '~1.3 PB raw (30d TTL)',
+      },
+      {
+        label: 'Healthy Worker Pool',
+        formula: '300K/s × 0.2s avg HTTP RTT',
+        result: '~60K concurrent sockets',
+      },
+      {
+        label: 'ClickHouse Audit Ingest',
+        formula: '300K rows/s batched (30d TTL)',
+        result: '~25.9B rows/day',
+      },
+    ],
+    conclusion:
+      'Offloading replay payloads to Cassandra and audit rows to ClickHouse keeps OLTP PostgreSQL strictly for subscription metadata.',
+  },
+  comparison: {
+    heading: 'Trade-Offs: What We Chose and Why',
+    summary:
+      'Every boundary favors tenant isolation, zero event loss, and safe egress over theoretical exactly-once HTTP.',
+    columns: ['Decision', 'Chosen', 'Over', 'Why'],
+    rows: [
+      [
+        'Delivery contract',
+        'At-least-once HTTP',
+        'Exactly-once',
+        'ACK loss prevents exactly-once; receivers dedupe via event_id.',
+      ],
+      [
+        'Queue topology',
+        'Per-endpoint fair Q',
+        'Shared FIFO queue',
+        'Stops noisy-neighbor starvation; adds shard scheduling.',
+      ],
+      [
+        'Event capture',
+        'Outbox + Cassandra',
+        'Fire-and-forget',
+        'Zero dual-write loss plus 30d replay; one extra write.',
+      ],
+      [
+        'Failure window',
+        '3d backoff + jitter',
+        'Fast fail (3 tries)',
+        'Survives weekend outages; retries arrive out of order.',
+      ],
+      [
+        'Ordering',
+        'Best-effort',
+        'Strict FIFO',
+        'Retries never block fresh events; compare version/ts.',
+      ],
+    ],
+  },
+  cheatSheet: {
+    whenToUse: [
+      'External SaaS callbacks to untrusted customer HTTPS servers.',
+      'High-fan-out pipelines needing 30d audit logs and replay.',
+      'Multi-tenant platforms isolating slow consumers and SSRF risk.',
+    ],
+    whenToAvoid: [
+      'Internal VPC messaging better served by Kafka or gRPC.',
+      'Low-volume alerts (<10/min) fit for a single job table.',
+    ],
+    keyNumbers: [
+      { label: 'Event ingest', value: '100K/s (500 MB/s)' },
+      { label: 'Delivery fan-out', value: '300K/s (3 subs/ev)' },
+      { label: '30d Event Store', value: '~1.3 PB raw (5 KB)' },
+      { label: 'HTTP timeout', value: '5–10 s (~50/URL)' },
+      { label: 'Retry window', value: '1m → 3d + jitter' },
+      { label: 'Secret overlap', value: '24h dual HMAC key' },
+    ],
+    commonMistakes: [
+      'Dual-writing DB + Kafka without transactional outbox CDC.',
+      'Checking DNS at signup instead of pinning socket IPs at connect.',
+      'Fixed backoff without jitter causing post-outage retry storms.',
+    ],
+  },
+  quiz: [
+    {
+      id: 'q1-dns-rebinding',
+      prompt:
+        'A webhook URL resolves to a public IP at signup, yet attackers later hit 169.254.169.254. What failed?',
+      options: [
+        'PostgreSQL Config DB lacked an endpoint_id index',
+        'DNS rebinding swapped the A record; workers did not pin the IP at connect time',
+        'HMAC-SHA256 used the previous secret key',
+        'ClickHouse dropped the audit row',
+      ],
+      correctIndex: 1,
+      explanation:
+        'Attackers swap DNS between signup and send time (DNS rebinding). Resolve DNS once inside DialContext, block private CIDRs, and dial the pinned IP.',
+    },
+    {
+      id: 'q2-noisy-neighbor',
+      prompt:
+        'One stalled customer endpoint pushes platform p95 from 250ms to 18s. Which fix isolates healthy tenants?',
+      options: [
+        'Raise HTTP timeout from 10s to 60s',
+        'Move subscription rules from Postgres to Cassandra',
+        'Per-endpoint fair-share queues, ~50 in-flight caps, and Redis circuit breakers',
+        'Disable HMAC-SHA256 signing during spikes',
+      ],
+      correctIndex: 2,
+      explanation:
+        'Fair-share queues, ~50 in-flight Redis caps, and circuit breakers quarantine slow tenants so healthy customers stay under 1s p95.',
+    },
+  ],
+  faqs: [
+    {
+      question: 'How do you prevent losing webhook events during a database-to-Kafka dual-write crash?',
+      answer:
+        'Use transactional outbox with Debezium CDC. Insert the outbox row inside the same ACID transaction as business state so relays publish every committed event to Kafka.',
+    },
+    {
+      question: 'How do you stop one slow customer endpoint from starving healthy tenants?',
+      answer:
+        'Route tasks into per-endpoint fair-share queues with 5-10s HTTP timeouts, ~50 in-flight Redis concurrency caps, and circuit breakers that quarantine failing endpoints.',
+    },
+    {
+      question: 'How should webhook requests be signed and rotated with zero downtime?',
+      answer:
+        'Sign t.raw_body with per-endpoint HMAC-SHA256 in X-Signature and check a 5-minute timestamp window. Keep active and previous KMS secrets live for 24 hours.',
+    },
+    {
+      question: 'How do you defend webhook workers against SSRF and DNS rebinding?',
+      answer:
+        'Use an isolated SSRF egress proxy that resolves DNS once, blocks RFC1918, loopback, and 169.254.169.254, disables redirects, and pins the socket IP.',
+    },
+    {
+      question: 'Why is at-least-once delivery the only realistic contract over HTTP?',
+      answer:
+        'If a receiver commits a POST and drops the TCP ACK, senders must retry. Ship an immutable event_id so customer receivers deduplicate safely.',
+    },
+    {
+      question: 'How do exponential backoff, SQS DLQ, and one-click replay work together?',
+      answer:
+        'Non-2xx calls retry with exponential backoff and full jitter for up to 3 days. Exhausted tasks hit SQS DLQ, auto-disable, and replay from Cassandra.',
+    },
+  ],
+  relatedSlugs: [
+    'kafka-architecture-partitions',
+    'circuit-breaker-and-bulkhead',
+    'design-a-rate-limiter',
+  ],
+};

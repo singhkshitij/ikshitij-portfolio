@@ -1,0 +1,142 @@
+{
+  "slug": "design-webhook-delivery",
+  "targetUrl": "https://ikshitij.com/hld/design-webhook-delivery",
+  "searchIntent": "interview-design",
+  "primaryKeyword": "webhook system design",
+  "secondaryKeywords": [
+    "design webhook delivery system interview",
+    "transactional outbox debezium cdc webhooks",
+    "hmac sha256 webhook signature dual secret rotation",
+    "webhook ssrf protection dns rebinding proxy",
+    "exponential backoff jitter dlq webhook replay"
+  ],
+  "youtubeTitle": "Webhook System Design: Outbox CDC, HMAC Signing, SSRF Defense & Retry Queues",
+  "youtubeKeywords": [
+    "webhook system design",
+    "design a webhook delivery system",
+    "webhook retry exponential backoff jitter",
+    "webhook hmac signature verification",
+    "ssrf protection dns rebinding egress proxy"
+  ],
+  "videoHookIdeas": [
+    "Why One Slow Customer Endpoint Kills Your Webhook Workers",
+    "How Stripe Delivers 300K Webhooks/Sec Without SSRF Breaches"
+  ],
+  "mandatoryEntities": [
+    {
+      "term": "transactional outbox",
+      "aliases": [
+        "outbox row",
+        "dual-write"
+      ]
+    },
+    {
+      "term": "Debezium CDC",
+      "aliases": [
+        "cdc relay",
+        "wal tail"
+      ]
+    },
+    {
+      "term": "Kafka",
+      "aliases": [
+        "events topic",
+        "account_id"
+      ]
+    },
+    {
+      "term": "Cassandra",
+      "aliases": [
+        "event store",
+        "30-day ttl"
+      ]
+    },
+    {
+      "term": "PostgreSQL",
+      "aliases": [
+        "postgres",
+        "config db"
+      ]
+    },
+    {
+      "term": "KMS",
+      "aliases": [
+        "dual secrets",
+        "secret rotation"
+      ]
+    },
+    {
+      "term": "HMAC-SHA256",
+      "aliases": [
+        "x-signature",
+        "hmac"
+      ]
+    },
+    {
+      "term": "SSRF",
+      "aliases": [
+        "dns rebinding",
+        "169.254.169.254",
+        "rfc1918"
+      ]
+    },
+    {
+      "term": "Redis",
+      "aliases": [
+        "circuit breaker",
+        "concurrency cap"
+      ]
+    },
+    {
+      "term": "exponential backoff",
+      "aliases": [
+        "full jitter",
+        "retry-after"
+      ]
+    },
+    {
+      "term": "dead-letter queue",
+      "aliases": [
+        "dlq",
+        "sqs dlq",
+        "one-click replay"
+      ]
+    },
+    {
+      "term": "ClickHouse",
+      "aliases": [
+        "audit log",
+        "delivery audit"
+      ]
+    }
+  ],
+  "fanOutQuestions": [
+    "How do you prevent losing webhook events during a database-to-Kafka dual-write crash?",
+    "How do you stop one slow or downed customer endpoint from starving healthy tenants?",
+    "How should webhook requests be signed with HMAC-SHA256 and rotated with zero downtime?",
+    "How do you defend outbound webhook workers against SSRF and DNS rebinding attacks?",
+    "Why is at-least-once delivery the only realistic contract over HTTP, and how do retries and replay work?"
+  ],
+  "googleSuggestions": [
+    "webhook system design",
+    "design webhook delivery system",
+    "webhook system design interview",
+    "webhook transactional outbox debezium",
+    "webhook hmac sha256 signature verification",
+    "webhook ssrf protection dns rebinding",
+    "webhook exponential backoff jitter retry",
+    "webhook circuit breaker dlq replay",
+    "stripe github webhook architecture",
+    "at least once webhook delivery idempotency"
+  ],
+  "youtubeSuggestions": [
+    "webhook system design",
+    "webhook delivery system architecture",
+    "transactional outbox cdc webhooks",
+    "webhook retry backoff dead letter queue",
+    "hmac webhook signing explained"
+  ],
+  "monthlyVolumes": {},
+  "volumeSource": "serp-and-notion-research",
+  "researchedAt": "2026-12-23"
+}

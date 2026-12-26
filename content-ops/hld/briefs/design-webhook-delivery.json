@@ -1,0 +1,158 @@
+{
+  "slug": "design-webhook-delivery",
+  "targetUrl": "https://ikshitij.com/hld/design-webhook-delivery",
+  "searchIntent": "interview-design",
+  "primaryKeyword": "webhook delivery system design",
+  "secondaryKeywords": [
+    "design a webhook delivery system interview",
+    "transactional outbox debezium cdc webhooks",
+    "webhook hmac sha256 signature verification",
+    "ssrf dns rebinding protection webhook egress",
+    "webhook exponential backoff jitter dlq replay"
+  ],
+  "youtubeTitle": "Webhook Delivery System Design: Outbox, Fair Queues, HMAC & SSRF Defense",
+  "youtubeKeywords": [
+    "webhook delivery system design",
+    "design a webhook system",
+    "stripe webhook architecture",
+    "transactional outbox pattern webhooks",
+    "webhook hmac signature rotation",
+    "ssrf protection webhook delivery",
+    "exponential backoff jitter dlq"
+  ],
+  "videoHookIdeas": [
+    "How One Slow Customer Stalls 10,000 Webhook Tenants",
+    "How Stripe Delivers 300K Webhooks/s Without Losing Events"
+  ],
+  "mandatoryEntities": [
+    {
+      "term": "transactional outbox",
+      "aliases": [
+        "outbox table",
+        "outbox row",
+        "dual-write",
+        "dual write"
+      ]
+    },
+    {
+      "term": "Debezium CDC",
+      "aliases": [
+        "Debezium",
+        "change data capture",
+        "WAL"
+      ]
+    },
+    {
+      "term": "Cassandra",
+      "aliases": [
+        "Event Store",
+        "30-day TTL"
+      ]
+    },
+    {
+      "term": "Kafka",
+      "aliases": [
+        "events topic",
+        "account_id"
+      ]
+    },
+    {
+      "term": "fair-share queues",
+      "aliases": [
+        "fair-share",
+        "per-endpoint",
+        "noisy-neighbor",
+        "noisy neighbor"
+      ]
+    },
+    {
+      "term": "HMAC-SHA256",
+      "aliases": [
+        "X-Signature",
+        "dual secret",
+        "dual-secret",
+        "secret rotation"
+      ]
+    },
+    {
+      "term": "SSRF",
+      "aliases": [
+        "DNS rebinding",
+        "169.254.169.254",
+        "RFC1918",
+        "pin IP"
+      ]
+    },
+    {
+      "term": "Static NAT",
+      "aliases": [
+        "NAT gateway",
+        "NAT IPs",
+        "allow-list"
+      ]
+    },
+    {
+      "term": "circuit breaker",
+      "aliases": [
+        "Redis Control Plane",
+        "concurrency cap",
+        "auto-disable"
+      ]
+    },
+    {
+      "term": "exponential backoff",
+      "aliases": [
+        "full jitter",
+        "Retry-After",
+        "retry storm"
+      ]
+    },
+    {
+      "term": "DLQ",
+      "aliases": [
+        "dead-letter",
+        "dead letter",
+        "SQS DLQ",
+        "one-click replay"
+      ]
+    },
+    {
+      "term": "ClickHouse",
+      "aliases": [
+        "audit log",
+        "delivery logs",
+        "300K rows/s"
+      ]
+    }
+  ],
+  "fanOutQuestions": [
+    "Why does a webhook delivery system use a transactional outbox and Debezium CDC instead of publishing directly to Kafka?",
+    "How do per-endpoint fair-share queues and Redis circuit breakers stop one slow customer from starving healthy tenants?",
+    "How does HMAC-SHA256 signing with dual-secret rotation protect webhooks without dropping events?",
+    "How do delivery workers prevent SSRF and DNS-rebinding attacks against untrusted customer URLs?",
+    "Why is at-least-once delivery the only realistic contract over HTTP, and how do receivers deduplicate?",
+    "How does exponential backoff with full jitter, DLQ auto-disable, and 30-day replay handle multi-day customer outages?"
+  ],
+  "googleSuggestions": [
+    "webhook delivery system design",
+    "design a webhook delivery system interview",
+    "stripe webhook architecture",
+    "webhook system design hmac ssrf",
+    "webhook transactional outbox cdc",
+    "webhook retry exponential backoff jitter",
+    "webhook dead letter queue replay",
+    "webhook fair share queue noisy neighbor",
+    "webhook dns rebinding protection",
+    "webhook at least once idempotency"
+  ],
+  "youtubeSuggestions": [
+    "webhook delivery system design",
+    "design webhook system interview",
+    "stripe webhook system design",
+    "transactional outbox debezium kafka",
+    "webhook retries backoff jitter dlq"
+  ],
+  "monthlyVolumes": {},
+  "volumeSource": "serp-and-notion-research",
+  "researchedAt": "2026-12-26"
+}

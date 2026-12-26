@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://ikshitij.com/hld/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
@@ -183,6 +183,17 @@
       <image:loc>https://ikshitij.com/assets/hld/design-reddit-homepage-infographic.png</image:loc>
       <image:title>Design Reddit Homepage &amp; Vote Ranking — Architecture Flow Infographic</image:title>
       <image:caption>End-to-end Reddit homepage architecture: CDN logged-out cache (50%), fan-out-on-read Best feed via ~10 GB of Redis ZSET listings, async Flink vote aggregation, and Postgres ThingDB.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ikshitij.com/hld/design-webhook-delivery</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://ikshitij.com/assets/hld/design-webhook-delivery-infographic.png</image:loc>
+      <image:title>Design a Webhook Delivery System (Stripe-Style) — Architecture Flow Infographic</image:title>
+      <image:caption>End-to-end webhook delivery architecture: transactional outbox CDC (E1 to E3), dual-secret KMS rotation (S1 to S3), fair-share signed delivery behind SSRF-safe static NAT egress (D1 to D5), and ClickHouse audit trail (O1 to O2).</image:caption>
     </image:image>
   </url>
   <url>

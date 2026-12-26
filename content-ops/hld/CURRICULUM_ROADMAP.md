@@ -47,7 +47,7 @@
 | Seq | Status | Existing Site Overlap | Lesson # | Canonical Slug | Topic | Notion Source |
 |---:|---|---|---:|---|---|---|
 | 06 | `published` | Upgraded `kafka-architecture-partitions` (#17) in-place (Pattern F) | 17 | `kafka-architecture-partitions` | Distributed Message Queue | https://app.notion.com/p/Distributed-Message-Queue-4364b289f9ac81519d89eefd5d0ca3c0 |
-| 07 | `planned` | None | 29 | `design-webhook-delivery` | Webhook Delivery | https://app.notion.com/p/Webhook-Delivery-4364b289f9ac81068928f01fb5eef936 |
+| 07 | `published` | Pattern F + PNG infographic (`briefs/design-webhook-delivery.json`) | 29 | `design-webhook-delivery` | Webhook Delivery | https://app.notion.com/p/Webhook-Delivery-4364b289f9ac81068928f01fb5eef936 |
 | 08 | `planned` | None | 30 | `design-uber-eats` | Uber Eats | https://app.notion.com/p/Uber-Eats-4364b289f9ac81a7a3f1da8e1af90928 |
 
 ### 3. Async Jobs & Workers (`async-jobs-workers`)

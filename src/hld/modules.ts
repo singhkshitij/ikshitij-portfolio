@@ -278,14 +278,6 @@ export const plannedWorkflows: PlannedWorkflowStub[] = [
     replacesExistingSlug: 'kafka-architecture-partitions',
   },
   {
-    slug: 'design-webhook-delivery',
-    lessonNumber: 29,
-    categoryId: 'event-driven-systems',
-    title: 'Design a Reliable Webhook Delivery System',
-    difficulty: 'Intermediate',
-    teaser: 'HMAC signatures, per-tenant circuit breakers, exponential retry queues, and dead-letter replay.',
-  },
-  {
     slug: 'design-uber-eats',
     lessonNumber: 30,
     categoryId: 'event-driven-systems',

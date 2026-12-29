@@ -277,14 +277,6 @@ export const plannedWorkflows: PlannedWorkflowStub[] = [
     teaser: 'Append-only partitioned logs, consumer group rebalancing, ISR replication, and delivery semantics.',
     replacesExistingSlug: 'kafka-architecture-partitions',
   },
-  {
-    slug: 'design-uber-eats',
-    lessonNumber: 30,
-    categoryId: 'event-driven-systems',
-    title: 'Design Uber Eats (Food Delivery Platform)',
-    difficulty: 'Advanced',
-    teaser: 'Geospatial courier matching, order state machines, ETA prediction, and live location streaming.',
-  },
   // 3. Async Jobs & Workers
   {
     slug: 'design-web-crawler',

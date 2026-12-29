@@ -14,6 +14,7 @@ import { designInstagramLesson } from './design-instagram';
 import { designTwitterLesson } from './design-twitter';
 import { designRedditHomepageLesson } from './design-reddit-homepage';
 import { designWebhookDeliveryLesson } from './design-webhook-delivery';
+import { designUberEatsLesson } from './design-uber-eats';
 
 /**
  * Central registry of all published HLD animated lessons.
@@ -35,6 +36,7 @@ export const hldLessons: HldLesson[] = [
   designTwitterLesson,
   designRedditHomepageLesson,
   designWebhookDeliveryLesson,
+  designUberEatsLesson,
 ].sort((a, b) => a.lessonNumber - b.lessonNumber);
 
 export function getLessonBySlug(slug: string): HldLesson | undefined {

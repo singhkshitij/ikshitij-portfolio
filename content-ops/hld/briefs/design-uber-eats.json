@@ -1,0 +1,105 @@
+{
+  "slug": "design-uber-eats",
+  "targetUrl": "https://ikshitij.com/hld/design-uber-eats",
+  "searchIntent": "interview-design",
+  "primaryKeyword": "uber eats system design",
+  "secondaryKeywords": [
+    "design food delivery app system design",
+    "uber h3 geospatial indexing redis",
+    "temporal order saga food delivery",
+    "batched bipartite matching courier dispatch",
+    "doordash uber eats live gps tracking"
+  ],
+  "youtubeTitle": "Uber Eats System Design: H3 Geo, Temporal Saga, JIT Dispatch & 250K GPS/s",
+  "youtubeKeywords": [
+    "uber eats system design",
+    "design doordash uber eats interview",
+    "uber h3 hexagonal grid redis",
+    "temporal order saga payment auth capture",
+    "batched bipartite matching dispatch"
+  ],
+  "videoHookIdeas": [
+    "How Uber Eats Dispatches Hot Food Across 250K GPS Pings/Sec",
+    "Why Greedy Courier Matching Fails During a 5x Dinner Rush"
+  ],
+  "mandatoryEntities": [
+    {
+      "term": "Uber H3",
+      "aliases": ["h3", "res-9", "k-ring", "hexagonal grid"]
+    },
+    {
+      "term": "Elasticsearch",
+      "aliases": ["catalog db", "86'd items", "deliverable stores"]
+    },
+    {
+      "term": "CloudFront CDN",
+      "aliases": ["cloudfront", "menu photos", "cdn"]
+    },
+    {
+      "term": "Temporal",
+      "aliases": ["order saga", "durable timer", "5-minute"]
+    },
+    {
+      "term": "Stripe",
+      "aliases": ["auth hold", "authorize at checkout", "capture on delivery"]
+    },
+    {
+      "term": "MySQL",
+      "aliases": ["double-entry ledger", "order db", "city-sharded mysql"]
+    },
+    {
+      "term": "Kafka",
+      "aliases": ["order-events", "courier-locations", "event bus"]
+    },
+    {
+      "term": "Redis H3",
+      "aliases": ["redis geo", "30 s ttl", "30s ttl", "250k writes/s"]
+    },
+    {
+      "term": "bipartite matching",
+      "aliases": ["batched dispatch", "multi-order stacking", "jit dispatch"]
+    },
+    {
+      "term": "Cassandra",
+      "aliases": ["gps history", "cold telemetry"]
+    },
+    {
+      "term": "Flink",
+      "aliases": ["busy-mode", "surge pricing", "surge fee"]
+    },
+    {
+      "term": "Spark",
+      "aliases": ["s3 data lake", "sagemaker", "eta model"]
+    }
+  ],
+  "fanOutQuestions": [
+    "How does Uber H3 hexagonal indexing outperform geohash and SQL radius scans?",
+    "Why does Uber Eats use Just-In-Time batched bipartite matching instead of greedy nearest-courier dispatch?",
+    "How does Temporal coordinate the order saga, 5-minute restaurant timer, and split-settlement ledger?",
+    "Why authorize payment at checkout and capture on delivery instead of charging immediately?",
+    "How do you ingest 250K courier GPS pings per second without melting MySQL?",
+    "How do Flink busy-mode throttling and dynamic surge protect cities during 5x dinner peaks?"
+  ],
+  "googleSuggestions": [
+    "uber eats system design",
+    "uber eats system design interview",
+    "design food delivery app doordash uber eats",
+    "uber h3 hexagonal geospatial index",
+    "temporal workflow order saga restaurant timeout",
+    "stripe auth and capture split settlement ledger",
+    "just in time batched bipartite matching dispatch",
+    "250k gps writes per second redis cassandra",
+    "flink dynamic surge pricing busy mode throttling",
+    "city sharded cells dinner peak overload"
+  ],
+  "youtubeSuggestions": [
+    "uber eats system design",
+    "design doordash system design interview",
+    "uber h3 geospatial indexing redis",
+    "bipartite matching courier dispatch",
+    "food delivery app live location tracking"
+  ],
+  "monthlyVolumes": {},
+  "volumeSource": "serp-and-notion-research",
+  "researchedAt": "2026-12-28"
+}
